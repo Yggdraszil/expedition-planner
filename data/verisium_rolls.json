@@ -1,0 +1,3453 @@
+{
+ "about": "What Liquid Verisium gave, read from videos: each use fills a remnant with one random finished reward. The planner averages these to value a reroll. Add more with the same fields.",
+ "rolls": [
+  {
+   "runes": [
+    "Rage",
+    "Adaptive",
+    "Bloodletting"
+   ],
+   "qty": 6,
+   "item": "Blacksmith's Whetstone",
+   "src": "fubgun 2964085029",
+   "t": 14320
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Prismatic"
+   ],
+   "qty": 1,
+   "item": "Orb of Alchemy",
+   "src": "fubgun 2964085029",
+   "t": 14324
+  },
+  {
+   "runes": [
+    "Soul",
+    "Lightning",
+    "Electrocuting",
+    "Sky",
+    "Power",
+    "Wisdom",
+    "Celestial"
+   ],
+   "qty": 1,
+   "item": "Ire of Aldur",
+   "src": "fubgun 2964085029",
+   "t": 14331
+  },
+  {
+   "runes": [
+    "Volcanic",
+    "Earth",
+    "Ward",
+    "Momentum",
+    "Soul"
+   ],
+   "qty": 1,
+   "item": "Skill Level 20: Grim Pillars",
+   "src": "fubgun 2964085029",
+   "t": 14358
+  },
+  {
+   "runes": [
+    "Fire",
+    "Earth",
+    "Prismatic",
+    "Soul",
+    "Rage",
+    "Rebirth"
+   ],
+   "qty": 1,
+   "item": "Blazing Flux",
+   "src": "fubgun 2964085029",
+   "t": 14391
+  },
+  {
+   "runes": [
+    "Rage",
+    "Bond",
+    "Rage",
+    "Time",
+    "Volcanic"
+   ],
+   "qty": 1,
+   "item": "Thane Girt's Rune of Wildness",
+   "src": "fubgun 2964085029",
+   "t": 14440
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Bond",
+    "Ward",
+    "Wisdom"
+   ],
+   "qty": 1,
+   "item": "Unique Belt",
+   "src": "fubgun 2964085029",
+   "t": 15796
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Sky",
+    "Cold",
+    "Wisdom"
+   ],
+   "qty": 1,
+   "item": "Unique Ring",
+   "src": "fubgun 2964085029",
+   "t": 15812
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Wisdom",
+    "Sky",
+    "Arcane",
+    "Rebirth"
+   ],
+   "qty": 1,
+   "item": "Masterwork Rune",
+   "src": "fubgun 2964085029",
+   "t": 15853
+  },
+  {
+   "runes": [
+    "Oath",
+    "Electrocuting",
+    "Rage",
+    "Volcanic"
+   ],
+   "qty": 1,
+   "item": "Greater Chaos Orb",
+   "src": "fubgun 2964085029",
+   "t": 16455
+  },
+  {
+   "runes": [
+    "Tidal",
+    "Adaptive",
+    "Volcanic"
+   ],
+   "qty": 6,
+   "item": "Arcanist's Etcher",
+   "src": "fubgun 2964085029",
+   "t": 16483
+  },
+  {
+   "runes": [
+    "Sky",
+    "Tidal",
+    "Electrocuting",
+    "Tempest"
+   ],
+   "qty": 1,
+   "item": "Rune of Confrontation",
+   "src": "fubgun 2964085029",
+   "t": 17068
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Moon",
+    "Tidal",
+    "Electrocuting"
+   ],
+   "qty": 3,
+   "item": "Orb of Alchemy",
+   "src": "fubgun 2964085029",
+   "t": 17096
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Toxic",
+    "Tidal"
+   ],
+   "qty": 2,
+   "item": "Glassblower's Bauble",
+   "src": "fubgun 2964085029",
+   "t": 17100
+  },
+  {
+   "runes": [
+    "Oath",
+    "Ward",
+    "Rage",
+    "Volcanic",
+    "Opulent",
+    "Time"
+   ],
+   "qty": 3,
+   "item": "Greater Chaos Orb",
+   "src": "fubgun 2964085029",
+   "t": 17104
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Moon",
+    "Tidal",
+    "Electrocuting"
+   ],
+   "qty": 3,
+   "item": "Orb of Alchemy",
+   "src": "fubgun 2964085029",
+   "t": 17206
+  },
+  {
+   "runes": [
+    "Cyclonic",
+    "Lightning",
+    "Vision",
+    "Vision",
+    "Life"
+   ],
+   "qty": 1,
+   "item": "Skill Level 20: Conductive Runes",
+   "src": "fubgun 2964085029",
+   "t": 17209
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Sky",
+    "Cold",
+    "Wisdom"
+   ],
+   "qty": 1,
+   "item": "Unique Ring",
+   "src": "fubgun 2964085029",
+   "t": 17211
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Moon",
+    "Soul",
+    "Cyclonic"
+   ],
+   "qty": 3,
+   "item": "Exalted Orb",
+   "src": "fubgun 2964085029",
+   "t": 24677
+  },
+  {
+   "runes": [
+    "Rebirth",
+    "Arcane",
+    "Electrocuting",
+    "Adaptive",
+    "Bond"
+   ],
+   "qty": 3,
+   "item": "Greater Orb of Augmentation",
+   "src": "fubgun 2964085029",
+   "t": 24684
+  },
+  {
+   "runes": [
+    "Cold",
+    "Cyclonic",
+    "Prismatic",
+    "Death",
+    "Tidal",
+    "Moon"
+   ],
+   "qty": 1,
+   "item": "Chilling Flux",
+   "src": "fubgun 2964085029",
+   "t": 24685
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Moon",
+    "Tidal",
+    "Electrocuting"
+   ],
+   "qty": 3,
+   "item": "Orb of Alchemy",
+   "src": "fubgun 2964085029",
+   "t": 24728
+  },
+  {
+   "runes": [
+    "Soul",
+    "Cold",
+    "Cyclonic",
+    "Tidal",
+    "Power",
+    "Wisdom",
+    "Bond"
+   ],
+   "qty": 1,
+   "item": "Breath of Aldur",
+   "src": "fubgun 2964085029",
+   "t": 24740
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Soul",
+    "Vision",
+    "Volcanic"
+   ],
+   "qty": 3,
+   "item": "Gemcutter's Prism",
+   "src": "fubgun 2964085029",
+   "t": 24749
+  },
+  {
+   "runes": [
+    "Arcane",
+    "Sky",
+    "Soul",
+    "Time",
+    "Moon"
+   ],
+   "qty": 1,
+   "item": "Saqawal's Rune of Memory",
+   "src": "fubgun 2964085029",
+   "t": 24753
+  },
+  {
+   "runes": [
+    "Wisdom",
+    "Sky",
+    "Oath",
+    "Protective",
+    "Power",
+    "Soul",
+    "Bloodletting"
+   ],
+   "qty": 1,
+   "item": "Cadigan's Epiphany",
+   "src": "fubgun 2964085029",
+   "t": 25249
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Life",
+    "Cold"
+   ],
+   "qty": 1,
+   "item": "Greater Orb of Transmutation",
+   "src": "fubgun 2964085029",
+   "t": 25794
+  },
+  {
+   "runes": [
+    "Oath",
+    "Cyclonic",
+    "Momentum",
+    "Moon",
+    "Opulent",
+    "Bloodletting"
+   ],
+   "qty": 3,
+   "item": "Greater Regal Orb",
+   "src": "fubgun 2964085029",
+   "t": 25817
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Oath",
+    "Fire",
+    "Rebirth"
+   ],
+   "qty": 2,
+   "item": "Chaos Orb",
+   "src": "fubgun 2964085029",
+   "t": 25845
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Cold",
+    "Fire",
+    "Wisdom"
+   ],
+   "qty": 1,
+   "item": "Unique Amulet",
+   "src": "fubgun 2964085029",
+   "t": 25861
+  },
+  {
+   "runes": [
+    "Earth",
+    "Arcane",
+    "Tidal"
+   ],
+   "qty": 3,
+   "item": "Regal Orb",
+   "src": "fubgun 2964085029",
+   "t": 26326
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Bond",
+    "Ward",
+    "Wisdom"
+   ],
+   "qty": 1,
+   "item": "Unique Belt",
+   "src": "fubgun 2964085029",
+   "t": 26348
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Arcane",
+    "Prismatic",
+    "Life",
+    "Tidal"
+   ],
+   "qty": 1,
+   "item": "Uncut Spirit Gem (Level 19)",
+   "src": "fubgun 2964085029",
+   "t": 26351
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Soul",
+    "Fire"
+   ],
+   "qty": 1,
+   "item": "Swift Alloy",
+   "src": "fubgun 2964085029",
+   "t": 26359
+  },
+  {
+   "runes": [
+    "Death",
+    "Soul",
+    "Power",
+    "Life",
+    "Vision"
+   ],
+   "qty": 2,
+   "item": "Divine Orb",
+   "src": "fubgun 2964085029",
+   "t": 26362
+  },
+  {
+   "runes": [
+    "Volcanic",
+    "Cyclonic",
+    "Stone",
+    "Rage"
+   ],
+   "qty": 1,
+   "item": "Ancient Rune of Blades",
+   "src": "fubgun 2964085029",
+   "t": 26363
+  },
+  {
+   "runes": [
+    "Moon",
+    "Adaptive",
+    "Cold"
+   ],
+   "qty": 6,
+   "item": "Armourer's Scrap",
+   "src": "fubgun 2964085029",
+   "t": 26381
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Arcane",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Lesser Jeweller's Orb",
+   "src": "fubgun 2964085029",
+   "t": 26420
+  },
+  {
+   "runes": [
+    "Rage",
+    "Adaptive",
+    "Bloodletting"
+   ],
+   "qty": 6,
+   "item": "Blacksmith's Whetstone",
+   "src": "fubgun 2964085029",
+   "t": 26423
+  },
+  {
+   "runes": [
+    "Rebirth",
+    "Arcane",
+    "Electrocuting",
+    "Adaptive",
+    "Bond"
+   ],
+   "qty": 3,
+   "item": "Greater Orb of Augmentation",
+   "src": "fubgun 2964085029",
+   "t": 27328
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Arcane",
+    "Tidal"
+   ],
+   "qty": 2,
+   "item": "Exalted Orb",
+   "src": "fubgun 2964085029",
+   "t": 27348
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Bond",
+    "Ward",
+    "Wisdom"
+   ],
+   "qty": 1,
+   "item": "Unique Belt",
+   "src": "fubgun 2964085029",
+   "t": 27356
+  },
+  {
+   "runes": [
+    "Volcanic",
+    "Fire",
+    "Cold",
+    "Adaptive",
+    "Bond"
+   ],
+   "qty": 3,
+   "item": "Greater Orb of Transmutation",
+   "src": "fubgun 2964085029",
+   "t": 27386
+  },
+  {
+   "runes": [
+    "Rage",
+    "Adaptive",
+    "Bloodletting"
+   ],
+   "qty": 6,
+   "item": "Blacksmith's Whetstone",
+   "src": "fubgun 2964085029",
+   "t": 28108
+  },
+  {
+   "runes": [
+    "Time",
+    "Bloodletting",
+    "Cyclonic",
+    "Wisdom",
+    "Death",
+    "Oath"
+   ],
+   "qty": 1,
+   "item": "Farrul's Rune of the Chase",
+   "src": "fubgun 2964085029",
+   "t": 28130
+  },
+  {
+   "runes": [
+    "Cyclonic",
+    "Volcanic",
+    "Celestial",
+    "Fire",
+    "Life"
+   ],
+   "qty": 1,
+   "item": "Detonate Living (higher tier)",
+   "src": "fubgun 2964085029",
+   "t": 28170
+  },
+  {
+   "runes": [
+    "Moon",
+    "Adaptive",
+    "Cold"
+   ],
+   "qty": 6,
+   "item": "Armourer's Scrap",
+   "src": "fubgun 2964085029",
+   "t": 28177
+  },
+  {
+   "runes": [
+    "Lightning",
+    "Ward",
+    "Electrocuting"
+   ],
+   "qty": 1,
+   "item": "Warding Rune of Reinforcement",
+   "src": "fubgun 2964085029",
+   "t": 28910
+  },
+  {
+   "runes": [
+    "Soul",
+    "Lightning",
+    "Electrocuting",
+    "Sky",
+    "Power",
+    "Wisdom",
+    "Celestial"
+   ],
+   "qty": 1,
+   "item": "Ire of Aldur",
+   "src": "fubgun 2964085029",
+   "t": 28935
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Life",
+    "Tempest"
+   ],
+   "qty": 1,
+   "item": "Greater Orb of Augmentation",
+   "src": "fubgun 2964085029",
+   "t": 28948
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Moon",
+    "Soul",
+    "Cyclonic"
+   ],
+   "qty": 3,
+   "item": "Exalted Orb",
+   "src": "fubgun 2964085029",
+   "t": 28959
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Moon",
+    "Toxic",
+    "Power",
+    "Oath"
+   ],
+   "qty": 1,
+   "item": "Sovereign Alloy",
+   "src": "fubgun 2964085029",
+   "t": 29776
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Cold",
+    "Fire",
+    "Wisdom"
+   ],
+   "qty": 1,
+   "item": "Unique Amulet",
+   "src": "fubgun 2964085029",
+   "t": 29790
+  },
+  {
+   "runes": [
+    "Time",
+    "Tempest",
+    "Sky",
+    "Wisdom",
+    "Ward",
+    "Oath"
+   ],
+   "qty": 1,
+   "item": "Countess Seske's Rune of Archery",
+   "src": "fubgun 2964085029",
+   "t": 29791
+  },
+  {
+   "runes": [
+    "Cold",
+    "Ward",
+    "Electrocuting"
+   ],
+   "qty": 1,
+   "item": "Warding Rune of Courage",
+   "src": "fubgun 2964085029",
+   "t": 29795
+  },
+  {
+   "runes": [
+    "Oath",
+    "Cyclonic",
+    "Momentum",
+    "Moon",
+    "Opulent",
+    "Bloodletting"
+   ],
+   "qty": 3,
+   "item": "Greater Regal Orb",
+   "src": "fubgun 2964085029",
+   "t": 29806
+  },
+  {
+   "runes": [
+    "Cyclonic",
+    "Arcane",
+    "Vision",
+    "Rebirth",
+    "Cyclonic",
+    "Lightning",
+    "Power"
+   ],
+   "qty": 2,
+   "item": "Orb of Annulment",
+   "src": "fubgun 2964085029",
+   "t": 29849
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Celestial",
+    "Bond"
+   ],
+   "qty": 2,
+   "item": "Gemcutter's Prism",
+   "src": "fubgun 2964085029",
+   "t": 29856
+  },
+  {
+   "runes": [
+    "Rage",
+    "Adaptive",
+    "Bloodletting"
+   ],
+   "qty": 6,
+   "item": "Blacksmith's Whetstone",
+   "src": "fubgun 2964085029",
+   "t": 29869
+  },
+  {
+   "runes": [
+    "Cold",
+    "Cyclonic",
+    "Prismatic",
+    "Death",
+    "Tidal",
+    "Moon"
+   ],
+   "qty": 1,
+   "item": "Chilling Flux",
+   "src": "fubgun 2964085029",
+   "t": 29892
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Prismatic"
+   ],
+   "qty": 1,
+   "item": "Orb of Alchemy",
+   "src": "fubgun 2964085029",
+   "t": 30839
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Arcane",
+    "Tidal"
+   ],
+   "qty": 2,
+   "item": "Exalted Orb",
+   "src": "fubgun 2964085029",
+   "t": 30868
+  },
+  {
+   "runes": [
+    "Tidal",
+    "Ward",
+    "Protective",
+    "Stone"
+   ],
+   "qty": 1,
+   "item": "Warding Rune of Glancing",
+   "src": "fubgun 2964085029",
+   "t": 30919
+  },
+  {
+   "runes": [
+    "Toxic",
+    "Time",
+    "Adaptive",
+    "Soul",
+    "Power",
+    "Death"
+   ],
+   "qty": 1,
+   "item": "Void Flux",
+   "src": "fubgun 2964085029",
+   "t": 30934
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Fire",
+    "Electrocuting",
+    "Cold",
+    "Prismatic"
+   ],
+   "qty": 1,
+   "item": "Uncut Skill Gem (Level 19)",
+   "src": "fubgun 2964085029",
+   "t": 30941
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Moon",
+    "Soul",
+    "Cyclonic"
+   ],
+   "qty": 3,
+   "item": "Exalted Orb",
+   "src": "fubgun 2964085029",
+   "t": 30951
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Arcane",
+    "Prismatic",
+    "Life",
+    "Tidal"
+   ],
+   "qty": 1,
+   "item": "Uncut Spirit Gem (Level 19)",
+   "src": "fubgun 2964085029",
+   "t": 30978
+  },
+  {
+   "runes": [
+    "Toxic",
+    "Time",
+    "Adaptive",
+    "Soul",
+    "Power",
+    "Death"
+   ],
+   "qty": 1,
+   "item": "Void Flux",
+   "src": "fubgun 2964085029",
+   "t": 31728
+  },
+  {
+   "runes": [
+    "Rage",
+    "Adaptive",
+    "Bloodletting"
+   ],
+   "qty": 6,
+   "item": "Blacksmith's Whetstone",
+   "src": "fubgun 2964085029",
+   "t": 31753
+  },
+  {
+   "runes": [
+    "Wisdom",
+    "Arcane",
+    "Time",
+    "Adaptive",
+    "Power",
+    "Volcanic",
+    "Death"
+   ],
+   "qty": 1,
+   "item": "Astrid's Creativity",
+   "src": "fubgun 2964085029",
+   "t": 31765
+  },
+  {
+   "runes": [
+    "Toxic",
+    "Moon",
+    "Wisdom",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Unique Jewellery",
+   "src": "fubgun 2964085029",
+   "t": 31795
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Oath",
+    "Adaptive",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Greater Jeweller's Orb",
+   "src": "fubgun 2964085029",
+   "t": 31799
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Wisdom",
+    "Sky",
+    "Arcane",
+    "Rebirth"
+   ],
+   "qty": 1,
+   "item": "Masterwork Rune",
+   "src": "fubgun 2964085029",
+   "t": 32314
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Tidal",
+    "Bloodletting"
+   ],
+   "qty": 1,
+   "item": "Chaos Orb",
+   "src": "fubgun 2964085029",
+   "t": 32320
+  },
+  {
+   "runes": [
+    "Death",
+    "Soul",
+    "Power",
+    "Life"
+   ],
+   "qty": 1,
+   "item": "Divine Orb",
+   "src": "fubgun 2964085029",
+   "t": 32332
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Toxic",
+    "Tidal",
+    "Volcanic"
+   ],
+   "qty": 3,
+   "item": "Glassblower's Bauble",
+   "src": "fubgun 2964085029",
+   "t": 32340
+  },
+  {
+   "runes": [
+    "Sky",
+    "Rebirth",
+    "Momentum",
+    "Rage",
+    "Power",
+    "Electrocuting",
+    "Death"
+   ],
+   "qty": 1,
+   "item": "Transcendent Alloy",
+   "src": "fubgun 2964085029",
+   "t": 32355
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Moon",
+    "Tidal",
+    "Electrocuting"
+   ],
+   "qty": 3,
+   "item": "Orb of Alchemy",
+   "src": "fubgun 2964085029",
+   "t": 32375
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Tidal",
+    "Bloodletting"
+   ],
+   "qty": 1,
+   "item": "Chaos Orb",
+   "src": "fubgun 2964085029",
+   "t": 32928
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Wisdom",
+    "Protective",
+    "Rage",
+    "Bond"
+   ],
+   "qty": 1,
+   "item": "Rare Unique Item",
+   "src": "fubgun 2964085029",
+   "t": 32996
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Moon",
+    "Soul",
+    "Cyclonic"
+   ],
+   "qty": 3,
+   "item": "Exalted Orb",
+   "src": "fubgun 2964085029",
+   "t": 33002
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Soul",
+    "Vision",
+    "Volcanic"
+   ],
+   "qty": 3,
+   "item": "Gemcutter's Prism",
+   "src": "fubgun 2964085029",
+   "t": 33353
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Arcane",
+    "Prismatic",
+    "Life",
+    "Tidal"
+   ],
+   "qty": 1,
+   "item": "Uncut Spirit Gem (Level 19)",
+   "src": "fubgun 2964085029",
+   "t": 33389
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Celestial",
+    "Bond"
+   ],
+   "qty": 2,
+   "item": "Gemcutter's Prism",
+   "src": "fubgun 2964085029",
+   "t": 33403
+  },
+  {
+   "runes": [
+    "Soul",
+    "Fire",
+    "Rage",
+    "Life",
+    "Power",
+    "Wisdom",
+    "Earth"
+   ],
+   "qty": 1,
+   "item": "Passion of Aldur",
+   "src": "fubgun 2964085029",
+   "t": 33415
+  },
+  {
+   "runes": [
+    "Rebirth",
+    "Arcane",
+    "Electrocuting",
+    "Adaptive",
+    "Bond"
+   ],
+   "qty": 3,
+   "item": "Greater Orb of Augmentation",
+   "src": "fubgun 2964085029",
+   "t": 33421
+  },
+  {
+   "runes": [
+    "Volcanic",
+    "Fire",
+    "Cold",
+    "Adaptive",
+    "Bond"
+   ],
+   "qty": 3,
+   "item": "Greater Orb of Transmutation",
+   "src": "fubgun 2964085029",
+   "t": 34237
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Opulent",
+    "Death",
+    "Tempest",
+    "Tidal"
+   ],
+   "qty": 5,
+   "item": "Random Currency",
+   "src": "fubgun 2964085029",
+   "t": 34251
+  },
+  {
+   "runes": [
+    "Earth",
+    "Arcane",
+    "Tidal"
+   ],
+   "qty": 3,
+   "item": "Regal Orb",
+   "src": "fubgun 2964085029",
+   "t": 34274
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Moon",
+    "Toxic",
+    "Power",
+    "Oath"
+   ],
+   "qty": 1,
+   "item": "Sovereign Alloy",
+   "src": "fubgun 2964085029",
+   "t": 34288
+  },
+  {
+   "runes": [
+    "Tempest",
+    "Ward",
+    "Life",
+    "Stone"
+   ],
+   "qty": 1,
+   "item": "Warding Rune of Symbiosis",
+   "src": "fubgun 2964085029",
+   "t": 34290
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Soul",
+    "Fire"
+   ],
+   "qty": 1,
+   "item": "Swift Alloy",
+   "src": "fubgun 2964085029",
+   "t": 34383
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Time",
+    "Arcane",
+    "Electrocuting"
+   ],
+   "qty": 1,
+   "item": "Mystic Alloy",
+   "src": "fubgun 2964085029",
+   "t": 35069
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Sky",
+    "Cold",
+    "Wisdom"
+   ],
+   "qty": 1,
+   "item": "Unique Ring",
+   "src": "fubgun 2964085029",
+   "t": 35073
+  },
+  {
+   "runes": [
+    "Earth",
+    "Cyclonic",
+    "Cold",
+    "Life"
+   ],
+   "qty": 1,
+   "item": "Rune of Liberation",
+   "src": "fubgun 2964085029",
+   "t": 35090
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Life",
+    "Tempest"
+   ],
+   "qty": 1,
+   "item": "Greater Orb of Augmentation",
+   "src": "fubgun 2964085029",
+   "t": 35104
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Arcane",
+    "Prismatic",
+    "Life",
+    "Tidal"
+   ],
+   "qty": 1,
+   "item": "Uncut Spirit Gem (Level 19)",
+   "src": "fubgun 2964085029",
+   "t": 35717
+  },
+  {
+   "runes": [
+    "Tempest",
+    "Vision",
+    "Time",
+    "Celestial",
+    "Wisdom",
+    "Power"
+   ],
+   "qty": 1,
+   "item": "Olroth's Saga",
+   "src": "fubgun 2964085029",
+   "t": 35790
+  },
+  {
+   "runes": [
+    "Lightning",
+    "Celestial",
+    "Prismatic",
+    "Electrocuting",
+    "Oath",
+    "Tempest"
+   ],
+   "qty": 1,
+   "item": "Crackling Flux",
+   "src": "fubgun 2964085029",
+   "t": 35816
+  },
+  {
+   "runes": [
+    "Tidal",
+    "Ward",
+    "Protective",
+    "Stone"
+   ],
+   "qty": 1,
+   "item": "Warding Rune of Glancing",
+   "src": "fubgun 2964085029",
+   "t": 35911
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Soul",
+    "Fire"
+   ],
+   "qty": 1,
+   "item": "Swift Alloy",
+   "src": "fubgun 2964085029",
+   "t": 35913
+  },
+  {
+   "runes": [
+    "Cold",
+    "Cyclonic",
+    "Prismatic",
+    "Death",
+    "Tidal",
+    "Moon"
+   ],
+   "qty": 1,
+   "item": "Chilling Flux",
+   "src": "fubgun 2964085029",
+   "t": 35925
+  },
+  {
+   "runes": [
+    "Vision",
+    "Ward",
+    "Electrocuting",
+    "Stone"
+   ],
+   "qty": 1,
+   "item": "Warding Rune of Annihilation",
+   "src": "fubgun 2964085029",
+   "t": 35952
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Time",
+    "Arcane",
+    "Electrocuting"
+   ],
+   "qty": 1,
+   "item": "Mystic Alloy",
+   "src": "fubgun 2964085029",
+   "t": 36645
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Soul",
+    "Vision",
+    "Volcanic"
+   ],
+   "qty": 3,
+   "item": "Gemcutter's Prism",
+   "src": "fubgun 2964085029",
+   "t": 36659
+  },
+  {
+   "runes": [
+    "Oath",
+    "Cyclonic",
+    "Momentum",
+    "Moon",
+    "Opulent",
+    "Bloodletting"
+   ],
+   "qty": 3,
+   "item": "Greater Regal Orb",
+   "src": "fubgun 2964085029",
+   "t": 36673
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Celestial",
+    "Bond"
+   ],
+   "qty": 2,
+   "item": "Gemcutter's Prism",
+   "src": "fubgun 2964085029",
+   "t": 36690
+  },
+  {
+   "runes": [
+    "Tidal",
+    "Adaptive",
+    "Volcanic"
+   ],
+   "qty": 6,
+   "item": "Arcanist's Etcher",
+   "src": "fubgun 2964085029",
+   "t": 36694
+  },
+  {
+   "runes": [
+    "Oath",
+    "Ward",
+    "Rage",
+    "Volcanic",
+    "Opulent",
+    "Time"
+   ],
+   "qty": 3,
+   "item": "Greater Chaos Orb",
+   "src": "fubgun 2964085029",
+   "t": 36698
+  },
+  {
+   "runes": [
+    "Ward",
+    "Vision",
+    "Stone",
+    "Arcane",
+    "Wisdom",
+    "Time"
+   ],
+   "qty": 1,
+   "item": "Uhtred's Saga",
+   "src": "fubgun 2964085029",
+   "t": 36700
+  },
+  {
+   "runes": [
+    "Oath",
+    "Arcane",
+    "Bond",
+    "Prismatic"
+   ],
+   "qty": 1,
+   "item": "Greater Exalted Orb",
+   "src": "fubgun 2964085029",
+   "t": 36703
+  },
+  {
+   "runes": [
+    "Rage",
+    "Rebirth",
+    "Tidal",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Cyclonic Alloy",
+   "src": "fubgun 2964085029",
+   "t": 37324
+  },
+  {
+   "runes": [
+    "Earth",
+    "Cyclonic",
+    "Cold",
+    "Life"
+   ],
+   "qty": 1,
+   "item": "Rune of Liberation",
+   "src": "fubgun 2964085029",
+   "t": 37340
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Wisdom",
+    "Moon",
+    "Power",
+    "Earth",
+    "Protective",
+    "Prismatic",
+    "Rebirth",
+    "Fire"
+   ],
+   "qty": 1,
+   "item": "Very Rare Unique Item",
+   "src": "fubgun 2964085029",
+   "t": 37348
+  },
+  {
+   "runes": [
+    "Ward",
+    "Life",
+    "Rage",
+    "Stone",
+    "Fire"
+   ],
+   "qty": 1,
+   "item": "Warding Rune of Obsession",
+   "src": "fubgun 2964085029",
+   "t": 37359
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Fire",
+    "Electrocuting",
+    "Cold",
+    "Prismatic"
+   ],
+   "qty": 1,
+   "item": "Uncut Skill Gem (Level 19)",
+   "src": "fubgun 2964085029",
+   "t": 37367
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Opulent",
+    "Death",
+    "Tempest",
+    "Tidal"
+   ],
+   "qty": 5,
+   "item": "Random Currency",
+   "src": "fubgun 2964085029",
+   "t": 37380
+  },
+  {
+   "runes": [
+    "Rage",
+    "Adaptive",
+    "Bloodletting"
+   ],
+   "qty": 6,
+   "item": "Blacksmith's Whetstone",
+   "src": "fubgun 2964085029",
+   "t": 37428
+  },
+  {
+   "runes": [
+    "Time",
+    "Tempest",
+    "Sky",
+    "Wisdom",
+    "Ward",
+    "Oath"
+   ],
+   "qty": 1,
+   "item": "Countess Seske's Rune of Archery",
+   "src": "fubgun 2964085029",
+   "t": 37454
+  },
+  {
+   "runes": [
+    "Earth",
+    "Adaptive",
+    "Moon",
+    "Opulent"
+   ],
+   "qty": 1,
+   "item": "Ancient Rune of Control",
+   "src": "fubgun 2964085029",
+   "t": 38632
+  },
+  {
+   "runes": [
+    "Sky",
+    "Rebirth",
+    "Bloodletting"
+   ],
+   "qty": 1,
+   "item": "Protective Alloy",
+   "src": "fubgun 2964085029",
+   "t": 38633
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Prismatic"
+   ],
+   "qty": 1,
+   "item": "Orb of Alchemy",
+   "src": "fubgun 2964085029",
+   "t": 38637
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Prismatic"
+   ],
+   "qty": 1,
+   "item": "Orb of Alchemy",
+   "src": "fubgun 2962155835",
+   "t": 838
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Soul",
+    "Bloodletting",
+    "Rage",
+    "Sky",
+    "Tempest"
+   ],
+   "qty": 2,
+   "item": "Orb of Chance",
+   "src": "fubgun 2962155835",
+   "t": 848
+  },
+  {
+   "runes": [
+    "Arcane",
+    "Bloodletting",
+    "Celestial",
+    "Opulent"
+   ],
+   "qty": 1,
+   "item": "Ancient Rune of Witchcraft",
+   "src": "fubgun 2962155835",
+   "t": 869
+  },
+  {
+   "runes": [
+    "Death",
+    "Soul",
+    "Power",
+    "Life"
+   ],
+   "qty": 1,
+   "item": "Divine Orb",
+   "src": "fubgun 2962155835",
+   "t": 881
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Toxic",
+    "Tidal",
+    "Volcanic"
+   ],
+   "qty": 3,
+   "item": "Glassblower's Bauble",
+   "src": "fubgun 2962155835",
+   "t": 894
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Time",
+    "Rage",
+    "Bloodletting",
+    "Rebirth"
+   ],
+   "qty": 1,
+   "item": "Orb of Chance",
+   "src": "fubgun 2962155835",
+   "t": 913
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Toxic",
+    "Tidal",
+    "Volcanic"
+   ],
+   "qty": 3,
+   "item": "Glassblower's Bauble",
+   "src": "fubgun 2962155835",
+   "t": 1826
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Rebirth",
+    "Adaptive",
+    "Opulent",
+    "Bond"
+   ],
+   "qty": 1,
+   "item": "Prismatic Alloy",
+   "src": "fubgun 2962155835",
+   "t": 1828
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Arcane",
+    "Prismatic",
+    "Life",
+    "Tidal"
+   ],
+   "qty": 1,
+   "item": "Uncut Spirit Gem (Level 19)",
+   "src": "fubgun 2962155835",
+   "t": 1840
+  },
+  {
+   "runes": [
+    "Sky",
+    "Rebirth",
+    "Bloodletting"
+   ],
+   "qty": 1,
+   "item": "Protective Alloy",
+   "src": "fubgun 2962155835",
+   "t": 1863
+  },
+  {
+   "runes": [
+    "Moon",
+    "Vision",
+    "Bond",
+    "Time",
+    "Wisdom",
+    "Toxic"
+   ],
+   "qty": 1,
+   "item": "Vorana's Saga",
+   "src": "fubgun 2962155835",
+   "t": 1891
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Fire",
+    "Death",
+    "Wisdom",
+    "Protective",
+    "Soul"
+   ],
+   "qty": 1,
+   "item": "Uncut Skill Gem (Level 20)",
+   "src": "fubgun 2962155835",
+   "t": 2762
+  },
+  {
+   "runes": [
+    "Soul",
+    "Cold",
+    "Cyclonic",
+    "Tidal",
+    "Power",
+    "Wisdom",
+    "Bond"
+   ],
+   "qty": 1,
+   "item": "Breath of Aldur",
+   "src": "fubgun 2962155835",
+   "t": 2767
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Death",
+    "Sky",
+    "Oath",
+    "Celestial"
+   ],
+   "qty": 1,
+   "item": "Perfect Orb of Transmutation",
+   "src": "fubgun 2962155835",
+   "t": 2781
+  },
+  {
+   "runes": [
+    "Cyclonic",
+    "Momentum",
+    "Rebirth",
+    "Time",
+    "Moon",
+    "Vision"
+   ],
+   "qty": 1,
+   "item": "Orb of Annulment",
+   "src": "fubgun 2962155835",
+   "t": 2791
+  },
+  {
+   "runes": [
+    "Moon",
+    "Electrocuting",
+    "Cold",
+    "Adaptive"
+   ],
+   "qty": 1,
+   "item": "Rune of Vitality",
+   "src": "fubgun 2962155835",
+   "t": 2803
+  },
+  {
+   "runes": [
+    "Volcanic",
+    "Fire",
+    "Cold",
+    "Adaptive",
+    "Bond"
+   ],
+   "qty": 3,
+   "item": "Greater Orb of Transmutation",
+   "src": "fubgun 2962155835",
+   "t": 2835
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Oath",
+    "Adaptive",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Greater Jeweller's Orb",
+   "src": "fubgun 2962155835",
+   "t": 3485
+  },
+  {
+   "runes": [
+    "Toxic",
+    "Lightning",
+    "Fire",
+    "Arcane"
+   ],
+   "qty": 1,
+   "item": "Ancient Rune of Mechanism",
+   "src": "fubgun 2962155835",
+   "t": 3524
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Oath",
+    "Adaptive",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Greater Jeweller's Orb",
+   "src": "fubgun 2962155835",
+   "t": 3577
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Death",
+    "Opulent",
+    "Tempest",
+    "Time",
+    "Life",
+    "Moon",
+    "Cold"
+   ],
+   "qty": 3,
+   "item": "Perfect Orb of Transmutation",
+   "src": "fubgun 2962155835",
+   "t": 3580
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Sky",
+    "Cold",
+    "Wisdom"
+   ],
+   "qty": 1,
+   "item": "Unique Ring",
+   "src": "fubgun 2962155835",
+   "t": 3584
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Time",
+    "Sky",
+    "Tidal",
+    "Rebirth"
+   ],
+   "qty": 1,
+   "item": "Perfect Orb of Augmentation",
+   "src": "fubgun 2962155835",
+   "t": 4419
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Moon",
+    "Tidal",
+    "Electrocuting"
+   ],
+   "qty": 3,
+   "item": "Orb of Alchemy",
+   "src": "fubgun 2962155835",
+   "t": 4440
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Sky",
+    "Cold",
+    "Wisdom"
+   ],
+   "qty": 1,
+   "item": "Unique Ring",
+   "src": "fubgun 2962155835",
+   "t": 4450
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Arcane",
+    "Tidal"
+   ],
+   "qty": 2,
+   "item": "Exalted Orb",
+   "src": "fubgun 2962155835",
+   "t": 4452
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Oath",
+    "Adaptive",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Greater Jeweller's Orb",
+   "src": "fubgun 2962155835",
+   "t": 4470
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Cold",
+    "Fire",
+    "Wisdom"
+   ],
+   "qty": 1,
+   "item": "Unique Amulet",
+   "src": "fubgun 2962155835",
+   "t": 4489
+  },
+  {
+   "runes": [
+    "Toxic",
+    "Adaptive",
+    "Arcane",
+    "Opulent"
+   ],
+   "qty": 1,
+   "item": "Ancient Rune of Decay",
+   "src": "fubgun 2962155835",
+   "t": 11906
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Arcane",
+    "Tidal"
+   ],
+   "qty": 2,
+   "item": "Exalted Orb",
+   "src": "fubgun 2962155835",
+   "t": 11909
+  },
+  {
+   "runes": [
+    "Death",
+    "Soul",
+    "Power",
+    "Life"
+   ],
+   "qty": 1,
+   "item": "Divine Orb",
+   "src": "fubgun 2962155835",
+   "t": 11943
+  },
+  {
+   "runes": [
+    "Lightning",
+    "Celestial",
+    "Prismatic",
+    "Electrocuting",
+    "Oath",
+    "Tempest"
+   ],
+   "qty": 1,
+   "item": "Crackling Flux",
+   "src": "fubgun 2962155835",
+   "t": 11948
+  },
+  {
+   "runes": [
+    "Volcanic",
+    "Fire",
+    "Cold",
+    "Adaptive",
+    "Bond"
+   ],
+   "qty": 3,
+   "item": "Greater Orb of Transmutation",
+   "src": "fubgun 2962155835",
+   "t": 12424
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Rebirth",
+    "Adaptive",
+    "Opulent",
+    "Bond"
+   ],
+   "qty": 1,
+   "item": "Prismatic Alloy",
+   "src": "fubgun 2962155835",
+   "t": 12447
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Toxic",
+    "Tidal"
+   ],
+   "qty": 2,
+   "item": "Glassblower's Bauble",
+   "src": "fubgun 2962155835",
+   "t": 12459
+  },
+  {
+   "runes": [
+    "Toxic",
+    "Lightning",
+    "Fire",
+    "Arcane"
+   ],
+   "qty": 1,
+   "item": "Ancient Rune of Mechanism",
+   "src": "fubgun 2962155835",
+   "t": 12503
+  },
+  {
+   "runes": [
+    "Toxic",
+    "Lightning",
+    "Fire",
+    "Arcane"
+   ],
+   "qty": 1,
+   "item": "Ancient Rune of Mechanism",
+   "src": "fubgun 2962155835",
+   "t": 12907
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Arcane",
+    "Tidal"
+   ],
+   "qty": 2,
+   "item": "Exalted Orb",
+   "src": "fubgun 2962155835",
+   "t": 12910
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Soul",
+    "Fire"
+   ],
+   "qty": 1,
+   "item": "Swift Alloy",
+   "src": "fubgun 2962155835",
+   "t": 12911
+  },
+  {
+   "runes": [
+    "Oath",
+    "Cyclonic",
+    "Momentum",
+    "Moon",
+    "Opulent",
+    "Bloodletting"
+   ],
+   "qty": 3,
+   "item": "Greater Regal Orb",
+   "src": "fubgun 2962155835",
+   "t": 12915
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Death",
+    "Opulent",
+    "Tempest",
+    "Time",
+    "Life",
+    "Moon",
+    "Cold"
+   ],
+   "qty": 3,
+   "item": "Perfect Orb of Transmutation",
+   "src": "fubgun 2962155835",
+   "t": 13495
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Opulent",
+    "Death",
+    "Tempest",
+    "Tidal"
+   ],
+   "qty": 5,
+   "item": "Random Currency",
+   "src": "fubgun 2962155835",
+   "t": 15414
+  },
+  {
+   "runes": [
+    "Fire",
+    "Earth",
+    "Prismatic",
+    "Soul",
+    "Rage",
+    "Rebirth"
+   ],
+   "qty": 1,
+   "item": "Blazing Flux",
+   "src": "fubgun 2962155835",
+   "t": 15428
+  },
+  {
+   "runes": [
+    "Rebirth",
+    "Stone",
+    "Electrocuting"
+   ],
+   "qty": 1,
+   "item": "Warding Rune of Nourishment",
+   "src": "fubgun 2962155835",
+   "t": 15446
+  },
+  {
+   "runes": [
+    "Ward",
+    "Vision",
+    "Stone",
+    "Arcane",
+    "Wisdom",
+    "Time"
+   ],
+   "qty": 1,
+   "item": "Uhtred's Saga",
+   "src": "fubgun 2962155835",
+   "t": 15456
+  },
+  {
+   "runes": [
+    "Rage",
+    "Rebirth",
+    "Tidal",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Cyclonic Alloy",
+   "src": "fubgun 2962155835",
+   "t": 15467
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Life",
+    "Cold"
+   ],
+   "qty": 1,
+   "item": "Greater Orb of Transmutation",
+   "src": "fubgun 2962155835",
+   "t": 15513
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Time",
+    "Rage",
+    "Bloodletting",
+    "Rebirth"
+   ],
+   "qty": 1,
+   "item": "Orb of Chance",
+   "src": "fubgun 2962155835",
+   "t": 15542
+  },
+  {
+   "runes": [
+    "Earth",
+    "Arcane",
+    "Tidal"
+   ],
+   "qty": 3,
+   "item": "Regal Orb",
+   "src": "fubgun 2962155835",
+   "t": 16297
+  },
+  {
+   "runes": [
+    "Sky",
+    "Rebirth",
+    "Momentum",
+    "Rage",
+    "Power",
+    "Electrocuting",
+    "Death"
+   ],
+   "qty": 1,
+   "item": "Transcendent Alloy",
+   "src": "fubgun 2962155835",
+   "t": 16302
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Toxic",
+    "Tidal"
+   ],
+   "qty": 2,
+   "item": "Glassblower's Bauble",
+   "src": "fubgun 2962155835",
+   "t": 16395
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Arcane",
+    "Prismatic",
+    "Life",
+    "Tidal"
+   ],
+   "qty": 1,
+   "item": "Uncut Spirit Gem (Level 19)",
+   "src": "fubgun 2962155835",
+   "t": 16414
+  },
+  {
+   "runes": [
+    "Rage",
+    "Bond",
+    "Cold",
+    "Fire",
+    "Power",
+    "Bloodletting",
+    "Opulent",
+    "Stone"
+   ],
+   "qty": 1,
+   "item": "Vorana's Carnage",
+   "src": "fubgun 2962155835",
+   "t": 18057
+  },
+  {
+   "runes": [
+    "Rebirth",
+    "Arcane",
+    "Electrocuting",
+    "Adaptive",
+    "Bond"
+   ],
+   "qty": 3,
+   "item": "Greater Orb of Augmentation",
+   "src": "fubgun 2962155835",
+   "t": 18117
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Time",
+    "Opulent",
+    "Fire",
+    "Time",
+    "Vision",
+    "Bloodletting",
+    "Rebirth"
+   ],
+   "qty": 3,
+   "item": "Perfect Orb of Augmentation",
+   "src": "fubgun 2962155835",
+   "t": 18129
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Tidal",
+    "Bloodletting"
+   ],
+   "qty": 1,
+   "item": "Chaos Orb",
+   "src": "fubgun 2962155835",
+   "t": 19127
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Arcane",
+    "Tidal"
+   ],
+   "qty": 2,
+   "item": "Exalted Orb",
+   "src": "fubgun 2962155835",
+   "t": 19129
+  },
+  {
+   "runes": [
+    "Arcane",
+    "Bloodletting",
+    "Celestial",
+    "Opulent"
+   ],
+   "qty": 1,
+   "item": "Ancient Rune of Witchcraft",
+   "src": "fubgun 2962155835",
+   "t": 19139
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Moon",
+    "Tidal",
+    "Electrocuting"
+   ],
+   "qty": 3,
+   "item": "Orb of Alchemy",
+   "src": "fubgun 2962155835",
+   "t": 19177
+  },
+  {
+   "runes": [
+    "Tidal",
+    "Rage",
+    "Toxic",
+    "Time",
+    "Momentum"
+   ],
+   "qty": 1,
+   "item": "The Greatwolf's Rune of Willpower",
+   "src": "fubgun 2962155835",
+   "t": 19683
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Fire",
+    "Electrocuting",
+    "Cold",
+    "Prismatic"
+   ],
+   "qty": 1,
+   "item": "Uncut Skill Gem (Level 19)",
+   "src": "fubgun 2962155835",
+   "t": 19699
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Arcane",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Lesser Jeweller's Orb",
+   "src": "fubgun 2962155835",
+   "t": 19715
+  },
+  {
+   "runes": [
+    "Ward",
+    "Vision",
+    "Stone",
+    "Arcane",
+    "Wisdom",
+    "Time"
+   ],
+   "qty": 1,
+   "item": "Uhtred's Saga",
+   "src": "fubgun 2962155835",
+   "t": 19727
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Time",
+    "Arcane",
+    "Electrocuting"
+   ],
+   "qty": 1,
+   "item": "Mystic Alloy",
+   "src": "fubgun 2962155835",
+   "t": 19729
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Moon",
+    "Soul",
+    "Cyclonic"
+   ],
+   "qty": 3,
+   "item": "Exalted Orb",
+   "src": "fubgun 2962155835",
+   "t": 19759
+  },
+  {
+   "runes": [
+    "Protective",
+    "Ward",
+    "Fire"
+   ],
+   "qty": 1,
+   "item": "Greater Charging Rune",
+   "src": "fubgun 2962155835",
+   "t": 19764
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Toxic",
+    "Tidal",
+    "Volcanic"
+   ],
+   "qty": 3,
+   "item": "Glassblower's Bauble",
+   "src": "fubgun 2962155835",
+   "t": 19775
+  },
+  {
+   "runes": [
+    "Moon",
+    "Adaptive",
+    "Cold"
+   ],
+   "qty": 6,
+   "item": "Armourer's Scrap",
+   "src": "fubgun 2962155835",
+   "t": 19788
+  },
+  {
+   "runes": [
+    "Toxic",
+    "Time",
+    "Adaptive",
+    "Soul",
+    "Power",
+    "Death"
+   ],
+   "qty": 1,
+   "item": "Void Flux",
+   "src": "fubgun 2962155835",
+   "t": 21039
+  },
+  {
+   "runes": [
+    "Rebirth",
+    "Arcane",
+    "Electrocuting",
+    "Adaptive",
+    "Bond"
+   ],
+   "qty": 3,
+   "item": "Greater Orb of Augmentation",
+   "src": "fubgun 2962155835",
+   "t": 21043
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Soul",
+    "Vision",
+    "Volcanic"
+   ],
+   "qty": 3,
+   "item": "Gemcutter's Prism",
+   "src": "fubgun 2962155835",
+   "t": 21052
+  },
+  {
+   "runes": [
+    "Tempest",
+    "Vision",
+    "Time",
+    "Celestial",
+    "Wisdom",
+    "Power"
+   ],
+   "qty": 1,
+   "item": "Olroth's Saga",
+   "src": "fubgun 2962155835",
+   "t": 21056
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Arcane",
+    "Tidal"
+   ],
+   "qty": 2,
+   "item": "Exalted Orb",
+   "src": "fubgun 2962155835",
+   "t": 21063
+  },
+  {
+   "runes": [
+    "Protective",
+    "Sky",
+    "Earth",
+    "Stone",
+    "Death",
+    "Ward"
+   ],
+   "qty": 1,
+   "item": "Voltaic Barrier (higher tier)",
+   "src": "fubgun 2962155835",
+   "t": 21065
+  },
+  {
+   "runes": [
+    "Oath",
+    "Cyclonic",
+    "Momentum",
+    "Moon",
+    "Opulent",
+    "Bloodletting"
+   ],
+   "qty": 3,
+   "item": "Greater Regal Orb",
+   "src": "fubgun 2962155835",
+   "t": 21070
+  },
+  {
+   "runes": [
+    "Oath",
+    "Cyclonic",
+    "Life",
+    "Moon"
+   ],
+   "qty": 1,
+   "item": "Greater Regal Orb",
+   "src": "fubgun 2962155835",
+   "t": 21823
+  },
+  {
+   "runes": [
+    "Time",
+    "Ward",
+    "Arcane",
+    "Wisdom",
+    "Sky",
+    "Oath"
+   ],
+   "qty": 1,
+   "item": "Hedgewitch Assandra's Rune of Wisdom",
+   "src": "fubgun 2962155835",
+   "t": 21829
+  },
+  {
+   "runes": [
+    "Arcane",
+    "Cyclonic",
+    "Fire",
+    "Protective"
+   ],
+   "qty": 1,
+   "item": "Rune of Foundations",
+   "src": "fubgun 2962155835",
+   "t": 21831
+  },
+  {
+   "runes": [
+    "Volcanic",
+    "Cyclonic",
+    "Stone",
+    "Rage"
+   ],
+   "qty": 1,
+   "item": "Ancient Rune of Blades",
+   "src": "fubgun 2962155835",
+   "t": 21841
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Rebirth",
+    "Adaptive",
+    "Opulent",
+    "Bond"
+   ],
+   "qty": 1,
+   "item": "Prismatic Alloy",
+   "src": "fubgun 2962155835",
+   "t": 23185
+  },
+  {
+   "runes": [
+    "Cyclonic",
+    "Arcane",
+    "Vision",
+    "Rebirth",
+    "Cyclonic",
+    "Lightning",
+    "Power"
+   ],
+   "qty": 2,
+   "item": "Orb of Annulment",
+   "src": "fubgun 2962155835",
+   "t": 23199
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Moon",
+    "Tidal",
+    "Electrocuting"
+   ],
+   "qty": 3,
+   "item": "Orb of Alchemy",
+   "src": "fubgun 2962155835",
+   "t": 23220
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Life",
+    "Tempest"
+   ],
+   "qty": 1,
+   "item": "Greater Orb of Augmentation",
+   "src": "fubgun 2962155835",
+   "t": 23227
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Fire",
+    "Electrocuting",
+    "Cold",
+    "Prismatic"
+   ],
+   "qty": 1,
+   "item": "Uncut Skill Gem (Level 19)",
+   "src": "fubgun 2962155835",
+   "t": 23243
+  },
+  {
+   "runes": [
+    "Volcanic",
+    "Rebirth",
+    "Tidal"
+   ],
+   "qty": 1,
+   "item": "Expansive Alloy",
+   "src": "fubgun 2962155835",
+   "t": 23676
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Oath",
+    "Fire",
+    "Rebirth"
+   ],
+   "qty": 2,
+   "item": "Chaos Orb",
+   "src": "fubgun 2962155835",
+   "t": 23686
+  },
+  {
+   "runes": [
+    "Earth",
+    "Ward",
+    "Stone"
+   ],
+   "qty": 1,
+   "item": "Thaumaturgic Flux (Level 18)",
+   "src": "fubgun 2962155835",
+   "t": 23710
+  },
+  {
+   "runes": [
+    "Cold",
+    "Cyclonic",
+    "Prismatic",
+    "Death",
+    "Tidal",
+    "Moon"
+   ],
+   "qty": 1,
+   "item": "Chilling Flux",
+   "src": "fubgun 2962155835",
+   "t": 23727
+  },
+  {
+   "runes": [
+    "Tempest",
+    "Celestial",
+    "Protective",
+    "Ward",
+    "Wisdom",
+    "Oath"
+   ],
+   "qty": 1,
+   "item": "Skyfall (higher tier)",
+   "src": "fubgun 2962155835",
+   "t": 24301
+  },
+  {
+   "runes": [
+    "Earth",
+    "Adaptive",
+    "Moon",
+    "Opulent"
+   ],
+   "qty": 1,
+   "item": "Ancient Rune of Control",
+   "src": "fubgun 2962155835",
+   "t": 24328
+  },
+  {
+   "runes": [
+    "Sky",
+    "Cyclonic",
+    "Momentum",
+    "Vision"
+   ],
+   "qty": 1,
+   "item": "Rune of Consistency",
+   "src": "fubgun 2962155835",
+   "t": 24355
+  },
+  {
+   "runes": [
+    "Arcane",
+    "Prismatic",
+    "Electrocuting",
+    "Ward",
+    "Wisdom",
+    "Oath"
+   ],
+   "qty": 1,
+   "item": "Animus Exchange (higher tier)",
+   "src": "fubgun 2962155835",
+   "t": 24368
+  },
+  {
+   "runes": [
+    "Lightning",
+    "Ward",
+    "Electrocuting"
+   ],
+   "qty": 1,
+   "item": "Warding Rune of Reinforcement",
+   "src": "fubgun 2962155835",
+   "t": 24377
+  },
+  {
+   "runes": [
+    "Earth",
+    "Bond",
+    "Protective",
+    "Prismatic",
+    "Power",
+    "Life",
+    "Opulent",
+    "Adaptive"
+   ],
+   "qty": 1,
+   "item": "Medved's Tending",
+   "src": "fubgun 2962155835",
+   "t": 24390
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Toxic",
+    "Tidal",
+    "Volcanic"
+   ],
+   "qty": 3,
+   "item": "Glassblower's Bauble",
+   "src": "fubgun 2962155835",
+   "t": 25252
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Arcane",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Lesser Jeweller's Orb",
+   "src": "fubgun 2962155835",
+   "t": 25265
+  },
+  {
+   "runes": [
+    "Arcane",
+    "Bloodletting",
+    "Celestial",
+    "Opulent"
+   ],
+   "qty": 1,
+   "item": "Ancient Rune of Witchcraft",
+   "src": "fubgun 2962155835",
+   "t": 25281
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Time",
+    "Sky",
+    "Tidal",
+    "Rebirth"
+   ],
+   "qty": 1,
+   "item": "Perfect Orb of Augmentation",
+   "src": "fubgun 2962155835",
+   "t": 25286
+  },
+  {
+   "runes": [
+    "Death",
+    "Toxic",
+    "Cold",
+    "Time",
+    "Arcane"
+   ],
+   "qty": 1,
+   "item": "Fenumus' Rune of Draining",
+   "src": "fubgun 2962155835",
+   "t": 25293
+  },
+  {
+   "runes": [
+    "Death",
+    "Soul",
+    "Power",
+    "Life",
+    "Vision",
+    "Celestial"
+   ],
+   "qty": 3,
+   "item": "Divine Orb",
+   "src": "fubgun 2962155835",
+   "t": 25305
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Soul",
+    "Fire"
+   ],
+   "qty": 1,
+   "item": "Swift Alloy",
+   "src": "fubgun 2962155835",
+   "t": 25697
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Opulent",
+    "Death",
+    "Tempest",
+    "Tidal"
+   ],
+   "qty": 5,
+   "item": "Random Currency",
+   "src": "fubgun 2962155835",
+   "t": 25703
+  },
+  {
+   "runes": [
+    "Moon",
+    "Adaptive",
+    "Cold"
+   ],
+   "qty": 6,
+   "item": "Armourer's Scrap",
+   "src": "fubgun 2962155835",
+   "t": 25710
+  },
+  {
+   "runes": [
+    "Death",
+    "Soul",
+    "Power",
+    "Life",
+    "Vision"
+   ],
+   "qty": 2,
+   "item": "Divine Orb",
+   "src": "fubgun 2962155835",
+   "t": 25717
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Life",
+    "Cold"
+   ],
+   "qty": 1,
+   "item": "Greater Orb of Transmutation",
+   "src": "fubgun 2962155835",
+   "t": 25721
+  },
+  {
+   "runes": [
+    "Moon",
+    "Cyclonic",
+    "Lightning",
+    "Protective"
+   ],
+   "qty": 1,
+   "item": "Rune of the Blossom",
+   "src": "fubgun 2962155835",
+   "t": 27179
+  },
+  {
+   "runes": [
+    "Cyclonic",
+    "Earth",
+    "Protective",
+    "Lightning",
+    "Life"
+   ],
+   "qty": 1,
+   "item": "Repulsion (higher tier)",
+   "src": "fubgun 2962155835",
+   "t": 27219
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Bond",
+    "Ward",
+    "Wisdom"
+   ],
+   "qty": 1,
+   "item": "Unique Belt",
+   "src": "fubgun 2962155835",
+   "t": 27225
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Arcane",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Lesser Jeweller's Orb",
+   "src": "fubgun 2962155835",
+   "t": 27634
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Prismatic"
+   ],
+   "qty": 1,
+   "item": "Orb of Alchemy",
+   "src": "fubgun 2962155835",
+   "t": 27670
+  },
+  {
+   "runes": [
+    "Arcane",
+    "Earth",
+    "Ward",
+    "Vision",
+    "Soul"
+   ],
+   "qty": 1,
+   "item": "Skill Level 20: Powered by Verisium",
+   "src": "fubgun 2962155835",
+   "t": 28215
+  },
+  {
+   "runes": [
+    "Sky",
+    "Electrocuting",
+    "Fire",
+    "Protective"
+   ],
+   "qty": 1,
+   "item": "Rune of the Prism",
+   "src": "fubgun 2962155835",
+   "t": 28228
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Toxic",
+    "Tidal"
+   ],
+   "qty": 2,
+   "item": "Glassblower's Bauble",
+   "src": "fubgun 2962155835",
+   "t": 28240
+  },
+  {
+   "runes": [
+    "Time",
+    "Bloodletting",
+    "Cyclonic",
+    "Wisdom",
+    "Death",
+    "Oath"
+   ],
+   "qty": 1,
+   "item": "Farrul's Rune of the Chase",
+   "src": "fubgun 2962155835",
+   "t": 28252
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Wisdom",
+    "Sky",
+    "Arcane",
+    "Rebirth"
+   ],
+   "qty": 1,
+   "item": "Masterwork Rune",
+   "src": "fubgun 2962155835",
+   "t": 28256
+  },
+  {
+   "runes": [
+    "Rebirth",
+    "Arcane",
+    "Electrocuting",
+    "Adaptive",
+    "Bond"
+   ],
+   "qty": 3,
+   "item": "Greater Orb of Augmentation",
+   "src": "fubgun 2962155835",
+   "t": 28261
+  },
+  {
+   "runes": [
+    "Protective",
+    "Ward",
+    "Fire"
+   ],
+   "qty": 1,
+   "item": "Greater Charging Rune",
+   "src": "fubgun 2962155835",
+   "t": 28894
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Celestial",
+    "Bond"
+   ],
+   "qty": 2,
+   "item": "Gemcutter's Prism",
+   "src": "fubgun 2962155835",
+   "t": 28902
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Prismatic"
+   ],
+   "qty": 1,
+   "item": "Orb of Alchemy",
+   "src": "fubgun 2962155835",
+   "t": 28970
+  },
+  {
+   "runes": [
+    "Rage",
+    "Rebirth",
+    "Tidal",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Cyclonic Alloy",
+   "src": "fubgun 2962155835",
+   "t": 28980
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Life",
+    "Tempest"
+   ],
+   "qty": 1,
+   "item": "Greater Orb of Augmentation",
+   "src": "fubgun 2962155835",
+   "t": 28981
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Fire",
+    "Electrocuting",
+    "Cold",
+    "Prismatic"
+   ],
+   "qty": 1,
+   "item": "Uncut Skill Gem (Level 19)",
+   "src": "fubgun 2962155835",
+   "t": 29001
+  },
+  {
+   "runes": [
+    "Ward",
+    "Rebirth",
+    "Time",
+    "Cold",
+    "Power",
+    "Prismatic",
+    "Moon",
+    "Wisdom"
+   ],
+   "qty": 1,
+   "item": "The Runefather's Alloy",
+   "src": "fubgun 2962155835",
+   "t": 29962
+  },
+  {
+   "runes": [
+    "Rage",
+    "Adaptive",
+    "Bloodletting"
+   ],
+   "qty": 6,
+   "item": "Blacksmith's Whetstone",
+   "src": "fubgun 2962155835",
+   "t": 29992
+  },
+  {
+   "runes": [
+    "Tidal",
+    "Cold",
+    "Cyclonic",
+    "Time",
+    "Tempest"
+   ],
+   "qty": 1,
+   "item": "Lady Hestra's Rune of Winter",
+   "src": "fubgun 2962155835",
+   "t": 30027
+  },
+  {
+   "runes": [
+    "Earth",
+    "Ward",
+    "Stone"
+   ],
+   "qty": 1,
+   "item": "Thaumaturgic Flux (Level 18)",
+   "src": "fubgun 2962155835",
+   "t": 30047
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Time",
+    "Rage",
+    "Bloodletting",
+    "Rebirth"
+   ],
+   "qty": 1,
+   "item": "Orb of Chance",
+   "src": "fubgun 2962155835",
+   "t": 30054
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Tidal",
+    "Bloodletting"
+   ],
+   "qty": 1,
+   "item": "Chaos Orb",
+   "src": "fubgun 2962155835",
+   "t": 30146
+  },
+  {
+   "runes": [
+    "Earth",
+    "Ward",
+    "Stone"
+   ],
+   "qty": 1,
+   "item": "Thaumaturgic Flux (Level 18)",
+   "src": "fubgun 2962155835",
+   "t": 30156
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Fire",
+    "Electrocuting",
+    "Cold",
+    "Prismatic"
+   ],
+   "qty": 1,
+   "item": "Uncut Skill Gem (Level 19)",
+   "src": "fubgun 2962155835",
+   "t": 30820
+  },
+  {
+   "runes": [
+    "Vision",
+    "Bloodletting",
+    "Bond",
+    "Time",
+    "Rage"
+   ],
+   "qty": 1,
+   "item": "Farrul's Rune of the Hunt",
+   "src": "fubgun 2962155835",
+   "t": 30834
+  },
+  {
+   "runes": [
+    "Cold",
+    "Ward",
+    "Electrocuting"
+   ],
+   "qty": 1,
+   "item": "Warding Rune of Courage",
+   "src": "fubgun 2962155835",
+   "t": 30838
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Arcane",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Lesser Jeweller's Orb",
+   "src": "fubgun 2962155835",
+   "t": 30845
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Rebirth",
+    "Adaptive",
+    "Opulent",
+    "Bond"
+   ],
+   "qty": 1,
+   "item": "Prismatic Alloy",
+   "src": "fubgun 2962155835",
+   "t": 31421
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Wisdom",
+    "Sky",
+    "Arcane",
+    "Rebirth"
+   ],
+   "qty": 1,
+   "item": "Masterwork Rune",
+   "src": "fubgun 2962155835",
+   "t": 31423
+  },
+  {
+   "runes": [
+    "Rebirth",
+    "Prismatic",
+    "Ward",
+    "Toxic",
+    "Soul"
+   ],
+   "qty": 1,
+   "item": "Skill Level 20: Bitter Dead",
+   "src": "fubgun 2962155835",
+   "t": 32603
+  },
+  {
+   "runes": [
+    "Sky",
+    "Tidal",
+    "Electrocuting",
+    "Tempest"
+   ],
+   "qty": 1,
+   "item": "Rune of Confrontation",
+   "src": "fubgun 2962155835",
+   "t": 32612
+  },
+  {
+   "runes": [
+    "Cyclonic",
+    "Tempest",
+    "Lightning",
+    "Toxic",
+    "Life"
+   ],
+   "qty": 1,
+   "item": "Fragments Of The Past (higher tier)",
+   "src": "fubgun 2962155835",
+   "t": 32626
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Toxic",
+    "Tidal"
+   ],
+   "qty": 2,
+   "item": "Glassblower's Bauble",
+   "src": "fubgun 2962155835",
+   "t": 32669
+  },
+  {
+   "runes": [
+    "Celestial",
+    "Wisdom",
+    "Protective",
+    "Rage",
+    "Bond"
+   ],
+   "qty": 1,
+   "item": "Rare Unique Item",
+   "src": "fubgun 2962155835",
+   "t": 32691
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Tidal",
+    "Bloodletting"
+   ],
+   "qty": 1,
+   "item": "Chaos Orb",
+   "src": "fubgun 2962155835",
+   "t": 32718
+  },
+  {
+   "runes": [
+    "Adaptive",
+    "Rebirth",
+    "Time",
+    "Arcane",
+    "Electrocuting"
+   ],
+   "qty": 1,
+   "item": "Mystic Alloy",
+   "src": "fubgun 2962155835",
+   "t": 32780
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Arcane",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Lesser Jeweller's Orb",
+   "src": "fubgun 2962155835",
+   "t": 32783
+  },
+  {
+   "runes": [
+    "Sky",
+    "Rebirth",
+    "Momentum",
+    "Rage",
+    "Power",
+    "Electrocuting",
+    "Death"
+   ],
+   "qty": 1,
+   "item": "Transcendent Alloy",
+   "src": "fubgun 2962155835",
+   "t": 33615
+  },
+  {
+   "runes": [
+    "Arcane",
+    "Momentum",
+    "Lightning",
+    "Vision"
+   ],
+   "qty": 1,
+   "item": "Rune of Reach",
+   "src": "fubgun 2962155835",
+   "t": 33640
+  },
+  {
+   "runes": [
+    "Prismatic",
+    "Arcane",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Lesser Jeweller's Orb",
+   "src": "fubgun 2962155835",
+   "t": 33645
+  },
+  {
+   "runes": [
+    "Momentum",
+    "Fire",
+    "Electrocuting",
+    "Cold",
+    "Prismatic"
+   ],
+   "qty": 1,
+   "item": "Uncut Skill Gem (Level 19)",
+   "src": "fubgun 2962155835",
+   "t": 34978
+  },
+  {
+   "runes": [
+    "Volcanic",
+    "Sky",
+    "Fire",
+    "Volcanic",
+    "Bond",
+    "Ward"
+   ],
+   "qty": 1,
+   "item": "Explosive Transmutation (higher tier)",
+   "src": "fubgun 2962155835",
+   "t": 34991
+  },
+  {
+   "runes": [
+    "Vision",
+    "Protective",
+    "Electrocuting"
+   ],
+   "qty": 1,
+   "item": "Warding Rune of Protection",
+   "src": "fubgun 2962155835",
+   "t": 34998
+  },
+  {
+   "runes": [
+    "Volcanic",
+    "Fire",
+    "Cold",
+    "Adaptive",
+    "Bond"
+   ],
+   "qty": 3,
+   "item": "Greater Orb of Transmutation",
+   "src": "fubgun 2962155835",
+   "t": 35002
+  },
+  {
+   "runes": [
+    "Rage",
+    "Adaptive",
+    "Bloodletting"
+   ],
+   "qty": 6,
+   "item": "Blacksmith's Whetstone",
+   "src": "fubgun 2962155835",
+   "t": 35853
+  },
+  {
+   "runes": [
+    "Rage",
+    "Rebirth",
+    "Tidal",
+    "Cyclonic"
+   ],
+   "qty": 1,
+   "item": "Cyclonic Alloy",
+   "src": "fubgun 2962155835",
+   "t": 35855
+  },
+  {
+   "runes": [
+    "Cyclonic",
+    "Volcanic",
+    "Celestial",
+    "Fire",
+    "Life"
+   ],
+   "qty": 1,
+   "item": "Detonate Living (higher tier)",
+   "src": "fubgun 2962155835",
+   "t": 35885
+  },
+  {
+   "runes": [
+    "Earth",
+    "Adaptive",
+    "Moon",
+    "Opulent"
+   ],
+   "qty": 1,
+   "item": "Ancient Rune of Control",
+   "src": "fubgun 2962155835",
+   "t": 35903
+  }
+ ]
+}

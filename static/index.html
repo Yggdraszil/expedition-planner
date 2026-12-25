@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Expedition planner</title>
+<style>
+  /* Aether Noir: midnight navy with cyan, violet, gold, pink and teal. */
+  :root {
+    --base:#050814; --surface:#080C1C; --raised:#111729; --raised-high:#172039; --border:#27314A;
+    --fg:#D4DBEF; --fg-bright:#E6EBFF; --muted:#7186C2; --subtle:#A4B3D2;
+    --cyan:#5AE7FF; --blue:#89A6FF; --violet:#C79DFF; --gold:#FFCF66; --pink:#FF85D1; --teal:#66E5CA; --orange:#FFB17D; --red:#FF6B8A;
+    --cyan-wash:rgba(90,231,255,.10); --violet-wash:rgba(199,157,255,.13); --gold-wash:rgba(255,207,102,.13); --blue-wash:rgba(137,166,255,.14);
+    --radius:8px;
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--base); color:var(--fg); font:14px/1.5 Inter,system-ui,sans-serif; height:100vh; display:flex; flex-direction:column; }
+  ::selection { background:var(--blue-wash); }
+  ::-webkit-scrollbar { width:10px; height:10px; } ::-webkit-scrollbar-thumb { background:var(--border); border-radius:5px; border:2px solid var(--surface); }
+
+  /* --- top bar --- */
+  header { display:flex; gap:8px; align-items:center; height:52px; padding:0 14px; background:var(--surface); border-bottom:1px solid var(--border); flex:none; }
+  .brand { display:flex; align-items:center; gap:9px; font-weight:600; color:var(--fg-bright); margin-right:10px; letter-spacing:.01em; white-space:nowrap; }
+  .brand .rune { color:var(--cyan); font-size:20px; line-height:1; }
+  .grow { flex:1; }
+  button, select, .btn { background:var(--raised); color:var(--fg); border:1px solid var(--border); border-radius:var(--radius); padding:6px 12px; font:inherit; cursor:pointer; transition:border-color .12s, background .12s, color .12s; white-space:nowrap; }
+  button:hover, .btn:hover, select:hover { border-color:var(--muted); background:var(--raised-high); }
+  button:focus-visible, .btn:focus-within, select:focus-visible, input:focus-visible { outline:2px solid var(--cyan); outline-offset:1px; }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  button.primary, .btn.primary { background:var(--cyan); border-color:var(--cyan); color:#03151D; font-weight:600; }
+  button.primary:hover { background:#8AF0FF; border-color:#8AF0FF; }
+  button.ghost, .btn.ghost { background:transparent; border-color:transparent; color:var(--subtle); }
+  button.ghost:hover, .btn.ghost:hover { background:var(--raised); color:var(--fg-bright); }
+  button.on { background:var(--cyan-wash); border-color:var(--cyan); color:var(--cyan); }
+  button.x { padding:1px 8px; font-size:12.5px; background:transparent; color:var(--muted); }
+  button.x:hover { color:var(--fg-bright); }
+  button.link { background:none; border:none; padding:0; color:var(--cyan); }
+  .menu { position:relative; }
+  .menu summary { list-style:none; } .menu summary::-webkit-details-marker { display:none; }
+  .menu .pop { position:absolute; right:0; top:calc(100% + 6px); z-index:20; min-width:190px; padding:6px; display:flex; flex-direction:column; gap:2px;
+    background:var(--raised); border:1px solid var(--border); border-radius:var(--radius); box-shadow:0 12px 32px rgba(0,0,0,.55); }
+  .menu .pop > * { text-align:left; background:transparent; border-color:transparent; }
+  .menu .pop > *:hover { background:var(--raised-high); }
+
+  /* --- map --- */
+  main { flex:1; display:flex; min-height:0; }
+  #stage { flex:1; overflow:hidden; position:relative; background:var(--base); }
+  #stage.drag::after { content:"Drop the screenshot"; position:absolute; inset:10px; border:2px dashed var(--cyan); border-radius:14px; background:var(--cyan-wash);
+    display:flex; align-items:center; justify-content:center; color:var(--cyan); font-size:18px; pointer-events:none; }
+  #empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:24px; }
+  .card { max-width:440px; padding:28px 30px; background:var(--surface); border:1px solid var(--border); border-radius:14px; }
+  .card h2 { margin:0 0 14px; font-size:18px; font-weight:600; color:var(--fg-bright); }
+  .card ol { margin:0 0 18px; padding:0; list-style:none; counter-reset:step; }
+  .card li { counter-increment:step; display:flex; gap:12px; padding:7px 0; color:var(--subtle); }
+  .card li::before { content:counter(step); flex:none; width:22px; height:22px; border-radius:50%; background:var(--cyan-wash); color:var(--cyan); font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .card kbd { font:12px "JetBrainsMono Nerd Font","JetBrains Mono",ui-monospace,monospace; background:var(--raised); border:1px solid var(--border); border-radius:5px; padding:1px 6px; color:var(--fg-bright); }
+  #status { position:absolute; left:14px; bottom:14px; max-width:min(720px, calc(100% - 28px)); padding:9px 14px; background:rgba(8,12,28,.92); border:1px solid var(--border);
+    border-radius:10px; color:var(--subtle); font-size:13px; pointer-events:none; backdrop-filter:blur(6px); z-index:4; }
+  #status:empty { display:none; }
+  #dropped { position:absolute; top:18px; left:50%; transform:translateX(-50%); width:min(680px, calc(100% - 36px)); z-index:6; display:flex; gap:18px; align-items:center;
+    padding:18px 22px; background:#5A1026; border:3px solid var(--red); border-radius:14px; color:#fff; box-shadow:0 16px 50px rgba(0,0,0,.7); animation:dropIn .25s ease-out; }
+  #dropped[hidden] { display:none; }
+  #dropped .txt { flex:1; min-width:0; } #dropped b { display:block; font-size:28px; line-height:1.2; font-weight:750; } #dropped span { display:block; font-size:17px; line-height:1.4; margin-top:5px; }
+  #dropped .acts { display:flex; flex-direction:column; gap:8px; } #dropped button { font-size:15px; }
+  #liveMsg { position:absolute; bottom:70px; left:50%; transform:translateX(-50%); width:min(760px, calc(100% - 36px)); z-index:7; padding:18px 24px; background:#0B2F45;
+    border:3px solid var(--cyan); border-radius:14px; color:#fff; box-shadow:0 16px 50px rgba(0,0,0,.7); }
+  #liveMsg[hidden] { display:none; } #liveMsg.ask { background:#4A3405; border-color:var(--gold); } #liveMsg.bad { background:#5A1026; border-color:var(--red); }
+  #liveMsg b { display:block; font-size:30px; line-height:1.2; font-weight:750; } #liveMsg span { display:block; font-size:18px; line-height:1.4; margin-top:5px; }
+  #liveMsg .acts { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; } #liveMsg .acts:empty { display:none; } #liveMsg button { font-size:20px; padding:8px 18px; }
+  /* Live mode's phases, above the map */
+  #phases { position:absolute; top:0; left:0; right:0; z-index:5; display:flex; align-items:center; gap:16px; padding:10px 18px; background:rgba(8,12,28,.95); border-bottom:2px solid var(--cyan); color:#fff; }
+  #phases[hidden] { display:none; } #phases .txt { flex:1; min-width:0; } #phases b { display:block; font-size:24px; line-height:1.2; font-weight:750; }
+  #phases .say { display:block; font-size:16px; line-height:1.4; color:var(--fg-bright); }
+  #phases .dots { display:flex; gap:6px; } #phases .dots i { width:26px; height:6px; border-radius:3px; background:var(--border); } #phases .dots i.on { background:var(--cyan); }
+  #phases button { font-size:16px; padding:7px 14px; white-space:nowrap; } #phases.locked { border-color:var(--gold); } #phases.away { opacity:.75; }
+  #stage.phased #dropped { top:96px; } #stage.phased #svg { height:calc(100% - 78px); margin-top:78px; }
+  .pill.guess { border-style:dotted; }
+  /* A new version of the Windows copy: a strip under the header, so it never covers the map */
+  #update { display:flex; gap:18px; align-items:center; padding:12px 18px; background:#4A3405; border-bottom:3px solid var(--gold); color:#fff; }
+  #update[hidden] { display:none; } #update .txt { flex:1; min-width:0; } #update b { display:block; font-size:22px; line-height:1.25; font-weight:750; }
+  #update ul { margin:4px 0 0; padding-left:20px; font-size:16px; line-height:1.4; max-height:25vh; overflow:auto; } #update button { font-size:17px; padding:8px 18px; white-space:nowrap; }
+  @keyframes dropIn { from { opacity:0; transform:translate(-50%, -20px); } }
+  @media (prefers-reduced-motion:reduce) { #dropped { animation:none; } }
+  svg { display:block; width:100%; height:100%; user-select:none; }
+  svg.adding { cursor:crosshair; } svg.panning { cursor:grabbing; }
+  .mk { cursor:pointer; }
+  .mk circle { fill:transparent; stroke-width:2.5; }
+  .mk:hover circle { stroke-width:4; }
+  .mk.sel circle { stroke-width:4.5; stroke:var(--fg-bright); filter:drop-shadow(0 0 6px var(--cyan)); }
+  .mk text { font:600 13px Inter,system-ui,sans-serif; fill:var(--fg-bright); paint-order:stroke; stroke:var(--base); stroke-width:3.5px; pointer-events:none; }
+  .charge { fill:#ffb347; stroke:#201408; stroke-width:1.5; pointer-events:none; }
+  .outline { fill:none; stroke:var(--teal); stroke-width:1.5; opacity:.75; pointer-events:none; }
+  .route { fill:none; stroke:var(--gold); stroke-width:3; stroke-dasharray:9 6; opacity:.9; pointer-events:none; }
+  .badge circle { fill:var(--gold); stroke:var(--base); stroke-width:1.5; } .badge.reroll circle { fill:var(--red); }
+  .badge text { font:700 14px Inter,system-ui,sans-serif; fill:var(--base); text-anchor:middle; pointer-events:none; }
+
+  /* --- side panel --- */
+  aside { width:400px; flex:none; display:flex; flex-direction:column; background:var(--surface); border-left:1px solid var(--border); min-height:0; }
+  .strip { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:12px 14px 10px; border-bottom:1px solid var(--border); }
+  .pill { position:relative; min-width:38px; padding:3px 8px; border-radius:999px; font-size:12.5px; font-weight:600; background:transparent; border:1px dashed var(--border); color:var(--muted); }
+  .pill.full { border-style:solid; border-color:var(--cyan); color:var(--cyan); background:var(--cyan-wash); }
+  .pill.sel { background:var(--cyan); border-color:var(--cyan); border-style:solid; color:#03151D; }
+  .pill i { position:absolute; top:-2px; right:-2px; width:8px; height:8px; border-radius:50%; background:var(--red); border:2px solid var(--surface); }
+  .strip .hint { margin-left:auto; }
+  .tabs { display:flex; gap:2px; padding:0 10px; border-bottom:1px solid var(--border); flex:none; }
+  .tabs button { background:none; border:none; border-radius:0; border-bottom:2px solid transparent; padding:10px 12px 8px; color:var(--muted); font-weight:500; }
+  .tabs button:hover { color:var(--fg-bright); background:none; }
+  .tabs button.on { color:var(--cyan); border-bottom-color:var(--cyan); background:none; }
+  .tabs .count { margin-left:6px; font-size:11.5px; padding:0 6px; border-radius:999px; background:var(--gold-wash); color:var(--gold); }
+  .pane { flex:1; overflow:auto; padding:14px; min-height:0; }
+  aside h2 { font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:18px 0 8px; }
+  aside h2:first-child { margin-top:0; }
+  .row { display:flex; gap:8px; align-items:center; margin:8px 0; flex-wrap:wrap; }
+  .title { font-size:16px; font-weight:600; color:var(--fg-bright); }
+  .hint { color:var(--muted); font-size:12.5px; }
+  .blank { color:var(--muted); text-align:center; padding:34px 12px; }
+  input[type=text] { width:100%; background:var(--base); color:var(--fg-bright); border:1px solid var(--border); border-radius:var(--radius); padding:7px 9px; font:inherit; }
+  input[type=text]::placeholder { color:var(--muted); opacity:.75; }
+  input[type=text]:focus { outline:none; border-color:var(--cyan); }
+  .field { display:flex; align-items:center; gap:8px; margin:7px 0; }
+  .field label { flex:1; color:var(--subtle); }
+  .field input[type=text] { width:64px; text-align:right; padding:5px 8px; font-variant-numeric:tabular-nums; }
+  .field span { color:var(--muted); font-size:12.5px; min-width:22px; }
+  .legend label { display:flex; align-items:center; gap:9px; padding:3px 0; cursor:pointer; color:var(--subtle); }
+  .legend input { accent-color:var(--cyan); }
+  .dot { width:12px; height:12px; border-radius:50%; border:2.5px solid; flex:none; }
+  .legend .n { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .picker { position:relative; }
+  .sugg { position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:5; background:var(--raised); border:1px solid var(--border); border-radius:var(--radius); max-height:330px; overflow:auto; box-shadow:0 12px 32px rgba(0,0,0,.55); }
+  .sugg div { padding:6px 10px; cursor:pointer; }
+  .sugg div.act, .sugg div:hover { background:var(--blue-wash); }
+  .sugg small { color:var(--muted); display:block; }
+  .combo { display:flex; gap:6px; align-items:flex-start; border:1px solid var(--border); border-radius:var(--radius); padding:9px 10px; margin:8px 0; background:var(--raised); }
+  .combo .body { flex:1; min-width:0; }
+  .combo.hot { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold) inset; }
+  .reward { color:var(--gold); font-weight:500; }
+  .combo .reward { display:flex; flex-wrap:wrap; gap:3px 8px; align-items:center; margin-bottom:3px; }
+  .combo .reward .hint { margin-left:auto; }
+  input.own { width:70px !important; padding:1px 6px !important; font-size:12px; }
+  .chip { display:inline-block; padding:1px 8px; border-radius:999px; margin:3px 4px 1px 0; background:var(--raised-high); color:var(--subtle); font-size:12.5px; cursor:pointer; border:1px solid transparent; }
+  .chip.SS { background:var(--gold-wash); color:var(--gold); } .chip.S { background:var(--violet-wash); color:var(--violet); } .chip.A { background:var(--blue-wash); color:var(--blue); }
+  .chip.fixed { border-color:var(--blue); }
+  .chip.carry { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold); }
+  .tag { font-size:11px; font-weight:600; border-radius:5px; padding:1px 6px; background:rgba(102,229,202,.14); color:var(--teal); text-transform:uppercase; letter-spacing:.04em; }
+  .tag.reroll { background:rgba(255,107,138,.15); color:var(--red); } .tag.rerolled { background:var(--raised-high); color:var(--subtle); }
+  .tag.hot { background:var(--gold); color:#221a00; }
+  .pin.on { background:var(--gold-wash); border-color:var(--gold); color:var(--gold); }
+  .total { padding:14px 16px; border:1px solid var(--border); border-radius:12px; background:linear-gradient(135deg, var(--cyan-wash), var(--violet-wash)); margin-bottom:12px; }
+  .total b { display:block; font-size:26px; font-weight:650; color:var(--fg-bright); line-height:1.2; }
+  .step { display:flex; gap:11px; border:1px solid var(--border); border-radius:var(--radius); padding:9px 11px; margin:8px 0; cursor:pointer; background:var(--raised); }
+  .step:hover { border-color:var(--muted); }
+  .step .num { flex:none; width:24px; height:24px; border-radius:50%; background:var(--gold); color:var(--base); font-weight:700; font-size:12.5px; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .step.reroll .num { background:var(--red); }
+  .step.edited { border-color:var(--cyan); box-shadow:0 0 0 2px var(--cyan); }
+  .step.dropped { border-color:var(--red); box-shadow:0 0 0 2px var(--red); background:rgba(255,107,138,.12); }
+  .step.dropped .num { background:var(--red); } .step .note { color:var(--cyan); font-size:13px; font-weight:600; margin-bottom:3px; }
+  .step.dropped .note { color:var(--red); font-size:18px; font-weight:700; }
+  .badge.dropped circle { fill:var(--red); }
+  .phase { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--teal); margin-bottom:6px; } .phase span { flex:1; }
+  .step .rr { margin-top:7px; cursor:default; } .step .rr input { width:100%; }
+  .step .rr summary { cursor:pointer; list-style:none; } .step .rr summary::-webkit-details-marker { display:none; }
+  .step.reroll .rr input { border-color:var(--red); }
+  button.small { padding:2px 8px; font-size:12px; }
+  .step .body { flex:1; min-width:0; }
+  .step .top { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .step .top .n { margin-left:auto; color:var(--muted); font-size:12px; }
+  details.more { margin-top:16px; border-top:1px solid var(--border); padding-top:10px; }
+  details.more summary { cursor:pointer; color:var(--muted); font-size:12.5px; }
+  @media (max-width:900px) { aside { width:330px; } .brand span:last-child { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="rune">ᛉ</span><span>Expedition planner</span></div>
+  <label class="btn">Open screenshot<input id="file" type="file" accept="image/*" hidden></label>
+  <button id="addBtn" class="ghost" title="Then click the map to place a marker the detection missed">Add marker</button>
+  <select id="addType" hidden title="Kind of marker to place"></select>
+  <span class="grow"></span>
+  <details class="menu">
+    <summary class="btn ghost" title="More">⋯</summary>
+    <div class="pop">
+      <button id="sample">Load sample map</button>
+      <button id="exportBtn">Export layout</button>
+      <label class="btn">Import layout<input id="importFile" type="file" accept="application/json" hidden></label>
+      <button id="updateBtn" hidden></button>
+    </div>
+  </details>
+  <button id="liveBtn" aria-pressed="false" title="Watch the game window: opens the layout, reads runes and rerolls by itself">Live: off</button>
+  <button id="planBtn" class="primary" title="Order the remnants and pick a reward at each">Plan route</button>
+</header>
+<div id="update" role="status" hidden></div>
+<main>
+  <div id="stage">
+    <div id="empty"><div class="card">
+      <h2>Start with your map</h2>
+      <ol>
+        <li><span>Open the overlay map in game (<kbd>Tab</kbd>) and take a screenshot.</span></li>
+        <li><span>Paste it here with <kbd>Ctrl</kbd>+<kbd>V</kbd>, drop the file, or open it below.</span></li>
+        <li><span>Click a remnant, read its book, then press Plan route.</span></li>
+      </ol>
+      <button class="primary" onclick="document.getElementById('file').click()">Open screenshot</button>
+      <p id="emptyLocal" class="hint">On this PC, <kbd>Super</kbd>+<kbd>M</kbd> in game does the first two steps in one press.</p>
+    </div></div>
+    <svg id="svg" hidden xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="phases" hidden></div>
+    <div id="dropped" role="alert" hidden></div>
+    <div id="liveMsg" role="status" hidden></div>
+    <div id="status"></div>
+  </div>
+  <aside>
+    <div id="rlist" class="strip"></div>
+    <nav class="tabs">
+      <button data-tab="marker" class="on">Remnant</button>
+      <button data-tab="plan">Plan<span id="planCount" class="count" hidden></span></button>
+      <button data-tab="settings">Settings</button>
+    </nav>
+    <div class="pane" data-pane="marker"><div id="selPanel"></div></div>
+    <div class="pane" data-pane="plan" hidden><div id="planPanel"></div></div>
+    <div class="pane" data-pane="settings" hidden>
+      <div id="settingsPanel"></div>
+      <h2>Show on map</h2>
+      <div id="legend" class="legend"></div>
+    </div>
+  </aside>
+</main>
+<script src="/planner.js"></script>
+<script src="/routing.js"></script>
+<script>
+const TYPES = {
+  remnant:       { label: "Remnant",            color: "#5AE7FF" },
+  flag:          { label: "X flag",             color: "#89A6FF" },
+  detonator:     { label: "Detonator",          color: "#FF85D1" },
+  orb:           { label: "Orb",                color: "#E6EBFF" },
+  player:        { label: "Player",             color: "#FFB17D" },
+  chest:         { label: "Chest",              color: "#A4B3D2" },
+  chest_gold:    { label: "Gold chest",         color: "#FFCF66" },
+  chest_ring:    { label: "Gold chest (ring)",  color: "#FFE7AE" },
+  chest_red:     { label: "Red chest",          color: "#FF6B8A" },
+  chest_star:    { label: "Star chest",         color: "#66E5CA" },
+  chest_unknown: { label: "? chest",            color: "#C79DFF" },
+};
+// Rune priority from Fubgun's guide; anything else is untiered.
+const TIERS = { opulent: "SS", power: "S", death: "S", bond: "S", time: "A", oath: "A", rebirth: "A" };
+const TIER_RANK = { SS: 0, S: 1, A: 2 };
+const KEY = "expedition-planner-state-v1";
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+
+let state = { width: 0, height: 0, scale: 1, markers: [], outline: [] };
+let imageUrl = null, selected = null, adding = false, nextId = 1, recipes = [], plan = null;
+let view = null, panned = false;  // view: the part of the map on screen when zoomed in, else null
+let rolls = [];  // real Liquid Verisium results, see data/verisium_rolls.json
+let prices = { prices: {}, user: {}, league: null, fetched: 0 };
+// The hosted copy (anything not served from this PC) keeps nothing on the server and cannot see
+// the game: recipes and prices you add stay in this browser, the screen is read through the
+// browser's screen sharing, and uploads have to stay under the host's size limit.
+const HOSTED = !/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname) || /[?&]hosted=1/.test(location.search);
+const UPLOAD_LIMIT = 4.0e6;
+const MY_RECIPES = "expedition-planner-my-recipes-v1", MY_PRICES = "expedition-planner-my-prices-v1";
+const stored = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+// Your own recipes replace the built-in ones for the same reward and count, as on the server.
+function withMyRecipes(list) {
+  const mine = stored(MY_RECIPES, []), key = r => r.qty + "|" + r.item.toLowerCase(), taken = new Set(mine.map(key));
+  return list.filter(r => !taken.has(key(r))).concat(mine.map(r => ({ ...r, user: true })));
+}
+const SETTINGS_KEY = "expedition-planner-settings-v1";
+// charges: how many explosives you have, 0 = no limit.
+let settings = Object.assign({ mapLootDiv: 4, charges: 0, style: "fubgun" }, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"));
+// v6: the reach comes from the map itself. Measured upright (the map is drawn tilted, see routing.js) a
+// full placement line is 152 px long on every map, times the map's increased Explosive Placement Range;
+// 196 px was measured on a map with 29%. The blast circle is 40 px, times increased Explosive Radius;
+// Live also measures the green circle itself (state.blast), which wins when the two do not agree.
+// Both were guesses kept from map to map before, and made routes look several charges too cheap.
+const BASE_REACH = 152, BASE_BLAST = 40.1;
+const modOf = key => state.mods ? state.mods[key] || 0 : 0;
+const reachPx = () => state.mods ? BASE_REACH * (1 + modOf("range") / 100)
+  : Math.min(BASE_REACH * 1.6, Math.max(BASE_REACH, state.reachLen || 0));
+const blastPx = () => {
+  const said = BASE_BLAST * (1 + modOf("radius") / 100);
+  return state.blast && Math.abs(state.blast / said - 1) > 0.04 ? state.blast : said;
+};
+const reachKnown = () => !!state.mods;
+// waveSec / divPerHour: each rune of the reward picked at a remnant is one more wave of monsters.
+// A wave takes you waveSec seconds, and an hour of your time is worth divPerHour divines.
+if (settings.waveSec == null) { settings.waveSec = 20; settings.divPerHour = 3; }
+// v5: monster loot of a whole map 2 -> 4 div. The 2 was a first guess; real juiced hauls were 2.3 and
+// 5-6 div, and at 2 the wave time cost outweighed the loot, so plans stopped after 2 remnants.
+// Only the untouched old default moves; a value someone typed stays.
+if ((settings.v || 0) < 5) {
+  if (settings.mapLootDiv === 2) settings.mapLootDiv = 4;
+  settings.v = 5; localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+}
+
+// Price of one unit in divines: your own price if you set one, else poe.ninja's, else unknown (null).
+function unitPrice(name) {
+  const k = name.toLowerCase();
+  return prices.user[k] ?? prices.prices[k] ?? null;
+}
+// Rewards that must not be missed: a one-time permanent character buff, or anything worth a divine.
+const BUFF = /passive skill point|maximum spirit|elemental resistances/i, BUFF_DIV = 5;
+// The Boons are permanent buffs too, under names that do not say so (poe2db).
+const BOONS = { "olroth's boon": "+1 weapon set passive point", "uhtred's boon": "+10 maximum Spirit",
+  "medved's boon": "5% increased maximum Life and Mana", "vorana's boon": "+5% to all Elemental Resistances" };
+const isBuff = name => BUFF.test(name) || !!BOONS[name.toLowerCase()];
+function special(it) {
+  // Your own price of 0 on a buff means you already have it.
+  if (isBuff(it.item) && unitPrice(it.item) !== 0) return "permanent buff" + (BOONS[it.item.toLowerCase()] ? ": " + BOONS[it.item.toLowerCase()] : "");
+  const u = unitPrice(it.item);
+  return u != null && u * it.qty >= 1 ? fmtDiv(u * it.qty) + " div" : "";
+}
+const waveCost = () => settings.waveSec / 3600 * settings.divPerHour;
+function withValues(items) {
+  // A permanent buff has no market price: count it high enough that the plan always takes it.
+  return (items || []).map(it => { const u = unitPrice(it.item); return { ...it, value: u != null ? u * it.qty : isBuff(it.item) ? BUFF_DIV : null }; });
+}
+function fmtDiv(v) { return v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v >= 0.1 ? v.toFixed(2) : v.toFixed(3); }
+const hidden = new Set();
+
+let statusTimer = 0;
+function setStatus(t) {  // a note over the map's corner that goes away by itself
+  $("status").textContent = t; clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => { $("status").textContent = ""; }, 15000);
+}
+// The side panel shows one thing at a time: the selected marker, the plan, or the settings.
+let tab = "marker", shownFor = null;
+function showTab(name) {
+  tab = name;
+  for (const b of document.querySelectorAll(".tabs button")) b.classList.toggle("on", b.dataset.tab === name);
+  const back = name === "plan" && $("planPanel").parentElement.hidden;
+  for (const p of document.querySelectorAll(".pane")) p.hidden = p.dataset.pane !== name;
+  if (back) editedCard()?.scrollIntoView({ block: "center" });
+}
+// The remnant you changed last (reroll, carry-on rune, rewards). Its card keeps its place on the
+// screen when the route is planned again, and stays in the list even if the new route drops it.
+//   id; was: it was on the route; order: its stop then; note: what the new plan did with it;
+//   dropped: why it is off the route, or null; seen: the big notice was closed.
+let edit = null;
+function touch(m) {
+  if (m.type !== "remnant") return;
+  const step = plan && plan.steps.find(s => s.id === m.id), old = edit && edit.id === m.id ? edit : null;
+  edit = { id: m.id, was: !!step || !!(old && old.was), order: step ? step.order : old ? old.order : null, note: "", dropped: null, seen: false };
+  selected = m; shownFor = m;  // marks it on the map too, without switching tabs
+}
+function editedCard() { return edit && $("planPanel").querySelector(`.step[data-id="${edit.id}"]`); }
+function judgeEdit(solve, options, start) {
+  const m = edit && state.markers.find(x => x.id === edit.id && x.type === "remnant");
+  if (!m) { edit = null; return; }
+  const step = plan.steps.find(s => s.id === m.id);
+  edit.dropped = null;
+  if (step) {
+    edit.note = edit.order && edit.order !== step.order ? `You changed this: moved from stop ${edit.order} to stop ${step.order}` : "You changed this";
+    edit.was = true;
+    return;
+  }
+  // Still being filled in after a reroll: nothing to judge yet.
+  const items = withValues(m.items || []).filter(it => it.runes.length);
+  if (!edit.was || !items.length) { edit.note = ""; return; }
+  const need = start ? options.legCost(null, m.id) : 0, have = settings.charges;
+  let title = "not worth going for", why;
+  if (!isFinite(need)) { title = "can't be reached"; why = "Walls cut it off from the detonator."; }
+  else if (have && need > have) { title = "out of reach"; why = `It takes ${need} charges to get there and you have ${have}.`; }
+  else if (have && solve({ maxPath: 0 }).steps.some(s => s.id === m.id)) why = `Your ${have} charges earn more on the other remnants.`;
+  else why = "Its monsters and reward are worth less than the time they take.";
+  if (items.every(it => it.value == null)) why += " Its reward has no price, so it counts as 0 div.";
+  edit.dropped = { title, why };
+}
+function renderDropped() {
+  const el = $("dropped"), m = edit && edit.dropped && !edit.seen && state.markers.find(x => x.id === edit.id);
+  el.hidden = !m;
+  if (!m) { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="txt"><b>${remnantName(m)} dropped: ${edit.dropped.title}</b><span>${esc(edit.dropped.why)}</span></div>
+    <div class="acts"><button id="dropOk" class="primary">Got it</button><button id="dropShow">Show it</button></div>`;
+  $("dropOk").onclick = e => { e.stopPropagation(); edit.seen = true; renderDropped(); };
+  $("dropShow").onclick = e => { e.stopPropagation(); edit.seen = true; selected = m; shownFor = m; showTab("plan"); render(); editedCard()?.scrollIntoView({ block: "center" }); };
+}
+// Planning phase: from the first Plan route on a map (state.plannedAt) until a new map, every edit
+// re-plans by itself. Outside it, an edit just makes the plan stale.
+let replanTimer = null;
+// Live mode's last phase: charges are being placed, so nothing may change the route any more.
+const locked = () => (state.phase === "placing" || state.phase === "fight") && !!plan;
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(state));
+  sendLayout();
+  clearTimeout(replanTimer);
+  if (locked()) return;
+  if (state.plannedAt && state.width) replanTimer = setTimeout(() => { if (state.plannedAt) runPlan(true, true); }, 250);
+  else plan = null;
+}
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function tierOf(name) { return TIERS[name.toLowerCase()] || ""; }
+function recipeLabel(r) { return `${r.qty}x ${r.item}`; }
+// Carrying on goes by slot, as in the game's book: the framed positions are the same in every
+// combination of a remnant, but the rune sitting in them depends on the combination you pick.
+// Default is slot 1 until you click something.
+function carrySlots(m) {
+  if (!m.carrySlots && m.carry) {  // layouts saved before slots existed stored a rune name
+    const i = Math.max(0, ...(m.items || []).map(it => it.runes.indexOf(m.carry)));
+    m.carrySlots = [i]; delete m.carry;
+  }
+  return m.carrySlots || [0];
+}
+// Every rune that could carry on, over all the rewards entered, best tier first.
+function carriedRunes(m) {
+  const slots = carrySlots(m), seen = new Set();
+  for (const it of m.items || []) for (const i of slots) if (it.runes[i]) seen.add(it.runes[i]);
+  return [...seen].sort((a, b) => (TIER_RANK[tierOf(a)] ?? 9) - (TIER_RANK[tierOf(b)] ?? 9));
+}
+function carryText(m, max = 3) {
+  const c = carriedRunes(m);
+  return c.slice(0, max).join(", ") + (c.length > max ? ` +${c.length - max}` : "");
+}
+
+// Slots where every reward entered so far has the same rune (the blue-framed rune in the book).
+function fixedSlots(m) {
+  const items = (m.items || []).filter(it => it.runes.length);
+  if (!items.length) return [];
+  return items[0].runes.map((r, i) => items.every(it => it.runes[i] === r) ? i : -1).filter(i => i >= 0);
+}
+const recipeId = r => `${r.qty}x ${r.item}|${r.runes.join(" ")}`;
+
+// Rank recipes for what was typed: every typed word must start some word of "2x Arcanist's Etcher".
+// A leading number is the quantity ("2 etch"), unless nothing has that quantity ("20 veris" finds Level 20).
+// Recipes that fit this remnant's fixed rune come first.
+function suggest(query, m) {
+  const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!tokens.length) return [];
+  const q = tokens[0].match(/^(\d+)x?$/);
+  if (q) {
+    const byQty = rank(tokens.slice(1), +q[1], m);
+    if (byQty.some(r => !r.isNew) || /x$/.test(tokens[0])) return byQty;
+    const asWord = rank(tokens, null, m);
+    return asWord.length ? asWord : byQty;
+  }
+  return rank(tokens, null, m);
+}
+function rank(words, qty, m) {
+  if (!words.length && qty === null) return [];
+  const fixed = fixedSlots(m), first = (m.items || []).find(it => it.runes.length);
+  const taken = new Set((m.items || []).map(recipeId)), takenNames = new Set((m.items || []).map(recipeLabel));
+  const out = [], otherQty = new Map();
+  for (const r of recipes) {
+    if (taken.has(recipeId(r))) continue;
+    const parts = r.item.toLowerCase().replace(/'/g, "").split(/[^a-z0-9]+/);
+    let score = 0, ok = true;
+    for (const w of words) {
+      const ww = w.replace(/'/g, "");
+      const i = parts.findIndex(p => p.startsWith(ww));
+      if (i < 0) { ok = false; break; }
+      score += i === 0 ? 2 : 1;
+    }
+    if (!ok) continue;
+    if (qty !== null && r.qty !== qty) { if (words.length) otherQty.set(r.item, score); continue; }
+    if (first && fixed.some(i => r.runes[i] === first.runes[i])) score += 10;
+    out.push({ r, score });
+  }
+  out.sort((x, y) => y.score - x.score || x.r.item.length - y.r.item.length || x.r.qty - y.r.qty);
+  const list = out.slice(0, 12).map(o => o.r);
+  // "5 gem" when the dictionary has no 5x Gemcutter's Prism: offer to add that recipe.
+  if (qty !== null) {
+    const known = new Set(out.map(o => o.r.item));
+    [...otherQty].filter(([item]) => !known.has(item) && !takenNames.has(`${qty}x ${item}`))
+      .sort((a, b) => b[1] - a[1] || a[0].length - b[0].length).slice(0, 4)
+      .forEach(([item]) => list.push({ qty, item, runes: [], isNew: true }));
+  }
+  return list;
+}
+function remnants() {
+  // Numbered left-to-right, top-to-bottom so numbers stay stable while editing.
+  return state.markers.filter(m => m.type === "remnant").sort((a, b) => a.id - b.id);
+}
+function remnantName(m) { return "R" + (remnants().indexOf(m) + 1); }
+
+function render() {
+  renderPhases();
+  const svg = $("svg");
+  svg.replaceChildren();
+  const has = state.width > 0;
+  // SVG elements have no .hidden property, so set the attribute itself.
+  svg.toggleAttribute("hidden", !has); $("empty").hidden = has;
+  if (has) {
+    if (view && (view.mapW !== state.width || view.mapH !== state.height)) view = null;  // a different map
+    applyView();
+    if (imageUrl) {
+      const im = document.createElementNS(NS, "image");
+      im.setAttribute("href", imageUrl); im.setAttribute("width", state.width); im.setAttribute("height", state.height);
+      svg.append(im);
+    } else {
+      const bg = document.createElementNS(NS, "rect");
+      bg.setAttribute("width", state.width); bg.setAttribute("height", state.height); bg.setAttribute("fill", "#080C1C");
+      svg.append(bg);
+    }
+    for (const poly of state.outline) {
+      const p = document.createElementNS(NS, "polygon");
+      p.setAttribute("points", poly.map(q => q.join(",")).join(" ")); p.setAttribute("class", "outline");
+      svg.append(p);
+    }
+    const r = 15 * state.scale;
+    for (const m of state.markers) {
+      if (hidden.has(m.type)) continue;
+      const g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "mk" + (m === selected ? " sel" : ""));
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", m.x); c.setAttribute("cy", m.y); c.setAttribute("r", r);
+      if (m !== selected) c.setAttribute("stroke", TYPES[m.type].color);
+      g.append(c);
+      if (m.type === "remnant") {
+        const t = document.createElementNS(NS, "text");
+        t.setAttribute("x", m.x + r + 3); t.setAttribute("y", m.y + 5);
+        t.textContent = (remnantName(m) + " " + carryText(m)).trim();
+        g.append(t);
+      }
+      g.addEventListener("click", e => { if (adding) return; e.stopPropagation(); selected = m; render(); });
+      svg.append(g);
+    }
+  }
+  if (has && plan && plan.steps.length) drawRoute(svg);
+  if (has && plan && edit && edit.dropped) drawDropped(svg);
+  // Picking a marker brings its panel forward, except from the plan's own steps.
+  if (selected && selected !== shownFor && tab !== "plan") showTab("marker");
+  shownFor = selected;
+  renderLegend(); renderSelected(); renderRemnantList(); renderPlan(); renderDropped();
+}
+
+function planStart() { return state.markers.find(m => m.type === "detonator") || null; }
+let walk = null;  // walking distances for the current plan: { D, index }
+const walkFrom = points => ({ D: Routing.distances(state.outline, state.width, state.height, points), index: new Map(points.map((p, i) => [p.id, i])) });
+let throws = null;  // charge counting for the current plan (Routing.hops), same index as walk
+const AIM = 0.97;
+function countCharges(p, start) {
+  const r = start && throws && p.steps.length ? throws.route(walk.index.get(start.id), p.steps.map(s => walk.index.get(s.id))) : null;
+  if (r) { p.steps.forEach((s, i) => { s.leg = r.legs[i]; }); p.pathLength = r.total; p.spots = r.spots; }
+  return p;
+}
+function drawRoute(svg) {
+  const start = planStart(), stops = (start ? [start] : []).concat(plan.steps);
+  let pts = plan.spots ? [[start.x, start.y], ...plan.spots] : [];
+  for (let i = 0; !plan.spots && i + 1 < stops.length; i++) {
+    const leg = walk && walk.D.path(walk.index.get(stops[i].id), walk.index.get(stops[i + 1].id));
+    pts = pts.concat(leg || [[stops[i].x, stops[i].y], [stops[i + 1].x, stops[i + 1].y]]);
+  }
+  const line = document.createElementNS(NS, "polyline");
+  line.setAttribute("points", pts.map(p => p.join(",")).join(" ")); line.setAttribute("class", "route");
+  svg.insertBefore(line, svg.querySelector(".mk"));
+  for (const [x, y] of plan.spots || []) {   // where each charge goes
+    const dot = document.createElementNS(NS, "circle"); dot.setAttribute("class", "charge");
+    dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("r", 5 * state.scale);
+    svg.insertBefore(dot, svg.querySelector(".mk"));
+  }
+  const r = 11 * state.scale;
+  for (const s of plan.steps) {
+    const verdict = plan.advice.find(a => a.id === s.id)?.verdict;
+    const g = document.createElementNS(NS, "g"); g.setAttribute("class", "badge " + (verdict || "keep"));
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", s.x - 17 * state.scale); c.setAttribute("cy", s.y - 17 * state.scale); c.setAttribute("r", r);
+    const t = document.createElementNS(NS, "text");
+    t.setAttribute("x", s.x - 17 * state.scale); t.setAttribute("y", s.y - 17 * state.scale + 5); t.textContent = s.order;
+    g.append(c, t); svg.append(g);
+  }
+}
+function drawDropped(svg) {
+  const m = state.markers.find(x => x.id === edit.id);
+  if (!m || hidden.has(m.type)) return;
+  const g = document.createElementNS(NS, "g"); g.setAttribute("class", "badge dropped");
+  const c = document.createElementNS(NS, "circle"), t = document.createElementNS(NS, "text"), x = m.x - 17 * state.scale, y = m.y - 17 * state.scale;
+  c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 11 * state.scale);
+  t.setAttribute("x", x); t.setAttribute("y", y + 5); t.textContent = "✕";
+  g.append(c, t); svg.append(g);
+}
+function runPlan(quiet, silent) {
+  if (locked()) { render(); return; }
+  clearTimeout(replanTimer);
+  const rems = remnants();
+  const list = rems.map(m => ({ id: m.id, name: remnantName(m), x: m.x, y: m.y, items: withValues(m.items),
+    carrySlots: m.carrySlots ? carrySlots(m) : null, pinned: m.pinned ?? null, chosen: m.chosen != null && m.chosen === m.pinned, rerolled: (m.history || []).length > 0 }));
+  // Every roll seen on this map, current or rerolled away, is a sample of what a reroll can give.
+  const samples = [];
+  for (const m of rems) {
+    if ((m.items || []).length && !m.fromBar) samples.push({ owner: m.id, items: withValues(m.items), carrySlots: m.carrySlots || null });
+    for (const h of m.history || []) if (h.items.length) samples.push({ owner: null, items: withValues(h.items), carrySlots: h.carrySlots || null });
+  }
+  // Legs are costed in charges: the walking distance around walls, in steps of one charge's range.
+  // X flags you gave a loot bonus (totems): optional stops that boost everything after them.
+  state.markers.filter(m => m.type === "flag" && m.bonus > 0).forEach((m, i) =>
+    list.push({ id: m.id, name: `Totem ${i + 1}`, x: m.x, y: m.y, items: [], totem: true, boost: m.bonus / 100 }));
+  const start = planStart(), options = { mapLootDiv: settings.mapLootDiv, waveCost: waveCost(), style: settings.style, rolls: withValues(rolls) };
+  const verisium = unitPrice("Liquid Verisium");
+  if (verisium != null) options.rerollCost = verisium;
+  if (!state.plannedAt) { state.plannedAt = Date.now(); localStorage.setItem(KEY, JSON.stringify(state)); }
+  walk = throws = null;
+  if (start || list.length) {
+    walk = walkFrom(start ? [start, ...list] : list);
+    // Charges are counted from the distances: each reaches `range` further, and the last one has to
+    // come close enough to the remnant for its blast to catch it. Remnants one blast catches share it.
+    const range = reachPx() * state.scale, blast = blastPx() * state.scale;
+    // Charges are thrown in a straight line, walls or not, and nobody uses the full reach every time:
+    // at 97% the count matched a played map exactly (15 charges, 2026-12-24; walking gave 16-17).
+    const aim = range * AIM;
+    throws = Routing.hops(state.outline, state.width, state.height, start ? [start, ...list] : list, aim, 0.75 * blast);
+    // A map cut off by the screen has no inside to stand on: count by walking there, as before.
+    const all = [...walk.index.values()];
+    if (throws.inside < 0.85 * all.length || all.some(i => !isFinite(throws.length(0, i)))) throws = null;
+    const dist = (a, b) => a == null && !start ? 0 : (throws || walk.D).length(walk.index.get(a ?? start.id), walk.index.get(b));
+    options.hop = { dist, reach: aim };
+    options.legCost = (a, b) => { const d = dist(a, b); return isFinite(d) ? Math.max(1, Math.ceil((d - 0.75 * blast) / aim)) : Infinity; };
+    options.blast = blast;
+    options.maxPath = settings.charges;
+  }
+  // Rerolls happen while planning, so the whole route is planned again each time: a reroll that
+  // lands Opulent, say, moves that remnant to the front.
+  // The planner gets upright positions, so its blast circles are circles; the steps go back to the picture's.
+  const up = list.map(r => ({ ...r, y: r.y * Routing.TILT }));
+  const solve = extra => { const p = Planner.plan(up, start, { ...options, ...extra }, samples); for (const s of p.steps) s.y /= Routing.TILT; return p; };
+  plan = countCharges(solve(), start);
+  // The search estimates charges leg by leg; the real count is made for the whole route. When the two
+  // differ, search again with the limit moved by the difference, and never plan more than there is.
+  for (let have = settings.charges, limit = have, i = 0; start && have && i < 3; i++) {
+    const over = plan.pathLength > have;
+    if (!over && plan.pathLength === have) break;
+    limit = over ? limit - (plan.pathLength - have) : limit + (have - plan.pathLength);
+    if (limit < 1) break;
+    const other = countCharges(solve({ maxPath: limit }), start);
+    if (over || (other.pathLength <= have && other.total > plan.total)) plan = other; else break;
+  }
+  if (edit) judgeEdit(solve, options, start);
+  if (quiet !== true) showTab("plan");
+  render();
+  if (silent) return;
+  setStatus(!start ? "No detonator on this layout, so the way to the first remnant is not counted. Open the screenshot again (your entries are kept) to detect it, or place one with Add marker."
+    : plan.steps.length ? `Planned ${plan.steps.filter(s => !s.totem).length} remnants${plan.steps.some(s => s.totem) ? ` and ${plan.steps.filter(s => s.totem).length} totem${plan.steps.filter(s => s.totem).length > 1 ? "s" : ""}` : ""} with ${plan.pathLength} charges: about ${plan.total} div.`
+    : "Nothing fits: no remnant with rewards is within reach.");
+}
+function renderSettings() {
+  const age = prices.fetched ? Math.round((Date.now() / 1000 - prices.fetched) / 60) : null;
+  const field = (label, id, value, unit, title, placeholder) => `<div class="field" title="${title || ""}"><label for="${id}">${label}</label>
+    <input type="text" id="${id}" value="${value}" placeholder="${placeholder || ""}"><span>${unit}</span></div>`;
+  $("settingsPanel").innerHTML = `<h2>Style</h2>
+    <div class="row"><select id="style" title="How rewards are picked and which remnants to reroll">
+      <option value="fubgun" ${settings.style === "fubgun" ? "selected" : ""}>Fubgun: longest rewards</option>
+      <option value="value" ${settings.style === "value" ? "selected" : ""}>Highest estimated value</option></select></div>
+    <div class="hint">${settings.style === "fubgun" ? "Takes the longest reward, rerolls remnants of 4 runes or fewer, keeps 6 or more. A reward worth 0.5 div or more is always kept."
+      : "Goes by estimated divines only."}</div>
+    <h2>Explosives</h2>` +
+    field("Charges", "charges", settings.charges || "", "", "How many explosives you have on this map. Empty = no limit.", "∞") +
+    field("Placement range", "modRange", modOf("range"), "% increased", "The map's increased Expedition Explosive Placement Range") +
+    field("Explosive radius", "modRadius", modOf("radius"), "% increased", "The map's increased Expedition Explosive Radius") +
+    `<div class="hint">${state.mods ? "Read from the map's modifier list." : "Not read yet: they are read from the map's modifier list, beside the open overlay map."} One charge reaches ${Math.round(reachPx())} px, its blast ${Math.round(blastPx())} px${state.blast ? " (green circle measured)" : ""}.</div>
+    <h2>Value</h2>` +
+    field("Monster loot of a whole map", "mapLoot", settings.mapLootDiv, "div", "Runes only, before any reward") +
+    field("One wave takes me", "waveSec", settings.waveSec, "s", "Each rune of the reward you pick is one more wave. 0 = ignore time.") +
+    field("My hour is worth", "divPerHour", settings.divPerHour, "div") +
+    `<div class="hint">${prices.league ? `Prices from poe.ninja, ${esc(prices.league)}, ${age} min old` : "Prices not loaded"}${prices.error ? " (refresh failed, using old prices)" : ""}
+    · <button id="refreshPrices" class="link">refresh</button></div>`;
+  $("style").onchange = e => {
+    settings.style = e.target.value; localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    if (plan) runPlan(true); else render();
+  };
+  $("mapLoot").onchange = e => {
+    const v = parseFloat(e.target.value.replace(",", "."));
+    if (v > 0) { settings.mapLootDiv = v; localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); if (plan) runPlan(true); }
+    else e.target.value = settings.mapLootDiv;
+  };
+  const number = (id, key, min) => { $(id).onchange = e => {
+    const text = e.target.value.trim().replace(",", "."), v = text === "" ? 0 : parseFloat(text);
+    if (v >= min) { settings[key] = v; localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      if (plan) runPlan(true); else render(); }
+    else e.target.value = settings[key] || "";
+  }; };
+  number("charges", "charges", 0); number("waveSec", "waveSec", 0); number("divPerHour", "divPerHour", 0);
+  for (const [id, key] of [["modRange", "range"], ["modRadius", "radius"]]) $(id).onchange = e => {
+    const v = parseFloat(e.target.value.trim().replace(",", ".") || "0");
+    if (v >= 0 && v < 400) { state.mods = { range: 0, radius: 0, ...state.mods, [key]: v }; if (key === "radius") state.blast = null; localStorage.setItem(KEY, JSON.stringify(state)); if (plan) runPlan(true); else render(); }
+    else e.target.value = modOf(key);
+  };
+  $("refreshPrices").onclick = () => loadPrices(true);
+}
+function renderPlan() {
+  const el = $("planPanel");
+  renderSettings();
+  const count = $("planCount"), steps = plan ? plan.steps.length : 0;
+  count.hidden = !steps; count.textContent = steps;
+  let html = "";
+  if (!plan) {
+    const filled = remnants().filter(m => (m.items || []).length).length, all = remnants().length;
+    html = `<div class="blank">${!state.width ? "Open a map first." : !all ? "No remnants on this map yet."
+      : `${filled} of ${all} remnants have rewards.<br>${filled ? "Press <b>Plan route</b> when you are ready." : "Click a remnant and read its book."}`}
+      </div>`;
+  } else {
+    const start = planStart();
+    const mins = Math.round(plan.waves * settings.waveSec / 60);
+    html += locked() ? `<div class="phase"><span>● Route locked: it stays as it is while you place charges</span></div>` : `<div class="phase"><span>● Planning: updates by itself after every change</span>
+      <button class="ghost small" id="stopPlan" title="Stop updating; Plan route starts again">Stop</button></div>`;
+    html += `<div class="total"><b>≈ ${plan.total} div</b><span class="hint">monsters ${plan.lootDiv} + rewards ${plan.rewardDiv}` +
+      (plan.timeDiv ? ` − time ${plan.timeDiv} (${plan.waves} waves, about ${mins} min)` : "") +
+      (start ? ` · ${plan.pathLength}${settings.charges ? " of " + settings.charges : ""} charges` : " · detonator not found: the way to the first remnant is not counted") + `</span></div>`;
+    const cards = plan.steps.map(s => {
+      const leg = start ? (s.leg ? s.leg + " ch" : "same blast") : "";
+      if (s.totem) return `<div class="step" data-id="${s.id}"><span class="num">${s.order}</span><div class="body"><div class="top"><b>${s.name}</b>
+        <span class="n">${leg}</span></div>
+        <div class="reward">${esc(s.reward)}</div><div class="hint">adds loot ${s.lootDiv}</div></div></div>`;
+      const a = plan.advice.find(x => x.id === s.id);
+      const mine = edit && edit.id === s.id && edit.note;
+      return `<div class="step ${a.verdict}${mine ? " edited" : ""}" data-id="${s.id}"><span class="num">${s.order}</span><div class="body">${mine ? `<div class="note">${edit.note}</div>` : ""}<div class="top"><b>${s.name}</b>
+        <span class="tag ${a.verdict}">${a.verdict}</span>${a.rerolled ? `<span class="tag rerolled">rerolled</span>` : ""}
+        <span class="n">${leg}</span></div>
+        <div class="reward">${esc(s.reward)} <span class="hint">${s.priced ? fmtDiv(s.rewardDiv) + " div" : "no price"}</span></div>
+        <div class="hint">${s.waves} waves · ${s.active} runes · loot ${s.lootDiv}${s.adds.length ? " · carries on " + esc(s.adds.join(", ")) : ""}</div>
+        <div class="hint">${esc(a.why)}</div>${rerollBox(s, a)}</div></div>`;
+    });
+    // Dropped by the last change: its card stays where it was, and can still be edited there.
+    const gone = edit && edit.dropped && state.markers.find(m => m.id === edit.id);
+    if (gone) cards.splice(edit.order ? edit.order - 1 : cards.length, 0, `<div class="step dropped" data-id="${gone.id}"><span class="num">✕</span><div class="body">
+        <div class="note">Dropped: ${edit.dropped.title}</div><div class="top"><b>${remnantName(gone)}</b></div>
+        <div class="reward">${gone.items.map(it => esc(recipeLabel(it))).join(" · ")}</div><div class="hint">${esc(edit.dropped.why)}</div>
+        ${rerollBox({ id: gone.id }, { rerolled: (gone.history || []).length > 0, verdict: "keep" })}</div></div>`);
+    html += cards.join("");
+    if (plan.skippedTotems.length) html += `<div class="hint">Not worth the charges or out of reach: ${plan.skippedTotems.join(", ")}</div>`;
+    if (plan.unplanned.length) html += `<div class="hint">Left out (no rewards entered, out of charges or walled off): ${plan.unplanned.join(", ")}</div>`;
+  }
+  // Optional: nothing in the planner depends on saved runs.
+  const ran = state.plannedAt ? Math.max(1, Math.round((Date.now() - state.plannedAt) / 60000)) : "";
+  const finish = `<details class="more"><summary>Save this run (optional)</summary>
+    <div class="row"><span class="hint">took</span><input type="text" id="runMin" value="${ran}" style="width:48px"><span class="hint">min ·</span>
+    <input type="text" id="runDiv" placeholder="0" style="width:44px"><span class="hint">Divines</span></div>
+    <div class="row"><input type="text" id="runNote" placeholder="note"></div>
+    <div class="row"><button id="runShot" title="Open your inventory in game first: a picture of the game is saved with the run">Save with inventory picture</button>
+    <button id="runPlain" class="ghost">Save without</button></div></details>`;
+  // Same place on the screen before and after, wherever the card went in the list.
+  const pane = el.parentElement, before = editedCard()?.getBoundingClientRect().top;
+  el.innerHTML = html + (state.width && !HOSTED ? finish : "");
+  const after = editedCard()?.getBoundingClientRect().top;
+  if (!pane.hidden && before != null && after != null) pane.scrollTop += after - before;
+  if ($("stopPlan")) $("stopPlan").onclick = () => { delete state.plannedAt; plan = null; edit = null; save(); render(); setStatus("Planning stopped. Plan route starts it again."); };
+  if ($("runShot")) { $("runShot").onclick = () => saveRun(true); $("runPlain").onclick = () => saveRun(false); }
+  for (const d of el.querySelectorAll(".step")) d.onclick = () => {
+    selected = state.markers.find(m => m.id === +d.dataset.id); render();
+  };
+  // Rerolling happens right in the step: clicks there must not select the step (that re-renders).
+  for (const r of el.querySelectorAll(".rr")) r.onclick = e => e.stopPropagation();
+  for (const inp of el.querySelectorAll("[data-rr]")) wireInlinePicker(inp, inp.nextElementSibling, it => recordReroll(+inp.dataset.rr, it));
+  for (const b of el.querySelectorAll("[data-undo]")) b.onclick = e => { e.stopPropagation(); undoReroll(+b.dataset.undo); };
+  for (const c of el.querySelectorAll("[data-carry]")) c.onclick = e => {
+    e.stopPropagation();
+    const chip = e.target.closest("[data-slot]"), m = state.markers.find(x => x.id === +c.dataset.carry);
+    if (!chip || !m) return;
+    const i = +chip.dataset.slot, slots = carrySlots(m);
+    m.carrySlots = slots.includes(i) ? slots.filter(x => x !== i) : [...slots, i].sort((x, y) => x - y);
+    touch(m); save();
+  };
+}
+
+// Reroll from the plan. Liquid Verisium turns a remnant into one random complete recipe, so all
+// that is needed is that one reward. REROLL steps show the box open; KEEP steps keep it folded.
+function rerollBox(s, a) {
+  if (a.rerolled) {
+    // The new reward's runes, so the framed (carry-on) slot can be set here, as on the Remnant tab.
+    const m = state.markers.find(x => x.id === s.id), runes = m && m.items && m.items[0] ? m.items[0].runes : [];
+    return `<div class="rr">${runes.length ? `<div class="carrypick" data-carry="${s.id}">${chips(runes, m)}</div>
+      <div class="hint">Click the rune(s) in the framed slot of the new inscription.</div>` : ""}
+      <button class="ghost small" data-undo="${s.id}" title="Bring back the rewards from before the reroll">Undo reroll</button></div>`;
+  }
+  const box = `<div class="picker"><input type="text" data-rr="${s.id}" autocomplete="off" spellcheck="false"
+    placeholder="Rerolled? Type the new reward…"><div class="sugg" hidden></div></div>`;
+  return a.verdict === "reroll" ? `<div class="rr">${box}</div>`
+    : `<details class="rr"><summary class="hint">rerolled it anyway?</summary>${box}</details>`;
+}
+function recordReroll(id, it) {
+  const m = state.markers.find(x => x.id === id);
+  if (!m) return;
+  (m.history ??= []).push({ items: m.items || [], carrySlots: m.carrySlots ?? null, pinned: m.pinned ?? null });
+  // The framed slot usually stays where it was; one past the new reward's length falls back to slot 1.
+  const slots = carrySlots(m).filter(i => i < it.runes.length);
+  m.items = [{ qty: it.qty, item: it.item, runes: [...it.runes] }]; m.pinned = null;
+  if (slots.length) m.carrySlots = slots; else delete m.carrySlots;
+  touch(m); save();
+  if (!it.runes.length) {  // not in the dictionary: its runes are typed on the remnant's tab
+    selected = m; showTab("marker"); render();
+    setStatus(`${remnantName(m)} rerolled into ${recipeLabel(it)}: type its runes so the plan can use it.`);
+    return;
+  }
+  setStatus(`${remnantName(m)} rerolled into ${recipeLabel(it)}; the route is planned again. Click its carry-on rune in the step if it is not framed yet.`);
+}
+function undoReroll(id) {
+  const m = state.markers.find(x => x.id === id);
+  if (!m || !(m.history || []).length) return;
+  const old = m.history.pop();
+  m.items = old.items; m.pinned = old.pinned; delete m.liveRoll;
+  if (old.carrySlots) m.carrySlots = old.carrySlots; else delete m.carrySlots;
+  touch(m); save();
+}
+function wireInlinePicker(inp, box, onPick) {
+  let list = [], active = 0;
+  const show = () => {
+    list = suggest(inp.value, { items: [] }); active = 0;  // any recipe: a reroll is not tied to the old runes
+    box.hidden = !list.length;
+    box.innerHTML = list.map((r, i) => `<div data-i="${i}" class="${i ? "" : "act"}">${esc(recipeLabel(r))}<small>${r.isNew ? "not in the dictionary yet: add it and type its runes" : esc(r.runes.join(" · "))}</small></div>`).join("");
+  };
+  inp.oninput = show;
+  inp.onkeydown = e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault(); if (!list.length) return;
+      active = (active + (e.key === "ArrowDown" ? 1 : list.length - 1)) % list.length;
+      [...box.children].forEach((d, i) => d.classList.toggle("act", i === active));
+      box.children[active].scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") {
+      const text = inp.value.trim();
+      if (list.length) onPick(list[active]);
+      else if (text) { const q = text.match(/^(\d+)\s*x?\s+(.+)$/i); onPick({ qty: q ? +q[1] : 1, item: q ? q[2] : text, runes: [] }); }
+    } else if (e.key === "Escape") { box.hidden = true; }
+  };
+  box.onmousedown = e => { const d = e.target.closest("[data-i]"); if (d) { e.preventDefault(); onPick(list[+d.dataset.i]); } };
+  inp.onblur = () => { box.hidden = true; };
+}
+async function loadPrices(force) {
+  try {
+    prices = await (await fetch("/api/prices" + (force ? "?refresh=1" : ""))).json();
+    prices.user = { ...(prices.user || {}), ...stored(MY_PRICES, {}) };
+    if (locked()) return render();
+    const hadPlan = !!plan; plan = null;
+    if (hadPlan || (state.plannedAt && remnants().some(m => (m.items || []).length))) runPlan(true, true); else render();
+  } catch { setStatus("Could not load prices."); }
+}
+
+function renderLegend() {
+  const counts = {};
+  for (const m of state.markers) counts[m.type] = (counts[m.type] || 0) + 1;
+  $("legend").innerHTML = Object.entries(TYPES).map(([k, t]) =>
+    `<label><input type="checkbox" data-type="${k}" ${hidden.has(k) ? "" : "checked"}>
+     <span class="dot" style="border-color:${t.color}"></span>${t.label}<span class="n">${counts[k] || 0}</span></label>`).join("");
+  for (const cb of $("legend").querySelectorAll("input")) cb.onchange = () => {
+    cb.checked ? hidden.delete(cb.dataset.type) : hidden.add(cb.dataset.type); render();
+  };
+}
+
+function chips(runes, m) {
+  const slots = carrySlots(m), fixed = (m.items || []).length > 1 ? fixedSlots(m) : [];
+  return runes.map((r, i) => `<span class="chip ${tierOf(r)} ${slots.includes(i) ? "carry" : ""} ${fixed.includes(i) ? "fixed" : ""}" data-slot="${i}" title="Rune ${i + 1}">${esc(r)}</span>`).join("");
+}
+function priceHtml(it, i) {
+  const k = it.item.toLowerCase(), u = unitPrice(it.item), mine = prices.user[k] != null;
+  const label = u == null ? "no price" : fmtDiv(u * it.qty) + " div" + (mine ? " (yours)" : "");
+  return `<span class="hint">${label}</span> <input type="text" class="own" data-price="${i}" value="${mine ? prices.user[k] : ""}"
+    placeholder="div each" title="Your own price for one ${esc(it.item)}, in divines. Empty = use poe.ninja.">`;
+}
+function itemsHtml(m) {
+  return (m.items || []).map((it, i) => `<div class="combo${special(it) ? " hot" : ""}"><div class="body">
+      <div class="reward">${special(it) ? `<span class="tag hot" title="Do not miss this one">★ ${special(it)}</span> ` : ""}${esc(recipeLabel(it))} ${priceHtml(it, i)}</div>
+      ${it.runes.length ? chips(it.runes, m)
+        : `<input type="text" data-teach="${i}" placeholder="Not in the dictionary: type its runes, Enter to save">`}
+    </div><button class="x pin ${m.pinned === i ? "on" : ""}" data-pin="${i}" title="Always pick this reward here when planning">pin</button>
+    <button class="x" data-del="${i}" title="Remove">×</button></div>`).join("");
+}
+
+function renderSelected() {
+  const el = $("selPanel");
+  const m = selected;
+  if (!m) { el.innerHTML = `<div class="blank">${state.width ? "Click a remnant on the map, or one of the R buttons above." : "Nothing here yet."}</div>`; return; }
+  const opts = Object.entries(TYPES).map(([k, t]) => `<option value="${k}" ${k === m.type ? "selected" : ""}>${t.label}</option>`).join("");
+  const past = (m.history || []).length;
+  let html = `<div class="row"><span class="title">${m.type === "remnant" ? "Remnant " + remnantName(m).slice(1) : TYPES[m.type].label}</span>
+    ${past ? `<span class="tag rerolled">rerolled</span>` : ""}<span class="grow"></span>
+    ${m.type === "remnant" ? `<button id="rerollBtn" class="ghost" ${past ? "disabled" : ""} title="${past ? "A remnant can only be rerolled once" : "Clear these rewards and enter what the remnant rerolled into"}">Reroll</button>
+    ${past ? `<button id="undoReroll" class="ghost" title="Bring back the rewards from before the reroll">Undo</button>` : ""}` : ""}</div>`;
+  const fix = `<details class="more"><summary>Wrong marker?</summary>
+    <div class="row"><select id="selType" title="Change what this marker is">${opts}</select><button id="selDel">Delete marker</button></div>
+    <div class="hint">at ${Math.round(m.x)}, ${Math.round(m.y)}${m.score ? " · match " + m.score : " · added by hand"}</div></details>`;
+  if (m.type === "flag") html += `<div class="row"><span class="hint">Totem: loot bonus for everything blown up after it</span>
+      <input type="text" id="flagBonus" value="${m.bonus || ""}" placeholder="0" style="width:48px"><span class="hint">%</span></div>
+      <div class="hint">Hover the flag in game to see its effect, e.g. 15 for "15% increased Rarity of Items Dropped by Monsters". Leave empty to ignore this flag.</div>`;
+  if (m.type === "remnant") {
+    const n = (m.items || []).length;
+    html += `<div class="row"><button id="readScreen" class="${n ? "" : "primary"}" title="Open the Runeshape Combinations book of this remnant in game, then click. ${HOSTED ? "The first click asks which screen or window to share: pick the game." : "The game window is found automatically."}">Read book from screen</button>
+      <span class="hint">or paste a screenshot of it</span></div>
+      <div class="picker"><input type="text" id="pick" autocomplete="off" spellcheck="false" placeholder="Or type a reward: crack, 2 etch…"><div id="sugg" class="sugg" hidden></div></div>
+      <div id="items">${itemsHtml(m)}</div>
+      ${n ? `<div class="hint">Click the runes that carry on (the framed slots in the book). A blue edge marks a rune every reward shares.</div>` : ""}`;
+  }
+  html += fix;
+  el.innerHTML = html;
+  if ($("flagBonus")) $("flagBonus").onchange = e => {
+    const v = parseFloat(e.target.value.replace(",", "."));
+    if (v > 0) m.bonus = v; else delete m.bonus;
+    save(); render();
+  };
+  $("selType").onchange = e => { m.type = e.target.value; if (m.type === "remnant") m.items ??= []; save(); render(); };
+  $("selDel").onclick = () => { state.markers = state.markers.filter(x => x !== m); selected = null; save(); render(); };
+  if (m.type === "remnant") {
+    wirePicker(m);
+    // A reroll keeps the old roll in m.history, so it can be undone and counted later.
+    $("readScreen").onclick = () => readScreen(m);
+    $("rerollBtn").onclick = () => {
+      (m.history ??= []).push({ items: m.items || [], carrySlots: m.carrySlots ?? null, pinned: m.pinned ?? null });
+      m.items = []; delete m.carrySlots; m.pinned = null;
+      touch(m); save(); render(); $("pick").focus();
+      setStatus(`${remnantName(m)} rerolled: enter its new rewards.`);
+    };
+    if ($("undoReroll")) $("undoReroll").onclick = () => {
+      const old = m.history.pop();
+      m.items = old.items; m.pinned = old.pinned; delete m.liveRoll;
+      if (old.carrySlots) m.carrySlots = old.carrySlots; else delete m.carrySlots;
+      touch(m); save(); render();
+    };
+  }
+}
+
+function wirePicker(m) {
+  const pick = $("pick"), box = $("sugg");
+  let list = [], active = 0;
+  const show = () => {
+    list = suggest(pick.value, m); active = 0;
+    box.hidden = !list.length;
+    box.innerHTML = list.map((r, i) => `<div data-i="${i}" class="${i ? "" : "act"}">${esc(recipeLabel(r))}<small>${r.isNew ? "not in the dictionary yet: add it and type its runes" : esc(r.runes.join(" · "))}</small></div>`).join("");
+  };
+  const add = it => {
+    (m.items ??= []).push({ qty: it.qty, item: it.item, runes: [...it.runes] });
+    touch(m); save(); render();
+    (it.runes.length ? $("pick") : $("items").querySelector(`[data-teach="${m.items.length - 1}"]`)).focus();
+  };
+  pick.oninput = show;
+  pick.onkeydown = e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault(); if (!list.length) return;
+      active = (active + (e.key === "ArrowDown" ? 1 : list.length - 1)) % list.length;
+      [...box.children].forEach((d, i) => d.classList.toggle("act", i === active));
+      box.children[active].scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") {
+      const text = pick.value.trim();
+      if (list.length) add(list[active]);
+      else if (text) {  // unknown reward: keep it, ask for its runes
+        const q = text.match(/^(\d+)\s*x?\s+(.+)$/i);
+        add({ qty: q ? +q[1] : 1, item: q ? q[2] : text, runes: [] });
+      }
+    } else if (e.key === "Escape") { box.hidden = true; }
+  };
+  box.onmousedown = e => { const d = e.target.closest("[data-i]"); if (d) { e.preventDefault(); add(list[+d.dataset.i]); } };
+  pick.onblur = () => { box.hidden = true; };
+
+  $("items").onclick = e => {
+    const del = e.target.closest("[data-del]"), chip = e.target.closest("[data-slot]");
+    const pin = e.target.closest("[data-pin]");
+    if (pin) { m.pinned = m.pinned === +pin.dataset.pin ? null : +pin.dataset.pin; }
+    else if (del) {
+      const i = +del.dataset.del; m.items.splice(i, 1);
+      if (m.pinned === i) m.pinned = null; else if (m.pinned > i) m.pinned--;
+    }
+    else if (chip) {
+      const i = +chip.dataset.slot, slots = carrySlots(m);
+      m.carrySlots = slots.includes(i) ? slots.filter(x => x !== i) : [...slots, i].sort((a, b) => a - b);
+    }
+    else return;
+    touch(m); save(); render();
+  };
+  for (const inp of $("items").querySelectorAll("[data-price]")) inp.onchange = async () => {
+    const it = m.items[+inp.dataset.price], text = inp.value.trim().replace(",", ".");
+    if (text !== "" && !(parseFloat(text) >= 0)) { inp.value = ""; return; }
+    try {
+      const res = await fetch("/api/prices", { method: "POST", body: JSON.stringify({ item: it.item, div: text === "" ? null : parseFloat(text) }) });
+      if (res.ok) { prices = await res.json(); plan = null; render(); }
+      else if (res.status === 501) {  // hosted: your prices live in this browser
+        const mine = stored(MY_PRICES, {}), k = it.item.toLowerCase();
+        if (text === "") { delete mine[k]; delete prices.user[k]; } else { mine[k] = parseFloat(text); prices.user[k] = mine[k]; }
+        localStorage.setItem(MY_PRICES, JSON.stringify(mine)); plan = null; render();
+      }
+    } catch { setStatus("Could not save the price."); }
+  };
+  for (const inp of $("items").querySelectorAll("[data-teach]")) inp.onkeydown = async e => {
+    if (e.key !== "Enter") return;
+    const it = m.items[+inp.dataset.teach];
+    const runes = inp.value.split(/[^A-Za-z]+/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1).toLowerCase());
+    if (!runes.length) return;
+    it.runes = runes; touch(m); save(); render();
+    try {
+      const res = await fetch("/api/recipes", { method: "POST", body: JSON.stringify(it) });
+      if (res.ok) { recipes = await res.json(); setStatus(`Saved ${recipeLabel(it)} to your dictionary.`); }
+      else if (res.status === 501) {  // hosted: your recipes live in this browser
+        const mine = stored(MY_RECIPES, []).filter(r => !(r.qty === it.qty && r.item.toLowerCase() === it.item.toLowerCase()));
+        mine.push({ qty: it.qty, item: it.item, runes });
+        localStorage.setItem(MY_RECIPES, JSON.stringify(mine));
+        recipes = withMyRecipes(recipes.filter(r => !r.user));
+        setStatus(`Saved ${recipeLabel(it)} to your dictionary in this browser.`);
+      }
+    } catch { setStatus("Could not save the recipe to the dictionary."); }
+  };
+}
+
+function renderRemnantList() {
+  const list = remnants();
+  const filled = list.filter(m => (m.items || []).length).length;
+  $("rlist").hidden = !list.length;
+  $("rlist").innerHTML = list.map((m, i) => {
+    const n = (m.items || []).length, carried = carriedRunes(m);
+    const tip = `${n ? n + " reward" + (n > 1 ? "s" : "") : "no rewards yet"}${carried.length ? " · carries " + carried.join(", ") : ""}${(m.history || []).length ? " · rerolled" : ""}${m.fromBar ? " · worked out from its rune bar, open its book to be exact" : ""}`;
+    return `<button data-i="${i}" class="pill ${n ? "full" : ""} ${m.fromBar ? "guess" : ""} ${m === selected ? "sel" : ""}" title="${esc(tip)}">R${i + 1}${(m.history || []).length ? "<i></i>" : ""}</button>`;
+  }).join("") + `<span class="hint">${filled} of ${list.length} read</span>`;
+  for (const d of $("rlist").children) if (d.dataset.i) d.onclick = () => { selected = list[+d.dataset.i]; showTab("marker"); render(); };
+}
+
+// Same map as the layout already open? Then most detected remnants sit on existing ones.
+function sameMap(result) {
+  if (result.width !== state.width || result.height !== state.height) return false;
+  const old = state.markers.filter(m => m.type === "remnant"), found = result.markers.filter(m => m.type === "remnant");
+  if (!old.length || !found.length) return false;
+  const near = found.filter(f => old.some(o => Math.hypot(o.x - f.x, o.y - f.y) < 20 * result.scale)).length;
+  return near >= 0.7 * found.length;
+}
+function adopt(result) {
+  if (sameMap(result)) {
+    // Re-opening the screenshot of the map being worked on: keep every entry, only add what is new
+    // (for example the detonator, which older layouts were detected without).
+    let added = 0;
+    for (const m of result.markers) {
+      if (state.markers.some(o => Math.hypot(o.x - m.x, o.y - m.y) < 14 * result.scale)) continue;
+      m.id = nextId++; if (m.type === "remnant") m.items = [];
+      state.markers.push(m); added++;
+    }
+    state.outline = result.outline; state.scale = result.scale;
+    save(); render();
+    return { kept: true, added };
+  }
+  // Number remnants in reading order.
+  result.markers.sort((a, b) => a.y - b.y || a.x - b.x);
+  nextId = 1;
+  for (const m of result.markers) { m.id = nextId++; if (m.type === "remnant") m.items = []; }
+  state = result; selected = null; edit = null; save(); render();
+  return { kept: false };
+}
+
+// --- Reading the Runeshape Combinations book from a screenshot or the live screen -------------
+// The server photographs the game window itself (screen.py), so there is nothing to share or pick.
+// The hosted copy has no such server next to the game, so there the browser shares the screen:
+// it asks once which screen or window, and keeps it until the page is closed.
+let screenStream = null, screenVideo = null;
+async function grabScreen() {
+  if (!HOSTED) {
+    const res = await fetch("/api/grab");
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
+    return res.blob();
+  }
+  if (!screenStream || !screenStream.active) {
+    screenStream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 5 }, audio: false });
+    screenVideo = document.createElement("video");
+    screenVideo.srcObject = screenStream; screenVideo.muted = true;
+    await screenVideo.play();
+    await new Promise(r => setTimeout(r, 400));  // let the first real frame arrive
+  }
+  const c = document.createElement("canvas");
+  c.width = screenVideo.videoWidth; c.height = screenVideo.videoHeight;
+  c.getContext("2d").drawImage(screenVideo, 0, 0);
+  return new Promise(r => c.toBlob(r, "image/png"));
+}
+// One line of text from a clean black-on-white picture, read in the page with tesseract.js
+// (loaded on first use). The server does this itself where tesseract is installed.
+let ocrWorker = null;
+async function readLine(pngBase64) {
+  if (!ocrWorker) ocrWorker = (async () => {
+    if (!window.Tesseract) await new Promise((ok, fail) => {
+      const el = document.createElement("script");
+      el.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"; el.onload = ok; el.onerror = () => fail(new Error("could not load the text reader"));
+      document.head.append(el);
+    });
+    const w = await Tesseract.createWorker("eng");
+    await w.setParameters({ tessedit_pageseg_mode: "7" });  // a single line, as the server reads it
+    return w;
+  })();
+  const worker = await ocrWorker.catch(e => { ocrWorker = null; throw e; });
+  return (await worker.recognize("data:image/png;base64," + pngBase64)).data.text.trim();
+}
+// --- Pictures too large for the hosted copy's upload limit ------------------------------------
+// A lossy copy loses small icons (the detonator), so it is only used to ask the server which
+// parts of the picture matter; then the original goes up with everything else painted black,
+// which compresses to little and keeps every pixel that matters exactly as it was.
+async function redraw(blob, type, quality, mask) {
+  const bmp = await createImageBitmap(blob), c = document.createElement("canvas");
+  c.width = bmp.width; c.height = bmp.height;
+  const g = c.getContext("2d");
+  g.drawImage(bmp, 0, 0);
+  if (mask) {
+    const keep = await createImageBitmap(await (await fetch("data:image/png;base64," + mask)).blob());
+    g.imageSmoothingEnabled = false;
+    g.globalCompositeOperation = "destination-in"; g.drawImage(keep, 0, 0, c.width, c.height);
+    g.globalCompositeOperation = "destination-over"; g.fillStyle = "#000"; g.fillRect(0, 0, c.width, c.height);
+  }
+  return new Promise(r => c.toBlob(r, type, quality));
+}
+const tooBig = blob => HOSTED && blob.size > UPLOAD_LIMIT;
+// -> { blob, exact } for upload, or null when the picture shows no book / no map.
+async function reduced(blob, what) {
+  let small = await redraw(blob, "image/jpeg", 0.9);
+  if (small.size > UPLOAD_LIMIT) small = await redraw(blob, "image/jpeg", 0.6);
+  const res = await fetch("/api/locate?for=" + what, { method: "POST", body: small }), data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  if (!data.mask) return null;
+  // Lossless WebP where the browser can write it (quality 1), else PNG.
+  let exact = await redraw(blob, "image/webp", 1, data.mask);
+  if (exact.type !== "image/webp" || exact.size > UPLOAD_LIMIT) {
+    const png = await redraw(blob, "image/png", 1, data.mask);
+    if (exact.type !== "image/webp" || png.size < exact.size) exact = png;
+  }
+  if (exact.size <= UPLOAD_LIMIT) return { blob: exact, exact: true };
+  // A picture that is busy everywhere may still be too large: then a lossy copy has to do.
+  return { blob: await redraw(blob, "image/jpeg", 0.92, data.mask), exact: false };
+}
+// Book from a picture of any size. Returns false when it shows no book.
+async function takeBook(blob, m) {
+  if (!tooBig(blob)) return readBook(blob, m);
+  setStatus("Large picture: looking for the book…");
+  const part = await reduced(blob, "book");
+  return part ? readBook(part.blob, m) : false;
+}
+async function takeMap(blob) {
+  if (!tooBig(blob)) return readReach(blob);
+  setStatus("Large picture: looking for the map…");
+  let part = null;
+  try { part = await reduced(blob, "map"); } catch (e) { return setStatus("Detection failed: " + e.message); }
+  if (part) return loadImage(part.blob, blob, part.exact);
+  setStatus((state.markers || []).length ? "No overlay map found in that picture, so your layout is unchanged. Open the map in game (Tab) and try again."
+    : "No overlay map found in that picture. Open the map in game (Tab), take a screenshot and paste it here.");
+}
+async function readScreen(m) {
+  try {
+    setStatus("Reading the screen…");
+    const got = await takeBook(await grabScreen(), m);
+    if (!got) setStatus("No Runeshape Combinations book found in the game window. Open the remnant's book in game and try again.");
+  } catch (e) { setStatus("Could not capture the screen: " + e.message); }
+}
+// Fills remnant m from a book image. Returns false when the image shows no book.
+async function readBook(blob, m) {
+  const res = await fetch("/api/book", { method: "POST", body: blob });
+  let data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  if (data.pending) {
+    if (!data.pending.some(r => r.runes)) return false;
+    setStatus("Reading the book's text…");
+    for (const r of data.pending) r.text = r.image ? await readLine(r.image) : "";
+    const fin = await fetch("/api/book/finish", { method: "POST", body: JSON.stringify({ pending: data.pending.map(({ image, ...r }) => r) }) });
+    data = await fin.json();
+    if (!fin.ok) throw new Error(data.error || fin.statusText);
+    // Rewards only you have taught this browser are not in the server's dictionary.
+    for (const r of data.rows) if (r.source !== "dictionary") {
+      const mine = stored(MY_RECIPES, []).find(u => u.item.toLowerCase() === r.item.toLowerCase() && u.runes.length === r.count);
+      if (mine) { r.runes = mine.runes; r.source = "dictionary"; }
+    }
+  }
+  if (!data.rows.length) return false;
+  if (!m || m.type !== "remnant") { setStatus("That is a Runeshape Combinations book: select the remnant it belongs to first, then paste again."); return true; }
+  const items = data.rows.map(r => ({ qty: r.qty, item: r.item, runes: [...r.runes] }));
+  const key = list => list.map(it => it.qty + "|" + it.item + "|" + it.runes.join(",")).sort().join(";");
+  const had = (m.items || []).length, changed = had && key(m.items) !== key(items);
+  const complete = items.every(it => it.runes.length);
+  // A remnant's rewards only change through a reroll, so a different complete read is one.
+  let note = "";
+  if (changed && complete && !(m.history || []).length) {
+    (m.history ??= []).push({ items: m.items, carrySlots: m.carrySlots ?? null, pinned: m.pinned ?? null });
+    note = " Its rewards changed, so this is recorded as its reroll (Undo reroll brings the old ones back).";
+  }
+  m.items = items; m.pinned = null;
+  if (data.carry.length) m.carrySlots = data.carry; else delete m.carrySlots;
+  touch(m); selected = m; save(); render();
+  const unknown = data.rows.filter(r => r.source === "unknown"), seen = data.rows.filter(r => r.source === "glyphs");
+  setStatus(`${remnantName(m)}: read ${items.length} reward${items.length > 1 ? "s" : ""}, `
+    + (data.carry.length ? `carrying slot${data.carry.length > 1 ? "s" : ""} ${data.carry.map(k => k + 1).join(", ")}.` : "no gold frame found, so slot 1 is assumed.")
+    + (seen.length ? ` Read rune by rune (not in the dictionary): ${seen.map(r => r.item).join(", ")}.` : "")
+    + (data.unread ? ` ${data.unread} row${data.unread > 1 ? "s" : ""} in the book could not be read: add ${data.unread > 1 ? "them" : "it"} by hand.` : "")
+    + (unknown.length ? ` Runes needed for: ${unknown.map(r => `${r.item} (${r.count} runes)`).join(", ")}.` : "") + note
+    + (items.some(special) ? ` ★ DO NOT MISS: ${items.filter(special).map(it => `${recipeLabel(it)} (${special(it)})`).join(", ")}.` : ""));
+  return true;
+}
+
+// `shown` is the picture to put behind the markers when `blob` is a blacked-out copy of it.
+// `masked` says its other parts are pure black.
+async function loadImage(blob, shown, masked) {
+  if (tooBig(blob)) return takeMap(blob);
+  setStatus("Detecting…");
+  try {
+    const res = await fetch("/api/detect" + (masked ? "?masked=1" : ""), { method: "POST", body: blob });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || res.statusText);
+    // A picture of anything else (the capture key pressed with the map closed) must not replace a layout.
+    if (!data.markers.some(m => m.type === "remnant") && (state.markers || []).length) {
+      setStatus("No overlay map found in that picture, so your layout is unchanged. Open the map in game (Tab) and try again.");
+      return;
+    }
+    if (imageUrl) URL.revokeObjectURL(imageUrl);
+    imageUrl = URL.createObjectURL(shown || blob);
+    const how = adopt(data);
+    if (!how.kept) edit = null;
+    if (!how.kept && state.plannedAt) { delete state.plannedAt; localStorage.setItem(KEY, JSON.stringify(state)); }
+    const reachNote = adoptReach(data.reach, how.kept, data.mods);
+    const n = data.markers.filter(m => m.type === "remnant").length;
+    setStatus(how.kept ? `Same map as your layout: kept all your entries${how.added ? `, added ${how.added} newly detected marker${how.added > 1 ? "s" : ""}` : ""}.`
+      : `${n} remnants, ${data.markers.length} markers in total (icon scale ${data.scale}).`);
+    if (shown && !masked) setStatus($("status").textContent + " This picture was too large to send exactly, so small icons such as the detonator may be missing: add them with Add marker, or paste a screenshot of just the map.");
+    setStatus($("status").textContent + " " + reachNote);
+  } catch (e) { setStatus("Detection failed: " + e.message); }
+}
+// The reach differs from map to map: the overlay map's modifier list says by how much. Where that list
+// can't be read, the longest placement line seen on this map can only raise the base reach.
+function adoptReach(line, sameMap, mods, blast) {
+  if (!sameMap) { state.reachLen = 0; state.mods = state.blast = null; }
+  const before = [reachPx(), blastPx()].join();
+  // A label can hide one of the list's lines in one picture, never add one: the larger number is right.
+  if (mods) state.mods = { range: Math.max(modOf("range"), mods.range), radius: Math.max(modOf("radius"), mods.radius) };
+  if (blast) state.blast = blast;
+  if (line && line.length) state.reachLen = Math.max(state.reachLen || 0, line.length / (state.scale || 1));
+  localStorage.setItem(KEY, JSON.stringify(state));
+  if (sameMap && plan && before !== [reachPx(), blastPx()].join()) runPlan(true, true); else render();
+  return state.mods ? `Placement range +${modOf("range")}%, explosive radius +${modOf("radius")}%: one charge reaches ${Math.round(reachPx())} px.`
+    : `The map's modifier list is not in this picture, so I count with a reach of ${Math.round(reachPx())} px a charge. Set the placement range in Settings if the map has it.`;
+}
+
+// A small crop showing the dotted line between two explosives sets the reach; any other
+// picture is a map screenshot.
+// Keep a record of a finished map: the layout and plan, how long it took, and a picture of the
+// inventory, so the loot model can later be fitted to what really dropped.
+async function saveRun(withShot) {
+  const run = { minutes: +$("runMin").value || null, divines: +$("runDiv").value || 0, note: $("runNote").value.trim(),
+    settings, state, plan: plan && { total: plan.total, lootDiv: plan.lootDiv, rewardDiv: plan.rewardDiv, charges: plan.pathLength, waves: plan.waves,
+      steps: plan.steps.map(s => ({ name: s.name, reward: s.reward, runes: s.runes, adds: s.adds, active: s.active, leg: s.leg, lootDiv: s.lootDiv, rewardDiv: s.rewardDiv, totem: !!s.totem })) } };
+  try {
+    if (withShot) {
+      const blob = await grabScreen();
+      run.screenshot = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result.split(",")[1]); f.readAsDataURL(blob); });
+    }
+    const res = await fetch("/api/run", { method: "POST", body: JSON.stringify(run) }), data = await res.json();
+    if (!res.ok) throw new Error(data.error || res.statusText);
+    setStatus(`Run saved as ${data.name}${withShot ? " with a picture of the screen" : ""} (${data.count} run${data.count > 1 ? "s" : ""} logged).`);
+  } catch (e) { setStatus("Run not saved: " + e.message); }
+}
+async function readReach(blob) {
+  try {
+    const data = await (await fetch("/api/reach", { method: "POST", body: blob })).json();
+    if (data.reach && data.width < 900 && data.height < 900) {
+      setStatus(adoptReach(data.reach, true));
+      if (plan) runPlan(); else render();
+      return;
+    }
+  } catch (e) { /* fall through to the map */ }
+  loadImage(blob);
+}
+$("file").onchange = e => { if (e.target.files[0]) loadImage(e.target.files[0]); e.target.value = ""; };
+$("sample").onclick = async () => loadImage(await (await fetch("/sample.png")).blob());
+document.addEventListener("paste", e => {
+  if (e.target.tagName === "INPUT") return;
+  const item = [...e.clipboardData.items].find(i => i.type.startsWith("image/"));
+  if (!item) return;
+  // A screenshot of the book fills the selected remnant; anything else is a map screenshot.
+  takeImage(item.getAsFile());
+});
+function takeImage(blob) {
+  const m = selected;
+  return takeBook(blob, m).then(got => { if (!got) return takeMap(blob); }, e => tooBig(blob) ? setStatus("Could not read that picture: " + e.message) : loadImage(blob));
+}
+// Screenshots sent by the capture key (tools/capture.py, Super+M) arrive here: the page waits on
+// the server for the next one and treats it like a pasted picture.
+if (!HOSTED) (async function listenForCaptures() {
+  let seq = -1;
+  for (;;) {
+    try {
+      const res = await fetch("/api/capture?after=" + seq);
+      if (!res.ok) throw new Error(res.statusText);
+      seq = +res.headers.get("X-Seq");
+      if (res.status === 200) await takeImage(await res.blob());
+    } catch { await new Promise(r => setTimeout(r, 3000)); }
+  }
+})();
+// --- Live mode: the server watches the game window (live.py) and sends what it sees ------------
+let live = false, liveRun = 0, sentLayout = "", mapBefore = null, liveTimer = 0;
+const LIVE_KEY = "expedition-live";
+function sendLayout(force) {
+  if (!live) return;
+  const layout = { phase: state.phase || null, seed: state.area?.seed || null, width: state.width || 0, height: state.height || 0, scale: state.scale, cut: state.cut || [], outline: state.outline || [],
+    markers: (state.markers || []).map(({ id, type, x, y }) => ({ id, type, x, y })) };
+  const body = JSON.stringify({ layout });
+  if (body === sentLayout && !force) return;
+  sentLayout = body;
+  fetch("/api/live", { method: "POST", body }).catch(() => { sentLayout = ""; });
+}
+// Big message over the map. buttons: [[label, action]]; it goes away by itself after `seconds`.
+function liveMsg(title, text, { kind = "", buttons = [], seconds = 0, key = "" } = {}) {
+  const box = $("liveMsg");
+  clearTimeout(liveTimer);
+  box.hidden = !title; box.className = kind; box.dataset.key = key;
+  if (!title) return;
+  box.innerHTML = `<b>${esc(title)}</b><span>${esc(text)}</span><div class="acts">${buttons.map(([l], i) => `<button data-i="${i}">${esc(l)}</button>`).join("")}</div>`;
+  for (const b of box.querySelectorAll("button")) b.onclick = () => { liveMsg(""); buttons[+b.dataset.i][1](); };
+  if (seconds) liveTimer = setTimeout(() => liveMsg(""), seconds * 1000);
+}
+const clearMsg = key => { if ($("liveMsg").dataset.key === key) liveMsg(""); };
+const rowKey = it => it.qty + "|" + it.item + "|" + it.runes.join(",");
+const hasSlot = (m, carry) => { if (carry && carry.length) m.carrySlots = [...carry]; };
+// The phases of a live map, in order. They move on by themselves; the strip's button only skips ahead.
+//   setup    the map, the number of charges and one charge's reach are read
+//   read     every remnant's rewards are collected; no route yet
+//   reroll   the route is shown and planned again after each reroll
+//   placing  from the first charge placed: the route is locked
+//   fight    the charges went off: the game is not looked at any more until the next map
+const PHASES = ["setup", "read", "reroll", "placing", "fight"];
+let cutOff = null;   // sides on which the open map runs out of sight, while waiting for all of it
+let here = null, count = { seed: null, max: 0, left: null };   // the area, and its charges as last read
+const otherMap = () => !!(here && here.inside && state.area && state.area.seed !== here.seed);
+// Charges are going down on this map: the route is settled, so nothing may ask about books any more.
+const placed = () => (state.phase === "placing" || state.phase === "fight") && !otherMap();
+const keepState = () => localStorage.setItem(KEY, JSON.stringify(state));
+const unread = () => remnants().filter(m => !(m.items || []).length);
+function setPhase(to) {
+  const was = state.phase;
+  state.phase = to;
+  if (to === "setup" || to === "read") { delete state.plannedAt; delete state.lockedPlan; plan = null; }
+  if (to === "reroll") {
+    delete state.lockedPlan; delete state.lateRerolls; state.base = count.left; state.rerolls = 0;
+    runPlan(true); showTab("plan");
+  }
+  if (to === "placing") {
+    clearTimeout(replanTimer);
+    if (!plan) runPlan(true, true);
+    state.lockedPlan = plan; edit = null; renderDropped();
+  }
+  if (to === "placing" || to === "fight") { clearMsg("ask"); clearMsg("map"); }
+  if (to === "fight") { clearTimeout(replanTimer); if (plan) state.lockedPlan = plan; liveMsg(""); }
+  keepState(); render(); sendLayout();
+  if (!live || $("liveMsg").dataset.key === "star") return;
+  if (was !== to && to === "reroll") liveMsg("Your route is ready", "Reroll what you like: the route follows each reroll. It locks when you place the first charge.", { seconds: 10, key: "phase" });
+  if (was !== to && to === "placing") liveMsg("Route locked", "Place your charges. The route no longer changes.", { seconds: 6, key: "phase" });
+}
+// What a map from before a page reload, or opened by hand, is up to.
+function guessPhase() {
+  if (state.phase || !state.width) return;
+  state.phase = state.plannedAt ? "reroll" : remnants().some(m => (m.items || []).length) ? "read" : "setup";
+  if (state.phase === "reroll") state.base = count.left;
+}
+function advance(sign) {
+  // sign: something was read off a remnant, so the player has moved on from setting up.
+  if (!state.width || otherMap()) return;
+  const known = state.charges && reachKnown();
+  if (state.phase === "setup" && (known || sign === "book" || remnants().length - unread().length >= 2)) setPhase("read");
+  if (state.phase === "read" && remnants().length && !unread().length) setPhase("reroll");
+  else if (state.phase === "read" && (state.rerolls || 0) >= 2) setPhase("reroll");
+}
+function renderPhases() {
+  const box = $("phases"), show = live && !!(here || state.phase), h = here || { inside: true, name: "this map" };
+  box.hidden = !show; $("stage").classList.toggle("phased", show);
+  if (!show) return;
+  let title, say, button = null, at = PHASES.indexOf(state.phase);
+  if (!h.inside) {
+    title = "Live is waiting"; say = `${h.name ? `You are not in a Grand Expedition map (${h.name}).` : "The game has not loaded an area yet."} Nothing is being read.`;
+  } else if (!state.width || otherMap()) {
+    at = 0; title = `Setup: ${h.name}`; say = `☐ ${cutOff ? "Move the map to the middle, so all of it can be seen" : "Open the map (Tab)"}   ${count.max ? `✓ ${count.max} charges` : "☐ Charges: take the explosive in hand"}`;
+  } else if (state.phase === "setup") {
+    const reach = reachKnown();
+    title = `Setup: ${h.name}`; button = ["Skip to remnants", () => setPhase("read")];
+    say = `✓ Map: ${remnants().length} remnants   ${state.charges ? `✓ ${state.charges} charges` : "☐ Charges: take the explosive in hand"}   ${reach ? `✓ Placement range +${modOf("range")}%` : "☐ Placement range: open the map, with its modifier list showing"}`;
+  } else if (state.phase === "read") {
+    const all = remnants(), left = unread();
+    title = `Read the remnants: ${all.length - left.length} of ${all.length}`; button = ["Plan with these", () => setPhase("reroll")];
+    say = `Still to read: ${left.map(remnantName).join(", ")}.`;
+  } else if (state.phase === "fight") {
+    title = "Detonated: Live is resting"; button = ["Read again", () => setPhase(plan ? "placing" : "read")];
+    say = "The game is not being watched during the fight. It starts again by itself on your next map.";
+  } else if (state.phase === "placing") {
+    title = "Route locked"; button = ["Plan again", () => setPhase("reroll")];
+    say = state.charges && count.left != null ? `${Math.max(0, state.charges - count.left)} of ${state.charges} charges placed.` : "Place your charges.";
+    if (state.lateRerolls) say += ` Rerolled since: ${state.lateRerolls.join(", ")}. The route has not changed.`;
+  } else {
+    title = "Reroll"; button = ["Lock the route", () => setPhase("placing")];
+    say = "The route follows each reroll. It locks when you place the first charge.";
+  }
+  box.className = !h.inside ? "away" : state.phase === "placing" && !otherMap() ? "locked" : "";
+  box.innerHTML = `<div class="dots">${PHASES.map((_, i) => `<i class="${i <= at ? "on" : ""}"></i>`).join("")}</div><div class="txt"><b>${esc(title)}</b><span class="say">${esc(say)}</span></div>${button ? `<button>${button[0]}</button>` : ""}`;
+  if (button) box.querySelector("button").onclick = button[1];
+}
+function liveArea(e) {
+  if (here && here.seed !== e.seed) cutOff = null;
+  here = e;
+  if (e.inside && count.seed !== e.seed) count = { seed: e.seed, max: 0, left: null };
+  if (!e.inside || otherMap()) { liveMsg(""); }
+  if (!otherMap()) guessPhase();
+  renderPhases(); sendLayout(true);
+}
+function liveCharges(left) {
+  count.left = left; count.max = Math.max(count.max, left);
+  if (state.width && !otherMap()) takeCharges();
+  renderPhases();
+}
+function takeCharges() {
+  if (count.left == null) return;
+  // Charges already on the ground are missing from the box, so the most seen on this map is the total.
+  // Once the route is locked, or a charge was taken back, the total stays.
+  if (state.phase !== "placing" && state.phase !== "fight" && count.max > (state.charges || 0)) {
+    state.charges = settings.charges = count.max;
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); keepState();
+    if (state.phase === "reroll" && plan) runPlan(true, true);
+  }
+  if (state.phase === "reroll") {
+    if (state.base != null && count.left < state.base) return setPhase("placing");
+    state.base = Math.max(state.base ?? 0, count.left); keepState();
+  }
+  advance();
+}
+function livePlan(m, note, sign) {
+  save(); render(); setStatus(note); advance(sign);
+}
+function liveReroll(m, items, carry) {
+  (m.history ??= []).push({ items: m.items || [], carrySlots: m.carrySlots ?? null, pinned: m.pinned ?? null });
+  m.items = items; m.pinned = null; delete m.fromBar; m.liveRoll = true;
+  const keep = (carry && carry.length ? carry : carrySlots(m)).filter(i => items.some(it => i < it.runes.length));
+  if (keep.length) m.carrySlots = keep; else delete m.carrySlots;
+  state.rerolls = (state.rerolls || 0) + 1;
+  const what = `${remnantName(m)} rerolled into ${items.map(recipeLabel).join(", ")}`;
+  if (locked()) {
+    state.lateRerolls = [...new Set([...(state.lateRerolls || []), remnantName(m)])];
+    livePlan(m, `${what}. The route is locked and stays as it is.`);
+    liveMsg(what, "Your route is locked, so it stays as it is.", { seconds: 10, key: "late", buttons: [["Plan again", () => setPhase("reroll")], ["Keep the route", () => {}]] });
+    return;
+  }
+  if (state.phase === "reroll") { touch(m); showTab("plan"); }
+  livePlan(m, what + (state.phase === "reroll" ? "; the route is planned again." : "."));
+}
+function liveBar(e) {
+  const m = remnants().find(x => x.id === e.id);
+  if (!m) return;
+  const items = e.rows.map(r => ({ qty: r.qty, item: r.item, runes: [...r.runes] })), had = m.items || [];
+  const same = it => it.runes.join() === items[0].runes.join();
+  if (e.full && !e.rerolled) return liveChosen(m, items[0], same, e.carry);
+  if (e.full) {
+    // The reward picked before, or the reroll already noted: nothing new.
+    if (had.length === 1 && same(had[0]) || had.length && m.chosen != null && had[m.chosen] && same(had[m.chosen])) return;
+    return liveReroll(m, items.slice(0, 1), e.carry);
+  }
+  if (had.length) return;
+  m.items = items; m.pinned = null; hasSlot(m, e.carry); m.fromBar = true;
+  livePlan(m, `${remnantName(m)}: ${items.length} possible reward${items.length > 1 ? "s" : ""} from its rune bar. Its book makes this exact.`);
+}
+// A full bar that still has the Liquid Verisium icon is the reward selected in game: the plan uses
+// that one, and the remnant can still be rerolled.
+function liveChosen(m, it, same, carry) {
+  if ((m.history || []).length) {   // it was taken for a reroll earlier: put that right
+    const old = m.history.pop();
+    m.items = old.items; m.pinned = old.pinned;
+    if (old.carrySlots) m.carrySlots = old.carrySlots;
+    if (state.lateRerolls) state.lateRerolls = state.lateRerolls.filter(n => n !== remnantName(m));
+  }
+  delete m.liveRoll;
+  m.items ??= [];
+  if (!m.items.length) m.fromBar = true;          // its book still has the other rewards
+  let i = m.items.findIndex(same);
+  if (i < 0) i = m.items.push(it) - 1;
+  m.pinned = m.chosen = i; hasSlot(m, carry);
+  livePlan(m, `${remnantName(m)}: you selected ${recipeLabel(it)}.`);
+}
+function liveBook(e, m) {
+  const items = e.rows.map(r => ({ qty: r.qty, item: r.item, runes: [...r.runes] })), had = m.items || [];
+  const old = new Set(had.map(rowKey)), shared = items.filter(it => old.has(rowKey(it))).length;
+  // A book never means a reroll (the missing Liquid Verisium icon does), and after one it is out of date.
+  if (m.liveRoll) return setStatus(`${remnantName(m)} was rerolled, so its book is not used.`);
+  const picked = m.chosen != null && m.chosen === m.pinned ? had[m.chosen] : null;
+  // The same book again (or scrolled further): keep every reward seen in it.
+  m.items = had.length && !m.fromBar && shared ? [...had, ...items.filter(it => !old.has(rowKey(it)))] : items;
+  if (m.items.length !== had.length) m.pinned = null;
+  if (picked) {
+    let i = m.items.findIndex(it => it.runes.join() === picked.runes.join());
+    if (i < 0) { m.items = [...m.items, picked]; i = m.items.length - 1; }
+    m.pinned = m.chosen = i;
+  }
+  delete m.fromBar; hasSlot(m, e.carry);
+  const star = items.filter(special), blank = items.filter(it => !it.runes.length);
+  if (star.length) liveMsg(`${remnantName(m)}: DO NOT MISS`, star.map(it => `${recipeLabel(it)} (${special(it)})`).join(", "), { kind: "ask", seconds: 15, key: "star" });
+  livePlan(m, `${remnantName(m)}: read ${m.items.length} reward${m.items.length > 1 ? "s" : ""}.`
+    + (blank.length ? ` Runes needed for: ${blank.map(it => it.item).join(", ")}.` : "")
+    + (e.unread ? ` ${e.unread} row${e.unread > 1 ? "s" : ""} could not be read.` : ""), "book");
+}
+function liveAsk(e) {
+  const near = e.near.length ? remnants().filter(m => e.near.includes(m.id)) : remnants();
+  liveMsg("Which remnant is this?", `I read a book with ${e.rows.slice(0, 3).map(recipeLabel).join(", ")}${e.rows.length > 3 ? " and more" : ""}, but can't tell which remnant it belongs to.`,
+    { kind: "ask", key: "ask", buttons: [...near.map(m => [remnantName(m), () => liveBook(e, m)]), ["Skip", () => {}]] });
+}
+const beyond = (x, y) => x < 0 || y < 0 || x > state.width || y > state.height;
+// The map was cut off in the picture in use and this one shows all of it: draw on this one from now
+// on. Every marker moves along and keeps its number and what was read off it.
+function widen(e) {
+  const [dx, dy] = e.shift, old = state.markers.filter(m => m.type !== "player"); let added = 0;
+  for (const m of old) { m.x = Math.round(m.x - dx); m.y = Math.round(m.y - dy); }
+  const extra = [];
+  for (const m of e.data.markers) {
+    const known = m.type !== "player" && old.find(o => Math.hypot(o.x - m.x, o.y - m.y) < 16);
+    if (known) { if (known.type === m.type) { known.x = m.x; known.y = m.y; } continue; }
+    const add = { ...m, id: nextId++ }; if (add.type === "remnant") add.items = [];
+    extra.push(add); if (m.type !== "player") added++;
+  }
+  Object.assign(state, { width: e.data.width, height: e.data.height, scale: e.data.scale, outline: e.data.walls ? state.outline.map(p => p.map(([x, y]) => [x - dx, y - dy])) : e.data.outline, cut: [], markers: [...old, ...extra] });
+  view = null;
+  if (imageUrl) URL.revokeObjectURL(imageUrl);
+  imageUrl = "/api/live/map?" + e.seq;
+  return added;
+}
+// The open map runs out of sight, so it is not taken yet; Live takes it by itself once all of it shows.
+const SIDES = { top: "at the top", right: "on the right", bottom: "at the bottom", left: "on the left" };
+function liveCut(e) {
+  if (state.width && !otherMap()) return;
+  cutOff = e.sides;
+  liveMsg("Move the map to the middle", `It is cut off ${e.sides.map(s => SIDES[s]).join(" and ")}. I take it on my own once all of it can be seen.`,
+    { kind: "ask", key: "cut", buttons: [["Use it anyway", () => { cutOff = null; fetch("/api/live", { method: "POST", body: '{"anyway":true}' }).catch(() => {}); }]] });
+  renderPhases();
+}
+function liveLayout(e) {
+  const data = e.data, same = !!(e.seed && state.area && state.area.seed === e.seed);
+  // The same map as before, only not recognised in this picture: never throw away what was read.
+  if (!e.shift && same && remnants().some(m => (m.items || []).length)) return;
+  clearMsg("cut"); cutOff = null;
+  if (e.shift) {   // the map being worked on, seen from another spot
+    const [dx, dy] = e.shift; let added = 0;
+    // Once the rerolling has begun the layout is settled: a late find must not disturb the route.
+    const settled = ["reroll", "placing", "fight"].includes(state.phase);
+    const wider = !settled && data.cut && !data.cut.length && ((state.cut || []).length || data.markers.some(m => m.type !== "player" && beyond(m.x + dx, m.y + dy)));
+    // What the pictures so far agree on. A route in use is not planned again for it, only drawn on it.
+    const walls = !!data.walls;
+    if (walls) state.outline = data.walls;
+    if (wider) added = widen(e);
+    else for (const m of settled ? data.markers.filter(m => m.type === "detonator" && !planStart() && state.phase === "reroll") : data.markers) {
+      const x = Math.round(m.x + dx), y = Math.round(m.y + dy);
+      if (m.type === "player" || beyond(x, y) || state.markers.some(o => Math.hypot(o.x - x, o.y - y) < 16)) continue;
+      const add = { ...m, x, y, id: nextId++ }; if (add.type === "remnant") add.items = [];
+      state.markers.push(add); added++;
+    }
+    clearMsg("map");
+    if (e.seed) state.area = { seed: e.seed, name: here?.name || "" };
+    guessPhase(); save(); render(); sendLayout(true);
+    if ((walls || added) && state.phase === "reroll" && plan) runPlan(true, true);
+    setStatus(`${wider ? "The whole map is in the picture now" : "Same map"}: kept all your entries${added ? `, added ${added} marker${added > 1 ? "s" : ""}` : ""}. ` + (state.phase !== "placing" && state.phase !== "fight" ? adoptReach(data.reach, true, data.mods, data.blast) : ""));
+    takeCharges(); advance(); renderPhases();
+    return;
+  }
+  const old = (state.markers || []).some(m => (m.items || []).length) ? structuredClone(state) : null;
+  state = { width: 0, markers: [] };   // never merged with another map's layout
+  adopt(data); edit = null; plan = null; view = null;
+  if (imageUrl) URL.revokeObjectURL(imageUrl);
+  imageUrl = "/api/live/map?" + e.seq;
+  mapBefore = old;
+  if (e.seed) state.area = { seed: e.seed, name: here?.name || "" };
+  state.phase = "setup";
+  const n = remnants().length, note = adoptReach(data.reach, false, data.mods, data.blast);
+  save(); render(); sendLayout(true);
+  setStatus(`${n} remnants found. ${note}`);
+  // The game's log tells maps apart for certain; only without it can this be a mistake to take back.
+  if (!e.seed) liveMsg(`New map: ${n} remnants`, "Walk past them or open their books; the route comes once all are read.",
+    { seconds: 15, key: "map", buttons: mapBefore ? [["Bring back the previous map", () => { imageUrl = null; restore(mapBefore); }]] : [] });
+  takeCharges(); advance(); renderPhases();
+}
+function liveEvent(e) {
+  if (e.kind === "layout") liveLayout(e);
+  else if (e.kind === "cut") liveCut(e);
+  else if (e.kind === "area") liveArea(e);
+  else if (e.kind === "charges") liveCharges(e.left);
+  else if (e.kind === "detonated") { if (state.width && !otherMap()) setPhase("fight"); }
+  // The longest line seen until there is a route counts; from then on the reach stays as it is.
+  else if (e.kind === "reach") { if ((state.phase === "setup" || state.phase === "read") && !otherMap()) { setStatus(adoptReach(e.reach, true)); advance(); renderPhases(); } }
+  else if (e.kind === "blast") { if (state.width && !placed() && !otherMap()) { adoptReach(null, true, null, e.blast); setStatus(`Blast radius measured from the green circle: ${Math.round(blastPx())} px.`); } }
+  else if (e.kind === "bar") liveBar(e);
+  else if (e.kind === "book") { clearMsg("map"); const m = remnants().find(x => x.id === e.id); if (m) liveBook(e, m); else if (!placed()) liveAsk(e); }
+  else if (e.kind === "unplaced") { if (cutOff) liveCut({ sides: cutOff }); else if (!placed()) liveMsg("Open the map once (Tab)", "I read that book, but don't know where you are yet. It is filled in by itself once I have seen the map.", { kind: "ask", key: "map" }); }
+  else if (e.kind === "state") { if (e.text) liveMsg("Live can't see the game", e.text, { kind: "bad", key: "state" }); else clearMsg("state"); }
+}
+async function setLive(on) {
+  const run = ++liveRun;
+  live = on; localStorage.setItem(LIVE_KEY, on ? "1" : "");
+  $("liveBtn").textContent = on ? "Live: on" : "Live: off"; $("liveBtn").classList.toggle("on", on); $("liveBtn").setAttribute("aria-pressed", on);
+  if (!on) { liveMsg(""); renderPhases(); fetch("/api/live", { method: "POST", body: '{"on":false}' }).catch(() => {}); return; }
+  let seq = -1;
+  while (live && run === liveRun) {
+    try {
+      if (seq < 0) {
+        sendLayout(true);
+        const res = await fetch("/api/live", { method: "POST", body: '{"on":true}' });
+        if (!res.ok) throw new Error(res.statusText);
+        seq = (await res.json()).seq;
+        clearMsg("server");
+        if (!state.width && !here) liveMsg("Open the map once (Tab)", "Live is watching the game. Once it has seen the overlay map it reads the rest as you play.", { key: "map" });
+      }
+      const data = await (await fetch("/api/live?after=" + seq)).json();
+      if (!live || run !== liveRun) return;
+      if (data.seq < seq || !data.on) { seq = -1; continue; }   // the server restarted or stopped watching
+      for (const e of data.events) { try { liveEvent(e); } catch (err) { console.error(err); setStatus("Live: " + err.message); } }
+      seq = data.seq;
+    } catch {
+      if (!live || run !== liveRun) return;
+      seq = -1; liveMsg("Live lost the planner's server", "Trying again every 3 seconds.", { kind: "bad", key: "server" });
+      await new Promise(r => setTimeout(r, 3000));
+    }
+  }
+}
+if (HOSTED) $("liveBtn").remove(); else $("liveBtn").onclick = () => setLive(!live);
+const stage = $("stage");
+stage.addEventListener("dragover", e => { e.preventDefault(); stage.classList.add("drag"); });
+stage.addEventListener("dragleave", () => stage.classList.remove("drag"));
+stage.addEventListener("drop", e => {
+  e.preventDefault(); stage.classList.remove("drag");
+  const f = [...e.dataTransfer.files].find(f => f.type.startsWith("image/"));
+  if (f) loadImage(f);
+});
+
+$("addType").innerHTML = Object.entries(TYPES).map(([k, t]) => `<option value="${k}">${t.label}</option>`).join("");
+function setAdding(on) {
+  adding = on; $("addBtn").classList.toggle("on", on); $("svg").classList.toggle("adding", on); $("addType").hidden = !on;
+  if (on) setStatus("Click the map where the marker belongs. Esc cancels.");
+}
+for (const b of document.querySelectorAll(".tabs button")) b.onclick = () => showTab(b.dataset.tab);
+// The ⋯ menu closes after a choice or a click elsewhere.
+document.addEventListener("click", e => { const menu = document.querySelector(".menu"); if (menu.open && (!menu.contains(e.target) || e.target.closest(".pop"))) menu.open = false; });
+$("addBtn").onclick = () => setAdding(!adding);
+// --- Pan and zoom: wheel zooms at the cursor, drag pans, double-click shows the whole map -----
+function applyView() {
+  const v = view || { x: 0, y: 0, w: state.width, h: state.height };
+  $("svg").setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`);
+}
+function clampView() {
+  // Zoom between the whole map and 12x; keep at least part of the map on screen.
+  const w = Math.min(state.width, Math.max(state.width / 12, view.w)), k = w / view.w;
+  view.h *= k; view.w = w;
+  view.x = Math.min(state.width - view.w * 0.2, Math.max(-view.w * 0.8, view.x));
+  view.y = Math.min(state.height - view.h * 0.2, Math.max(-view.h * 0.8, view.y));
+  if (view.w >= state.width) view = null;
+}
+$("svg").addEventListener("wheel", e => {
+  if (!state.width) return;
+  e.preventDefault();
+  const svg = $("svg"), pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  view ??= { x: 0, y: 0, w: state.width, h: state.height, mapW: state.width, mapH: state.height };
+  const k = Math.exp(Math.sign(e.deltaY) * 0.2);
+  // Keep the point under the cursor where it is.
+  view.x = pt.x - (pt.x - view.x) * k; view.y = pt.y - (pt.y - view.y) * k;
+  view.w *= k; view.h *= k;
+  clampView(); applyView();
+}, { passive: false });
+$("svg").addEventListener("pointerdown", e => {
+  if (!view || adding || (e.button !== 0 && e.button !== 1)) return;
+  const svg = $("svg"), unit = 1 / svg.getScreenCTM().a, from = { cx: e.clientX, cy: e.clientY, x: view.x, y: view.y };
+  let moved = false;
+  const move = ev => {
+    const dx = ev.clientX - from.cx, dy = ev.clientY - from.cy;
+    if (!moved && Math.hypot(dx, dy) < 4) return;
+    moved = true; svg.classList.add("panning");
+    view.x = from.x - dx * unit; view.y = from.y - dy * unit;
+    clampView(); if (view) applyView(); else { applyView(); up(); }
+  };
+  const up = () => {
+    window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up);
+    svg.classList.remove("panning");
+    // The click that ends a drag must not select or deselect anything.
+    if (moved) { panned = true; setTimeout(() => { panned = false; }, 0); }
+  };
+  window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+});
+$("svg").addEventListener("click", e => { if (panned) { e.stopPropagation(); e.preventDefault(); } }, true);
+$("svg").addEventListener("dblclick", () => { if (view) { view = null; applyView(); } });
+$("svg").addEventListener("click", e => {
+  if (!adding) { if (selected) { selected = null; render(); } return; }
+  const svg = $("svg"), pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  const m = { id: nextId++, type: $("addType").value, x: Math.round(pt.x), y: Math.round(pt.y), score: 0 };
+  if (m.type === "remnant") m.items = [];
+  state.markers.push(m); selected = m; setAdding(false); save(); render();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") setAdding(false);
+  if (e.key === "Delete" && selected && e.target.tagName !== "INPUT") $("selDel").click();
+});
+
+$("planBtn").onclick = () => state.phase ? setPhase("reroll") : runPlan();
+$("exportBtn").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+  a.download = "expedition-layout.json"; a.click(); URL.revokeObjectURL(a.href);
+};
+$("importFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  try { restore(JSON.parse(await f.text())); setStatus("Imported layout (no screenshot)."); }
+  catch (err) { setStatus("Import failed: " + err.message); }
+};
+function restore(s) {
+  if (!s || !Array.isArray(s.markers)) throw new Error("not a layout file");
+  state = s; selected = null; edit = null;
+  nextId = 1 + Math.max(0, ...state.markers.map(m => m.id || 0));
+  plan = null;
+  if ((state.phase === "placing" || state.phase === "fight") && state.lockedPlan) {   // the locked route itself, not a newly made one
+    plan = state.lockedPlan;
+    if (planStart()) walk = walkFrom([planStart(), ...state.markers.filter(m => m.type === "remnant" || m.type === "flag")]);
+  }
+  save(); render();
+}
+
+if (HOSTED) $("emptyLocal").remove();
+
+// --- Updates (Windows copy only: every other copy answers with version null) -------------------
+let later = null;   // the version you said "Later" to; asked again after the next start of the page
+async function checkUpdate(force) {
+  const u = await fetch("/api/update" + (force ? "?force=1" : "")).then(r => r.json()).catch(() => null);
+  if (!u || !u.version) return;
+  $("updateBtn").hidden = false; $("updateBtn").textContent = `Version ${u.version}: check for updates`;
+  $("emptyLocal").textContent = "Or switch on Live at the top right and just open the overlay map: the planner reads it by itself.";
+  if (force && !u.latest) setStatus(u.error ? "Could not reach GitHub: " + u.error : "This is the newest version.");
+  if (u.latest && (force || later !== u.latest)) showUpdate(u);
+}
+function showUpdate(u, problem) {
+  const box = $("update"), txt = document.createElement("div"), b = document.createElement("b"), ul = document.createElement("ul");
+  txt.className = "txt"; b.textContent = problem || (u.failed === u.latest ? `Version ${u.latest} did not start on this PC, so you are back on ${u.version}` : `Version ${u.latest} is out`);
+  ul.append(...u.notes.map(n => Object.assign(document.createElement("li"), { textContent: n })));
+  txt.append(b, ul);
+  const go = Object.assign(document.createElement("button"), { className: "primary", textContent: u.download ? "Download it" : u.failed === u.latest || problem ? "Try again" : "Update now" });
+  go.onclick = () => u.download ? window.open(u.download) : installUpdate(u);
+  const no = Object.assign(document.createElement("button"), { textContent: "Later" });
+  no.onclick = () => { later = u.latest; box.hidden = true; };
+  box.replaceChildren(txt, go, no); box.hidden = false;
+}
+async function installUpdate(u) {
+  const box = $("update"); box.replaceChildren(Object.assign(document.createElement("b"), { textContent: `Updating to ${u.latest}. This page reloads by itself.` }));
+  const res = await fetch("/api/update", { method: "POST", body: "{}" }).then(r => r.json()).catch(() => ({ error: "the planner did not answer" }));
+  if (res.error) return showUpdate(u, "The update did not work: " + res.error);
+  for (let i = 0; i < 60; i++) {      // down for a few seconds, then either the new or the restored version answers
+    await new Promise(r => setTimeout(r, 1000));
+    const now = await fetch("/api/update").then(r => r.json()).catch(() => null);
+    if (now && now.version === u.latest) return location.reload();
+    if (now && now.failed === u.latest) return showUpdate(now);
+  }
+  showUpdate(u, "The planner did not come back. Close its black window and start it again.");
+}
+if (!HOSTED) { $("updateBtn").onclick = () => checkUpdate(true); checkUpdate(); setInterval(checkUpdate, 600000); }
+loadPrices(false);
+fetch("/api/rolls").then(r => r.json()).then(r => { rolls = r; if (plan) runPlan(true); }).catch(() => {});
+fetch("/api/recipes").then(r => r.json()).then(r => { recipes = HOSTED ? withMyRecipes(r) : r; }).catch(() => setStatus("Could not load the recipe dictionary."));
+
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY));
+  if (saved) { restore(saved); if (state.width) setStatus("Restored your last layout. Re-open the screenshot to see it behind the markers."); }
+  else render();
+} catch { render(); }
+if (!HOSTED && localStorage.getItem(LIVE_KEY)) setLive(true);
+</script>
+</body>
+</html>

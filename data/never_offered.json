@@ -1,0 +1,130 @@
+{
+ "about": "Recipes that fit a remnant's rune bar but were not in the book: at least 5 times missing, shown in at most 5%. From 408 books in Fubgun's videos and the user's own. rune_bar lists leave them out; the book always wins.",
+ "recipes": [
+  {
+   "qty": 1,
+   "item": "Ancient Rune of Mechanism",
+   "runes": 4
+  },
+  {
+   "qty": 1,
+   "item": "Animus Exchange",
+   "runes": 4
+  },
+  {
+   "qty": 1,
+   "item": "Animus Splinters",
+   "runes": 3
+  },
+  {
+   "qty": 1,
+   "item": "Charging Rune",
+   "runes": 3
+  },
+  {
+   "qty": 1,
+   "item": "Detonate Living",
+   "runes": 3
+  },
+  {
+   "qty": 1,
+   "item": "Eternal March",
+   "runes": 3
+  },
+  {
+   "qty": 1,
+   "item": "Explosive Transmutation",
+   "runes": 3
+  },
+  {
+   "qty": 1,
+   "item": "Farrul's Rune of Grace",
+   "runes": 5
+  },
+  {
+   "qty": 1,
+   "item": "Gemcutter's Prism",
+   "runes": 2
+  },
+  {
+   "qty": 1,
+   "item": "Glassblower's Bauble",
+   "runes": 2
+  },
+  {
+   "qty": 1,
+   "item": "Greater Mind Rune",
+   "runes": 3
+  },
+  {
+   "qty": 1,
+   "item": "Leylines",
+   "runes": 4
+  },
+  {
+   "qty": 1,
+   "item": "Rain of Blades",
+   "runes": 3
+  },
+  {
+   "qty": 1,
+   "item": "Refutation",
+   "runes": 4
+  },
+  {
+   "qty": 1,
+   "item": "Resolve Rune",
+   "runes": 2
+  },
+  {
+   "qty": 1,
+   "item": "Robust Rune",
+   "runes": 2
+  },
+  {
+   "qty": 1,
+   "item": "Runic Reprieve",
+   "runes": 4
+  },
+  {
+   "qty": 1,
+   "item": "Skill Level 20: Powered by Verisium",
+   "runes": 5
+  },
+  {
+   "qty": 1,
+   "item": "Skill Level 20: Verisium Manifestations",
+   "runes": 5
+  },
+  {
+   "qty": 1,
+   "item": "Skill: Bitter Dead",
+   "runes": 3
+  },
+  {
+   "qty": 1,
+   "item": "Skill: Grim Pillars",
+   "runes": 3
+  },
+  {
+   "qty": 1,
+   "item": "Skill: Remnants of Kalguur",
+   "runes": 3
+  },
+  {
+   "qty": 1,
+   "item": "Unique Bow",
+   "runes": 4
+  },
+  {
+   "qty": 1,
+   "item": "Unique Staff",
+   "runes": 4
+  },
+  {
+   "qty": 1,
+   "item": "Unique Wand",
+   "runes": 4
+  }
+ ]
+}

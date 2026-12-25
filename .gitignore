@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+data/prices_cache.json
+data/last_book.png
+data/runs/
+data/live/
+vercel-dist/
+build-cache/
+windows-dist/
+tools/vod/
+samples/*
+!samples/map1.png
+!samples/book1.png
+data/user_prices.json
+data/user_recipes.json
