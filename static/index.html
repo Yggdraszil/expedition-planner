@@ -1301,6 +1301,13 @@ const otherMap = () => !!(here && here.inside && state.area && state.area.seed !
 const placed = () => (state.phase === "placing" || state.phase === "fight") && !otherMap();
 const keepState = () => localStorage.setItem(KEY, JSON.stringify(state));
 const unread = () => remnants().filter(m => !(m.items || []).length);
+// Remnants to reroll while standing next to them: the finished route would say the same.
+const rerollNow = m => !placed() && !otherMap() && !m.partial
+  && Planner.surelyReroll({ items: withValues(m.items), carrySlots: m.carrySlots, pinned: m.pinned, rerolled: (m.history || []).length > 0 }, { style: settings.style });
+function sayReroll(m) {
+  if (rerollNow(m)) liveMsg(`Reroll ${remnantName(m)} now`, "Short, and nothing in it is worth keeping. No need to come back for it.", { kind: "bad", key: "now" });
+  else clearMsg("now");
+}
 function setPhase(to) {
   const was = state.phase;
   state.phase = to;
@@ -1314,7 +1321,7 @@ function setPhase(to) {
     if (!plan) runPlan(true, true);
     state.lockedPlan = plan; edit = null; renderDropped();
   }
-  if (to === "placing" || to === "fight") { clearMsg("ask"); clearMsg("map"); }
+  if (to === "placing" || to === "fight") { clearMsg("ask"); clearMsg("map"); clearMsg("now"); }
   if (to === "fight") { clearTimeout(replanTimer); if (plan) state.lockedPlan = plan; liveMsg(""); }
   keepState(); render(); sendLayout();
   if (!live || $("liveMsg").dataset.key === "star") return;
@@ -1333,7 +1340,6 @@ function advance(sign) {
   const known = state.charges && reachKnown();
   if (state.phase === "setup" && (known || sign === "book" || remnants().length - unread().length >= 2)) setPhase("read");
   if (state.phase === "read" && remnants().length && !unread().length) setPhase("reroll");
-  else if (state.phase === "read" && (state.rerolls || 0) >= 2) setPhase("reroll");
 }
 function renderPhases() {
   const box = $("phases"), show = live && !!(here || state.phase), h = here || { inside: true, name: "this map" };
@@ -1351,7 +1357,8 @@ function renderPhases() {
   } else if (state.phase === "read") {
     const all = remnants(), left = unread();
     title = `Read the remnants: ${all.length - left.length} of ${all.length}`; button = ["Plan with these", () => setPhase("reroll")];
-    say = `Still to read: ${left.map(remnantName).join(", ")}.`;
+    const now = all.filter(rerollNow);
+    say = (now.length ? `Reroll on the spot: ${now.map(remnantName).join(", ")}. ` : "") + `Still to read: ${left.map(remnantName).join(", ")}.`;
   } else if (state.phase === "fight") {
     title = "Detonated: Live is resting"; button = ["Read again", () => setPhase(plan ? "placing" : "read")];
     say = "The game is not being watched during the fight. It starts again by itself on your next map.";
@@ -1413,6 +1420,7 @@ function liveReroll(m, items, carry) {
   }
   if (state.phase === "reroll") { touch(m); showTab("plan"); }
   livePlan(m, what + (state.phase === "reroll" ? "; the route is planned again." : "."));
+  clearMsg("now");
 }
 function liveBar(e) {
   const m = remnants().find(x => x.id === e.id);
@@ -1428,6 +1436,7 @@ function liveBar(e) {
   if (had.length) return;
   m.items = items; m.pinned = null; hasSlot(m, e.carry); m.fromBar = true;
   livePlan(m, `${remnantName(m)}: ${items.length} possible reward${items.length > 1 ? "s" : ""} from its rune bar. Its book makes this exact.`);
+  sayReroll(m);
 }
 // A full bar that still has the Liquid Verisium icon is the reward selected in game: the plan uses
 // that one, and the remnant can still be rerolled.
@@ -1461,11 +1470,13 @@ function liveBook(e, m) {
     m.pinned = m.chosen = i;
   }
   delete m.fromBar; hasSlot(m, e.carry);
+  if (e.unread) m.partial = true; else delete m.partial;   // a reward nobody could read may be the good one
   const star = items.filter(special), blank = items.filter(it => !it.runes.length);
   if (star.length) liveMsg(`${remnantName(m)}: DO NOT MISS`, star.map(it => `${recipeLabel(it)} (${special(it)})`).join(", "), { kind: "ask", seconds: 15, key: "star" });
   livePlan(m, `${remnantName(m)}: read ${m.items.length} reward${m.items.length > 1 ? "s" : ""}.`
     + (blank.length ? ` Runes needed for: ${blank.map(it => it.item).join(", ")}.` : "")
     + (e.unread ? ` ${e.unread} row${e.unread > 1 ? "s" : ""} could not be read.` : ""), "book");
+  sayReroll(m);
 }
 function liveAsk(e) {
   const near = e.near.length ? remnants().filter(m => e.near.includes(m.id)) : remnants();

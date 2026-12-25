@@ -283,5 +283,15 @@
     return best;
   }
 
-  return { plan, DEFAULTS };
+  // Can this remnant's reroll be decided on sight, whatever else is on the map? True only when no route
+  // could make plan() above say "keep": short, no reward worth keeping, no rune that is kept for carrying.
+  // More rewards than it really has (read off its rune bar) can only turn a yes into a no.
+  function surelyReroll(r, options) {
+    const opt = Object.assign({}, DEFAULTS, options), items = r.items || [];
+    if (opt.style !== "fubgun" || r.rerolled || r.pinned != null || !items.length || items.some(it => !it.runes.length)) return false;
+    return items.every(it => it.runes.length <= opt.rerollUpTo && (it.value || 0) < opt.keepDiv
+      && !it.runes.some((n, i) => (!r.carrySlots || r.carrySlots.includes(i)) && (opt.bonus[n.toLowerCase()] || 0) >= opt.keepCarryBonus));
+  }
+
+  return { plan, surelyReroll, DEFAULTS };
 });
