@@ -1,5 +1,12 @@
 [
  {
+  "version": "1.0.1",
+  "notes": [
+   "Live now tells you on the spot when a remnant should be rerolled, so you don't have to walk back for it",
+   "Rerolling while you are still reading remnants no longer ends the reading phase early"
+  ]
+ },
+ {
   "version": "1.0.0",
   "notes": [
    "First version with automatic updates"
