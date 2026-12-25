@@ -85,6 +85,7 @@ unpack it and double-click `Start planner.bat`, nothing gets installed (it bring
   and puts the old ones back if the new version does not start. Own prices, recipes and learnt glyphs stay.
 - To publish a version: commit, then `tools/release.sh 1.0.1 "What changed"`. A new Python or tesseract does
   not fit in an update: raise the number in `runtime.txt` (in `tools/build_windows.sh`) and the page links the whole zip.
+- When Live does not work there: `tools/diagnose.ps1` (its first lines have the command to paste) checks every step.
 - Tested under Wine only (saved frames give the same results as on Linux). Live expects 2560x1440.
 
 ## Hosted copy
