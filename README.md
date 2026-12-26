@@ -85,8 +85,8 @@ unpack it and double-click `Start planner.bat`, nothing gets installed (it bring
   and puts the old ones back if the new version does not start. Own prices, recipes and learnt glyphs stay.
 - To publish a version: commit, then `tools/release.sh 1.0.1 "What changed"`. A new Python or tesseract does
   not fit in an update: raise the number in `runtime.txt` (in `tools/build_windows.sh`) and the page links the whole zip.
-- Live needs the game's Map Zoom at 100% (icons are only looked for at that size) and Map Transparency at 100%;
-  `tools/map_settings.ps1` sets both while the game is closed.
+- Live works at any Map Zoom, but needs the game's Map Transparency at 100%;
+  `tools/map_settings.ps1` sets it (and Map Zoom 100%) while the game is closed.
 - When Live does not work there: `tools/diagnose.ps1` (its first lines have the command to paste) checks every step.
 - Tested under Wine only (saved frames give the same results as on Linux). Live expects 2560x1440.
 
