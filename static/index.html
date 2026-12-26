@@ -166,7 +166,61 @@
   details.more { margin-top:16px; border-top:1px solid var(--border); padding-top:10px; }
   details.more summary { cursor:pointer; color:var(--muted); font-size:12.5px; }
   @media (max-width:900px) { aside { width:330px; } .brand span:last-child { display:none; } }
+  /* --- "PoE trade site" theme (Settings > Theme): colours and shapes of pathofexile.com/trade2. The site's
+     own font and pictures are not ours to pass on: its font is used where it is installed. --- */
+  :root[data-theme=poe] {
+    --base:#000; --surface:#0a0a0a; --raised:#1e2124; --raised-high:#2b3035; --border:#3d3d3d;
+    --fg:#e2e2e2; --fg-bright:#fff8e1; --muted:#a38d6d; --subtle:#cdbfa3;
+    --cyan:#e9cf9f; --blue:#8888ff; --violet:#ffff77; --gold:#e8a83a; --pink:#d9849f; --teal:#2fc0b8; --orange:#d9773a; --red:#f0503f;
+    --cyan-wash:rgba(138,86,9,.22); --violet-wash:rgba(255,255,119,.10); --gold-wash:rgba(232,168,58,.14); --blue-wash:rgba(136,136,255,.16);
+    --radius:0px; --caps:"Fontin SmallCaps",FontinSmallCaps,"Alegreya Sans SC",Fontin,"Palatino Linotype",P052,Palatino,serif;
+    color-scheme:dark;
+  }
+  [data-theme=poe] body { font-family:Verdana,"DejaVu Sans",Arial,sans-serif; font-size:13px; }
+  [data-theme=poe] :is(button, select, .btn, .brand, .title, .card h2, .card li, aside h2, .field label, .legend label, .reward, .chip, .total b, .phase, #phases b, #phases .say, #liveMsg b, #liveMsg span, #dropped b, #dropped span, #update b) {
+    font-family:var(--caps); font-variant:small-caps lining-nums; }
+  [data-theme=poe] :is(.hint, .count, .legend .n, input) { font-family:Verdana,"DejaVu Sans",Arial,sans-serif; font-variant:normal; font-size:12px; }
+  [data-theme=poe] :is(button, select, .btn, .card li, .field label, .legend label, .reward) { font-size:15px; line-height:1.4; }
+  [data-theme=poe] :is(button.small, button.x) { font-size:13.5px; }
+  [data-theme=poe] header { background:linear-gradient(#24170a, #0a0a0a 85%); border-bottom-color:#5a3806; }
+  [data-theme=poe] .brand { font-size:18px; font-weight:400; } [data-theme=poe] .brand .rune { color:#af6025; }
+  [data-theme=poe] :is(button, select, .btn) { border-color:#000; }
+  [data-theme=poe] :is(button, select, .btn):hover { border-color:#444; }
+  [data-theme=poe] :is(button.primary, .btn.primary) { background:#0f304d; border-color:#4c4c7d; color:#e2e2e2; font-weight:400; }
+  [data-theme=poe] button.primary:hover { background:#17446b; border-color:#6a6aa8; }
+  [data-theme=poe] button.on { background:#5a3806; border-color:#8a5609; color:#fff; }
+  [data-theme=poe] :is(button.ghost, .btn.ghost, button.x, .menu .pop > *) { border-color:transparent; }
+  [data-theme=poe] button.link { color:#1aa3ff; font-size:inherit; }
+  [data-theme=poe] .strip { background:#000; } [data-theme=poe] .pill { border-radius:0; font-size:13.5px; }
+  [data-theme=poe] .pill.full { background:#222; border-color:#444; color:#e9cf9f; }
+  [data-theme=poe] .pill.sel { background:#5a3806; border-color:#8a5609; color:#fff; }
+  [data-theme=poe] .tabs { gap:0; padding:0; border-bottom-color:#5a3806; background:#0a0a0a; }
+  [data-theme=poe] .tabs button { padding:8px 16px; color:#e2e2e2; border:0; font-weight:400; }
+  [data-theme=poe] .tabs button:hover { background:#1e2124; }
+  [data-theme=poe] .tabs button.on { background:#5a3806; color:#fff; }
+  [data-theme=poe] aside { border-left-color:#5a3806; } [data-theme=poe] .pane { background:#000; }
+  [data-theme=poe] aside h2 { display:flex; align-items:center; gap:10px; font-size:15px; font-weight:400; text-transform:none; letter-spacing:0; color:#fff8e1; padding-bottom:5px; border-bottom:1px solid #4c4c4c; }
+  [data-theme=poe] aside h2::before { content:""; flex:none; width:7px; height:7px; background:#fff; border:3px solid #000; outline:1px solid #a3703a; margin-left:1px; }
+  [data-theme=poe] .field { margin:3px 0; padding-left:10px; background:#0f1112; border-left:1px solid #5a3806; } [data-theme=poe] .field label { color:#fff8e1; }
+  [data-theme=poe] input[type=text] { background:#1e2124; border-color:#1e2124; color:#fff; }
+  [data-theme=poe] input[type=text]:focus { border-color:#8a5609; }
+  [data-theme=poe] :is(.card, .total, .tag, .chip, #status, #dropped, #liveMsg, .tabs .count) { border-radius:0; }
+  [data-theme=poe] :is(.combo, .step) { background:#0f1112; border-color:#0f1112; border-left-color:#5a3806; }
+  [data-theme=poe] .step:hover { border-color:#444; } [data-theme=poe] .combo.hot { border-color:var(--gold); }
+  [data-theme=poe] .step.edited { border-color:var(--cyan); } [data-theme=poe] .step.dropped { border-color:var(--red); background:#2a0d0a; }
+  [data-theme=poe] .step .num { border-radius:0; }
+  [data-theme=poe] .total { text-align:center; background:#000; border:1px solid #af6025; box-shadow:inset 0 0 22px rgba(175,96,37,.35); }
+  [data-theme=poe] .total b { color:#e8a05c; font-weight:400; }
+  [data-theme=poe] :is(#status, #phases) { background:rgba(10,10,10,.94); } [data-theme=poe] #phases { border-bottom-color:#8a5609; } [data-theme=poe] #phases .dots i { border-radius:0; }
+  [data-theme=poe] :is(#phases b, #liveMsg b, #dropped b, #update b) { font-weight:400; }
+  [data-theme=poe] #liveMsg { background:#0f304d; border-color:#6a6aa8; }
+  [data-theme=poe] :is(#liveMsg.ask, #update) { background:#3d2604; border-color:#c07a10; } [data-theme=poe] :is(#liveMsg.bad, #dropped) { background:#4a0d08; border-color:var(--red); }
+  [data-theme=poe] .legend input { accent-color:#8a5609; } [data-theme=poe] ::-webkit-scrollbar-thumb { border-radius:0; background:#444; }
 </style>
+<script>
+  // Before the page is drawn, so it never flashes in the other colours.
+  try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("expedition-planner-settings-v1") || "{}").theme || "midnight"; } catch {}
+</script>
 </head>
 <body>
 <header>
@@ -486,7 +540,7 @@ function render() {
       svg.append(im);
     } else {
       const bg = document.createElementNS(NS, "rect");
-      bg.setAttribute("width", state.width); bg.setAttribute("height", state.height); bg.setAttribute("fill", "#080C1C");
+      bg.setAttribute("width", state.width); bg.setAttribute("height", state.height); bg.style.fill = "var(--surface)";
       svg.append(bg);
     }
     for (const poly of state.outline) {
@@ -633,7 +687,11 @@ function renderSettings() {
   const age = prices.fetched ? Math.round((Date.now() / 1000 - prices.fetched) / 60) : null;
   const field = (label, id, value, unit, title, placeholder) => `<div class="field" title="${title || ""}"><label for="${id}">${label}</label>
     <input type="text" id="${id}" value="${value}" placeholder="${placeholder || ""}"><span>${unit}</span></div>`;
-  $("settingsPanel").innerHTML = `<h2>Style</h2>
+  $("settingsPanel").innerHTML = `<h2>Theme</h2>
+    <div class="row"><select id="theme" title="Colours and lettering of this page">
+      <option value="midnight">Midnight</option>
+      <option value="poe" ${settings.theme === "poe" ? "selected" : ""}>PoE trade site</option></select></div>
+    <h2>Style</h2>
     <div class="row"><select id="style" title="How rewards are picked and which remnants to reroll">
       <option value="fubgun" ${settings.style === "fubgun" ? "selected" : ""}>Fubgun: longest rewards</option>
       <option value="value" ${settings.style === "value" ? "selected" : ""}>Highest estimated value</option></select></div>
@@ -650,6 +708,9 @@ function renderSettings() {
     field("My hour is worth", "divPerHour", settings.divPerHour, "div") +
     `<div class="hint">${prices.league ? `Prices from poe.ninja, ${esc(prices.league)}, ${age} min old` : "Prices not loaded"}${prices.error ? " (refresh failed, using old prices)" : ""}
     · <button id="refreshPrices" class="link">refresh</button></div>`;
+  $("theme").onchange = e => {
+    settings.theme = document.documentElement.dataset.theme = e.target.value; localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  };
   $("style").onchange = e => {
     settings.style = e.target.value; localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     if (plan) runPlan(true); else render();
