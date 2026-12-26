@@ -193,11 +193,11 @@ def find_outline(img, markers, scale):
     return walls.outline(img, markers, scale)
 
 
-def detect(img, masked=False):
+def detect(img, masked=False, scale=None):
     """masked: the picture is a screenshot with the uninteresting parts painted pure black (see
     interesting). The edge of such a patch can pass for an icon, so a match with black right
-    around it is dropped; real icons were kept with a wide margin."""
-    scale = pick_scale(img)
+    around it is dropped; real icons were kept with a wide margin. scale: the icon size, when known."""
+    scale = scale or pick_scale(img)
     markers = find_markers(img, scale)
     if masked:
         black = cv2.dilate((img.max(axis=2) == 0).astype(np.uint8), np.ones((3, 3), np.uint8))

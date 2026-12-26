@@ -35,6 +35,8 @@ IDLE_STOP = 90                 # seconds without a page asking before the watche
 # Minimap in a 2560x1440 picture (it is anchored to the top right corner) and the player in it.
 MINI, MINI_AT = (2190, 8, 2552, 372), (180, 181)
 EDGE = 138                     # icons further out than this are pinned to the minimap's rim
+# Size of the overlay map and its icons, by the game's Map Zoom option: 1 at 100%, 0.835 at its lowest.
+SIZES = (1.0, 0.84, 0.92)
 PLAYER = (1280, 699)           # the player on screen, and on the overlay map until it is dragged
 
 
@@ -73,12 +75,24 @@ def normal(img):
     return img if k == 1 else cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
 
 
-def minimap(img):
+def shrunk(t, a, size):
+    """An icon and its mask as they look on a map drawn at this size."""
+    if size == 1:
+        return t, a
+    k = dict(fx=size, fy=size, interpolation=cv2.INTER_AREA)
+    return cv2.resize(t, None, **k), cv2.threshold(cv2.resize(a, None, **k), 127, 255, cv2.THRESH_BINARY)[1]
+
+
+def minimap(img, size=1.0):
     """(icons [(type, dx, dy)], wall points Nx2), both relative to the player."""
     x0, y0, x1, y1 = MINI
     right = img.shape[1] - 2560
     m = img[y0:y1, x0 + right:x1 + right]
     found = detect.find_markers(m, 1.0)
+    if size != 1:                 # not known whether Map Zoom changes these icons too: take what fits better
+        other = detect.find_markers(m, size)
+        if sum(k["score"] for k in other) > sum(k["score"] for k in found):
+            found = other
     hsv = cv2.cvtColor(m, cv2.COLOR_BGR2HSV)
     wall = cv2.inRange(hsv, (95, 35, 125), (140, 150, 255))
     for k in found:
@@ -132,7 +146,7 @@ class Layout:
     def locate(self, icons, walls):
         """Where the player stands on the layout: (x, y), or None when that is not certain."""
         icons = [i for i in icons if i[0] in self.points]
-        for scales in ((self.scale,), np.arange(0.6, 1.5, 0.05) * self.scale):
+        for scales in (sorted({self.scale, 1.0}), np.arange(0.6, 1.5, 0.05) * self.scale):
             fits = sorted((f for s in scales for f in self._fit(icons, walls, s)), key=lambda f: -f[0])
             if not fits:
                 continue
@@ -216,6 +230,7 @@ class Watcher:
         self.waiting = None       # a book read before its remnant could be found
         self.map_after = False    # the overlay map was seen since then
         self.full_at = -1e9
+        self.size, self.tries = 1.0, 0   # how big the overlay map is drawn; kept from map to map
         self.seat = PLAYER        # the player's X on the open overlay map
         self.last = None          # (layout, cuts) of the picture before, to tell scenery from walls
         self.offer = None         # a picture not taken because the map is cut off in it
@@ -266,15 +281,15 @@ class Watcher:
         if self.layout is None:
             return None
         if not overlay:
-            return self.layout.locate(*minimap(img))
+            return self.layout.locate(*minimap(img, self.size))
         d = self.layout.shift([{"type": "remnant", "x": x, "y": y} for x, y in self.overlay_icons(img)])
         if d is None:
-            d = self.layout.shift(detect.find_markers(img, 1.0))
+            d = self.layout.shift(detect.find_markers(img, self.size))
         return None if d is None else np.array(self.on_map(img), float) + d
 
     def on_map(self, img):
         """The player's orange X on the overlay map: mid-screen, unless the map was dragged."""
-        t, a = detect.TEMPLATES["player"]
+        t, a = shrunk(*detect.TEMPLATES["player"], self.size)
         half = t.shape[0] // 2
         res = cv2.matchTemplate(img[:1215], t, cv2.TM_CCOEFF_NORMED, mask=a)
         res[~np.isfinite(res)] = 0
@@ -296,8 +311,39 @@ class Watcher:
 
     def overlay_icons(self, img):
         """Remnant icons in the middle of the picture: the overlay map is open when there are some."""
+        out = self.icons_at(img, self.size)
+        if len(out) >= 3:
+            return out
+        # No map, or one drawn at another size: try one other size per picture, that is cheap enough.
+        self.tries += 1
+        size = SIZES[self.tries % len(SIZES)]
+        if abs(size - self.size) < 0.03:
+            return out
+        other = self.icons_at(img, size)
+        if len(other) < 3:
+            return out
+        self.size = self.exact(img, other)
+        return self.icons_at(img, self.size)
+
+    @staticmethod
+    def exact(img, icons):
+        """The size the map is drawn at, from how well these remnant icons fit at each size."""
+        best = (-1, 1.0)
+        for size in np.arange(0.78, 1.045, 0.005):
+            t, a = shrunk(*detect.TEMPLATES["remnant"], float(size))
+            fit = []
+            for x, y in icons:
+                x0, y0 = int(x - t.shape[1] / 2) - 3, int(y - t.shape[0] / 2) - 3
+                res = cv2.matchTemplate(img[y0:y0 + t.shape[0] + 6, x0:x0 + t.shape[1] + 6], t, cv2.TM_CCOEFF_NORMED, mask=a)
+                fit.append(float(res[np.isfinite(res)].max(initial=0)))
+            best = max(best, (float(np.median(fit)), float(size)))
+        # The icons alone are good to about 2%, so sizes near an end of the option are taken as that end.
+        return 1.0 if best[1] > 0.965 else 0.835 if best[1] < 0.856 else round(best[1], 3)
+
+    @staticmethod
+    def icons_at(img, size):
         part = img[60:1180, 420:2130]
-        t, a = detect.TEMPLATES["remnant"]
+        t, a = shrunk(*detect.TEMPLATES["remnant"], size)
         res = cv2.matchTemplate(part, t, cv2.TM_CCOEFF_NORMED, mask=a)
         res[~np.isfinite(res)] = 0
         out = []
@@ -394,7 +440,7 @@ class Watcher:
         if self.layout and now - self.full_at < (3 if self.layout.cut else 12) and self.layout.shift([{"type": "remnant", "x": x, "y": y} for x, y in icons]) is not None:
             return
         self.map_key = icons
-        found = detect.detect(img)
+        found = detect.detect(img, scale=self.size)
         found["reach"] = line
         rem = sum(m["type"] == "remnant" for m in found["markers"])
         if rem < 3:
@@ -446,11 +492,10 @@ class Watcher:
                 ends = [e for e in ends if not any(e[0] == o[0] and abs(e[1] - o[1]) < 6 and abs(e[2] - o[2]) < 6 for o in before[1])]
         return sorted({e[0] for e in ends})
 
-    @staticmethod
-    def line(img):
+    def line(self, img):
         """The dotted placement line on the overlay map; its dots are about 20 px apart."""
         line = reach.measure(img)
-        return line if line and 14 <= line["spacing"] <= 28 else None
+        return line if line and 14 <= line["spacing"] / self.size <= 28 else None
 
     def bar(self, img, b, at, now):
         rid, near = pick(self.layout, at, b["x"], b["y"])
@@ -499,7 +544,7 @@ class Watcher:
         rid, near = self.whose(at, bars, rows)
         self.keep("book", img, {"id": rid, "near": near, "at": None if at is None else at.tolist(), "rows": rows, "bars": bars})
         if at is None:      # keep it until the overlay map has been opened
-            self.waiting, self.map_after, self.full_at = (*minimap(img), bars, rows, got), False, -1e9
+            self.waiting, self.map_after, self.full_at = (*minimap(img, self.size), bars, rows, got), False, -1e9
             self.emit("unplaced", rewards=len(rows))
             return
         self.waiting = None
