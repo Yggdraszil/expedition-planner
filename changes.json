@@ -1,5 +1,12 @@
 [
  {
+  "version": "1.0.2",
+  "notes": [
+   "Live now finds the map whatever your Map Zoom setting is; before, it saw nothing when the zoom was low",
+   "New theme that looks like the PoE trade site: Settings > Theme"
+  ]
+ },
+ {
   "version": "1.0.1",
   "notes": [
    "Live now tells you on the spot when a remnant should be rerolled, so you don't have to walk back for it",
