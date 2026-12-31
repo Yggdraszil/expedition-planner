@@ -1,5 +1,15 @@
 [
  {
+  "version": "1.0.3",
+  "notes": [
+   "Live and the reward books now work on 1920x1080 screens",
+   "New recipe: 2x Blacksmith's Whetstone (Fire, Stone)",
+   "A yellow rune in a book is no longer taken for a gold frame",
+   "Time and loot estimates now come from five timed maps",
+   "New, easier to read font"
+  ]
+ },
+ {
   "version": "1.0.2",
   "notes": [
    "Live now finds the map whatever your Map Zoom setting is; before, it saw nothing when the zoom was low",
