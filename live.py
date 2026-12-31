@@ -38,6 +38,7 @@ EDGE = 138                     # icons further out than this are pinned to the m
 # Size of the overlay map and its icons, by the game's Map Zoom option: 1 at 100%, 0.835 at its lowest.
 SIZES = (1.0, 0.84, 0.92)
 PLAYER = (1280, 699)           # the player on screen, and on the overlay map until it is dragged
+LIFT = 21                      # that is this many pixels above the middle, on a screen of any height
 
 
 PAUSE = {k: cv2.imread(str(ROOT / "templates" / "bar" / f"pause_{k}.png"), cv2.IMREAD_GRAYSCALE) for k in ("menu", "banner")}
@@ -45,14 +46,24 @@ PAUSE = {k: cv2.imread(str(ROOT / "templates" / "bar" / f"pause_{k}.png"), cv2.I
 
 # The objective under the minimap (or under the map's modifiers, when the overlay map is open).
 GOAL = {k: cv2.imread(str(ROOT / "templates" / "bar" / f"goal_{k}.png"), cv2.IMREAD_GRAYSCALE) for k in ("place", "done")}
+# The same line on a 1920x1080 screen, where the letters are not a scaled copy of the larger ones. "Map Completed"
+# has not been seen there yet, so its larger picture has to do, with a lower score.
+GOAL_1080 = cv2.imread(str(ROOT / "templates" / "bar" / "goal_place_1080.png"), cv2.IMREAD_GRAYSCALE)
 
 
-def goal(img):
-    """"place" while explosives can be placed, "done" once "Map Completed" shows, or None."""
+def goal(img, raw=None):
+    """"place" while explosives can be placed, "done" once "Map Completed" shows, or None.
+
+    raw is the picture before it was enlarged, when it was."""
+    small = raw is not None and raw.shape[0] == 1080
+    if small:
+        side = cv2.cvtColor(raw[248:848, raw.shape[1] - 350:], cv2.COLOR_BGR2GRAY)
+        if cv2.matchTemplate(side, GOAL_1080, cv2.TM_CCOEFF_NORMED).max() > 0.75:
+            return "place"
     right = img.shape[1] - 30
     side = cv2.cvtColor(img[330:1130, right - 430:right + 6], cv2.COLOR_BGR2GRAY)
     for k, t in GOAL.items():
-        if cv2.matchTemplate(side[:, side.shape[1] - t.shape[1] - 12:], t, cv2.TM_CCOEFF_NORMED).max() > 0.65:
+        if cv2.matchTemplate(side[:, side.shape[1] - t.shape[1] - 12:], t, cv2.TM_CCOEFF_NORMED).max() > (0.55 if small and k == "done" else 0.65):
             return k
     return None
 
@@ -62,7 +73,9 @@ def paused(img, what):
     x0, x1, y0, y1 = {"menu": (-200, 200, 250, 380), "banner": (-170, 170, 165, 245)}[what]
     c = img.shape[1] // 2
     g = cv2.cvtColor(img[y0:y1, c + x0:c + x1], cv2.COLOR_BGR2GRAY)
-    return cv2.matchTemplate(g, PAUSE[what], cv2.TM_CCOEFF_NORMED).max() > 0.6
+    # On a 1920x1080 screen these letters are 8% larger than their share of the picture.
+    return any(cv2.matchTemplate(g, t, cv2.TM_CCOEFF_NORMED).max() > 0.6
+               for t in (PAUSE[what], cv2.resize(PAUSE[what], None, fx=1.08, fy=1.08, interpolation=cv2.INTER_CUBIC)))
 
 
 def bar_offset(x, y):
@@ -72,7 +85,9 @@ def bar_offset(x, y):
 
 def normal(img):
     k = 1440 / img.shape[0]
-    return img if k == 1 else cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+    if k == 1:
+        return img
+    return cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_LANCZOS4)
 
 
 def shrunk(t, a, size):
@@ -231,7 +246,7 @@ class Watcher:
         self.map_after = False    # the overlay map was seen since then
         self.full_at = -1e9
         self.size, self.tries = 1.0, 0   # how big the overlay map is drawn; kept from map to map
-        self.seat = PLAYER        # the player's X on the open overlay map
+        self.mid = self.seat = PLAYER    # the player's X on the open overlay map: before and after dragging it
         self.last = None          # (layout, cuts) of the picture before, to tell scenery from walls
         self.offer = None         # a picture not taken because the map is cut off in it
         self.accept = False       # the player said to use a cut-off map
@@ -294,9 +309,9 @@ class Watcher:
         res = cv2.matchTemplate(img[:1215], t, cv2.TM_CCOEFF_NORMED, mask=a)
         res[~np.isfinite(res)] = 0
         res[:whole.BUFFS[1], :whole.BUFFS[0]] = 0
-        x, y = PLAYER
+        x, y = self.mid
         if res[y - half - 4:y - half + 5, x - half - 4:x - half + 5].max() > 0.5:
-            self.seat = PLAYER
+            self.seat = self.mid
             return self.seat
         for _ in range(4):            # other icons have the same shape, but not its orange
             _, s, _, (x, y) = cv2.minMaxLoc(res)
@@ -357,7 +372,10 @@ class Watcher:
 
     # --- one frame ---
     def frame(self, img, now=None):
-        img = normal(img)
+        raw, img = img, normal(img)
+        mid = (PLAYER[0], round(720 - LIFT * 1440 / raw.shape[0]))
+        if mid != self.mid:
+            self.mid = self.seat = mid
         now = time.time() if now is None else now
         blind = {"book": False, "bars": 0, "overlay": 0, "at": None}
         if paused(img, "menu"):          # the menu covers part of the map, and nothing moves anyway
@@ -365,7 +383,7 @@ class Watcher:
             return blind
         if now - self.goal_at > 0.9:
             self.goal_at = now
-            what = goal(img)
+            what = goal(img, raw)
             self.armed = self.armed or what == "place"
             # Some maps say "Map Completed" from the start, so it only counts after "Place Explosives".
             self.goals = self.goals + 1 if self.armed and what == "done" else 0
@@ -402,7 +420,7 @@ class Watcher:
             for b in steady:
                 self.bar(img, b, at, now)
         if strips:
-            self.book(img, strips, steady or bars, at)
+            self.book(img, strips, steady or bars, at, raw)
         else:
             self.book_key = self.book_done = None
             self.session = {}
@@ -422,7 +440,7 @@ class Watcher:
 
     def map(self, img, icons, now):
         if len(icons) < 3:
-            self.map_seen, self.seat = None, PLAYER
+            self.map_seen, self.seat = None, self.mid
             return
         # The reach is measured until there is a route; after that it would only disturb it.
         line = self.line(img) if self.phase in (None, "setup", "read") else None
@@ -520,7 +538,7 @@ class Watcher:
         self.emit("bar", id=rid, runes=b["runes"], full=full, rerolled=full and b["liquid"] is False, carry=b["crowned"],
                   rows=[{"qty": r["qty"], "item": r["item"], "runes": r["runes"]} for r in rows])
 
-    def book(self, img, strips, bars, at):
+    def book(self, img, strips, bars, at, raw=None):
         x0, x1 = min(s[0] for s in strips), max(s[0] + s[2] for s in strips)
         y0, y1 = strips[0][1], strips[-1][1] + strips[-1][3]
         small = cv2.resize(cv2.cvtColor(img[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY), (64, 48), interpolation=cv2.INTER_AREA).astype(int)
@@ -530,7 +548,7 @@ class Watcher:
         if not same or (self.book_done is not None and self.book_done[0] == key[0] and np.abs(small - self.book_done[1]).mean() < 2):
             return
         self.book_done = key
-        got = self.match(book.read(img)["rows"])
+        got = self.match(book.read_well(img if raw is None else raw, self.match))
         rows = [{"qty": r["qty"], "item": r["item"], "runes": r["runes"], "count": r["count"]} for r in got["rows"]]
         if not rows:
             return

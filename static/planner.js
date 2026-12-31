@@ -39,7 +39,7 @@
     shareMargin: 0.75, // only count on sharing when the circle needed is this fraction of the blast or less
     waveCost: 0,      // divines of your time one wave of monsters costs; a remnant spawns one wave per rune of the reward picked
     chargeCost: 0.03, // divines a spent charge is worth (it could have dug up chests instead)
-    mapLootDiv: 4,    // divines of monster loot in a whole map when only chasing runes
+    mapLootDiv: 4.7,  // divines of monster loot in a whole map when only chasing runes
     rerollCost: 0.05, // divines of Verisium spent on one reroll
     minSamples: 3,    // rolls needed before a reroll's value is estimated
     rolls: null,      // real Liquid Verisium results: [{runes, value}]

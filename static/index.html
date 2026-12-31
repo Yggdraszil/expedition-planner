@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <title>Expedition planner</title>
 <style>
+  /* Inter, set the way linear.app sets it: alternate 1, round punctuation, weights 510 and 590 instead of
+     500 and 600, large text slightly tightened. The file is for computers that do not have it installed. */
+  @font-face { font-family:"Planner Inter"; src:url(/inter.woff2) format("woff2"); font-weight:100 900; font-display:swap; }
   /* Aether Noir: midnight navy with cyan, violet, gold, pink and teal. */
   :root {
     --base:#050814; --surface:#080C1C; --raised:#111729; --raised-high:#172039; --border:#27314A;
     --fg:#D4DBEF; --fg-bright:#E6EBFF; --muted:#7186C2; --subtle:#A4B3D2;
     --cyan:#5AE7FF; --blue:#89A6FF; --violet:#C79DFF; --gold:#FFCF66; --pink:#FF85D1; --teal:#66E5CA; --orange:#FFB17D; --red:#FF6B8A;
     --cyan-wash:rgba(90,231,255,.10); --violet-wash:rgba(199,157,255,.13); --gold-wash:rgba(255,207,102,.13); --blue-wash:rgba(137,166,255,.14);
-    --radius:8px;
+    --radius:8px; --sans:"Inter Variable","Planner Inter",Inter,system-ui,sans-serif; --display:var(--sans);
   }
   * { box-sizing:border-box; }
   [hidden] { display:none !important; }
-  body { margin:0; background:var(--base); color:var(--fg); font:14px/1.5 Inter,system-ui,sans-serif; height:100vh; display:flex; flex-direction:column; }
+  body { margin:0; background:var(--base); color:var(--fg); font:14px/1.5 var(--sans); font-feature-settings:"cv01","ss03"; -webkit-font-smoothing:antialiased; height:100vh; display:flex; flex-direction:column; }
   ::selection { background:var(--blue-wash); }
   ::-webkit-scrollbar { width:10px; height:10px; } ::-webkit-scrollbar-thumb { background:var(--border); border-radius:5px; border:2px solid var(--surface); }
 
   /* --- top bar --- */
   header { display:flex; gap:8px; align-items:center; height:52px; padding:0 14px; background:var(--surface); border-bottom:1px solid var(--border); flex:none; }
-  .brand { display:flex; align-items:center; gap:9px; font-weight:600; color:var(--fg-bright); margin-right:10px; letter-spacing:.01em; white-space:nowrap; }
+  .brand { display:flex; align-items:center; gap:9px; font-weight:590; color:var(--fg-bright); margin-right:10px; letter-spacing:-.01em; white-space:nowrap; }
   .brand .rune { color:var(--cyan); font-size:20px; line-height:1; }
   .grow { flex:1; }
   button, select, .btn { background:var(--raised); color:var(--fg); border:1px solid var(--border); border-radius:var(--radius); padding:6px 12px; font:inherit; cursor:pointer; transition:border-color .12s, background .12s, color .12s; white-space:nowrap; }
   button:hover, .btn:hover, select:hover { border-color:var(--muted); background:var(--raised-high); }
   button:focus-visible, .btn:focus-within, select:focus-visible, input:focus-visible { outline:2px solid var(--cyan); outline-offset:1px; }
   button:disabled { opacity:.4; cursor:not-allowed; }
-  button.primary, .btn.primary { background:var(--cyan); border-color:var(--cyan); color:#03151D; font-weight:600; }
+  button.primary, .btn.primary { background:var(--cyan); border-color:var(--cyan); color:#03151D; font-weight:590; }
   button.primary:hover { background:#8AF0FF; border-color:#8AF0FF; }
   button.ghost, .btn.ghost { background:transparent; border-color:transparent; color:var(--subtle); }
   button.ghost:hover, .btn.ghost:hover { background:var(--raised); color:var(--fg-bright); }
@@ -49,10 +52,10 @@
     display:flex; align-items:center; justify-content:center; color:var(--cyan); font-size:18px; pointer-events:none; }
   #empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:24px; }
   .card { max-width:440px; padding:28px 30px; background:var(--surface); border:1px solid var(--border); border-radius:14px; }
-  .card h2 { margin:0 0 14px; font-size:18px; font-weight:600; color:var(--fg-bright); }
+  .card h2 { margin:0 0 14px; font-size:18px; font-weight:590; color:var(--fg-bright); }
   .card ol { margin:0 0 18px; padding:0; list-style:none; counter-reset:step; }
   .card li { counter-increment:step; display:flex; gap:12px; padding:7px 0; color:var(--subtle); }
-  .card li::before { content:counter(step); flex:none; width:22px; height:22px; border-radius:50%; background:var(--cyan-wash); color:var(--cyan); font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .card li::before { content:counter(step); flex:none; width:22px; height:22px; border-radius:50%; background:var(--cyan-wash); color:var(--cyan); font-size:12px; font-weight:590; display:flex; align-items:center; justify-content:center; margin-top:1px; }
   .card kbd { font:12px "JetBrainsMono Nerd Font","JetBrains Mono",ui-monospace,monospace; background:var(--raised); border:1px solid var(--border); border-radius:5px; padding:1px 6px; color:var(--fg-bright); }
   #status { position:absolute; left:14px; bottom:14px; max-width:min(720px, calc(100% - 28px)); padding:9px 14px; background:rgba(8,12,28,.92); border:1px solid var(--border);
     border-radius:10px; color:var(--subtle); font-size:13px; pointer-events:none; backdrop-filter:blur(6px); z-index:4; }
@@ -60,16 +63,16 @@
   #dropped { position:absolute; top:18px; left:50%; transform:translateX(-50%); width:min(680px, calc(100% - 36px)); z-index:6; display:flex; gap:18px; align-items:center;
     padding:18px 22px; background:#5A1026; border:3px solid var(--red); border-radius:14px; color:#fff; box-shadow:0 16px 50px rgba(0,0,0,.7); animation:dropIn .25s ease-out; }
   #dropped[hidden] { display:none; }
-  #dropped .txt { flex:1; min-width:0; } #dropped b { display:block; font-size:28px; line-height:1.2; font-weight:750; } #dropped span { display:block; font-size:17px; line-height:1.4; margin-top:5px; }
+  #dropped .txt { flex:1; min-width:0; } #dropped b { display:block; font-size:28px; line-height:1.2; font-weight:650; } #dropped span { display:block; font-size:17px; line-height:1.4; margin-top:5px; }
   #dropped .acts { display:flex; flex-direction:column; gap:8px; } #dropped button { font-size:15px; }
   #liveMsg { position:absolute; bottom:70px; left:50%; transform:translateX(-50%); width:min(760px, calc(100% - 36px)); z-index:7; padding:18px 24px; background:#0B2F45;
     border:3px solid var(--cyan); border-radius:14px; color:#fff; box-shadow:0 16px 50px rgba(0,0,0,.7); }
   #liveMsg[hidden] { display:none; } #liveMsg.ask { background:#4A3405; border-color:var(--gold); } #liveMsg.bad { background:#5A1026; border-color:var(--red); }
-  #liveMsg b { display:block; font-size:30px; line-height:1.2; font-weight:750; } #liveMsg span { display:block; font-size:18px; line-height:1.4; margin-top:5px; }
+  #liveMsg b { display:block; font-size:30px; line-height:1.2; font-weight:650; } #liveMsg span { display:block; font-size:18px; line-height:1.4; margin-top:5px; }
   #liveMsg .acts { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; } #liveMsg .acts:empty { display:none; } #liveMsg button { font-size:20px; padding:8px 18px; }
   /* Live mode's phases, above the map */
   #phases { position:absolute; top:0; left:0; right:0; z-index:5; display:flex; align-items:center; gap:16px; padding:10px 18px; background:rgba(8,12,28,.95); border-bottom:2px solid var(--cyan); color:#fff; }
-  #phases[hidden] { display:none; } #phases .txt { flex:1; min-width:0; } #phases b { display:block; font-size:24px; line-height:1.2; font-weight:750; }
+  #phases[hidden] { display:none; } #phases .txt { flex:1; min-width:0; } #phases b { display:block; font-size:24px; line-height:1.2; font-weight:650; }
   #phases .say { display:block; font-size:16px; line-height:1.4; color:var(--fg-bright); }
   #phases .dots { display:flex; gap:6px; } #phases .dots i { width:26px; height:6px; border-radius:3px; background:var(--border); } #phases .dots i.on { background:var(--cyan); }
   #phases button { font-size:16px; padding:7px 14px; white-space:nowrap; } #phases.locked { border-color:var(--gold); } #phases.away { opacity:.75; }
@@ -77,7 +80,7 @@
   .pill.guess { border-style:dotted; }
   /* A new version of the Windows copy: a strip under the header, so it never covers the map */
   #update { display:flex; gap:18px; align-items:center; padding:12px 18px; background:#4A3405; border-bottom:3px solid var(--gold); color:#fff; }
-  #update[hidden] { display:none; } #update .txt { flex:1; min-width:0; } #update b { display:block; font-size:22px; line-height:1.25; font-weight:750; }
+  #update[hidden] { display:none; } #update .txt { flex:1; min-width:0; } #update b { display:block; font-size:22px; line-height:1.25; font-weight:650; }
   #update ul { margin:4px 0 0; padding-left:20px; font-size:16px; line-height:1.4; max-height:25vh; overflow:auto; } #update button { font-size:17px; padding:8px 18px; white-space:nowrap; }
   @keyframes dropIn { from { opacity:0; transform:translate(-50%, -20px); } }
   @media (prefers-reduced-motion:reduce) { #dropped { animation:none; } }
@@ -87,31 +90,31 @@
   .mk circle { fill:transparent; stroke-width:2.5; }
   .mk:hover circle { stroke-width:4; }
   .mk.sel circle { stroke-width:4.5; stroke:var(--fg-bright); filter:drop-shadow(0 0 6px var(--cyan)); }
-  .mk text { font:600 13px Inter,system-ui,sans-serif; fill:var(--fg-bright); paint-order:stroke; stroke:var(--base); stroke-width:3.5px; pointer-events:none; }
+  .mk text { font:590 13px var(--sans); fill:var(--fg-bright); paint-order:stroke; stroke:var(--base); stroke-width:3.5px; pointer-events:none; }
   .charge { fill:#ffb347; stroke:#201408; stroke-width:1.5; pointer-events:none; }
   .outline { fill:none; stroke:var(--teal); stroke-width:1.5; opacity:.75; pointer-events:none; }
   .route { fill:none; stroke:var(--gold); stroke-width:3; stroke-dasharray:9 6; opacity:.9; pointer-events:none; }
   .badge circle { fill:var(--gold); stroke:var(--base); stroke-width:1.5; } .badge.reroll circle { fill:var(--red); }
-  .badge text { font:700 14px Inter,system-ui,sans-serif; fill:var(--base); text-anchor:middle; pointer-events:none; }
+  .badge text { font:650 14px var(--sans); fill:var(--base); text-anchor:middle; pointer-events:none; }
 
   /* --- side panel --- */
   aside { width:400px; flex:none; display:flex; flex-direction:column; background:var(--surface); border-left:1px solid var(--border); min-height:0; }
   .strip { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:12px 14px 10px; border-bottom:1px solid var(--border); }
-  .pill { position:relative; min-width:38px; padding:3px 8px; border-radius:999px; font-size:12.5px; font-weight:600; background:transparent; border:1px dashed var(--border); color:var(--muted); }
+  .pill { position:relative; min-width:38px; padding:3px 8px; border-radius:999px; font-size:12.5px; font-weight:590; background:transparent; border:1px dashed var(--border); color:var(--muted); }
   .pill.full { border-style:solid; border-color:var(--cyan); color:var(--cyan); background:var(--cyan-wash); }
   .pill.sel { background:var(--cyan); border-color:var(--cyan); border-style:solid; color:#03151D; }
   .pill i { position:absolute; top:-2px; right:-2px; width:8px; height:8px; border-radius:50%; background:var(--red); border:2px solid var(--surface); }
   .strip .hint { margin-left:auto; }
   .tabs { display:flex; gap:2px; padding:0 10px; border-bottom:1px solid var(--border); flex:none; }
-  .tabs button { background:none; border:none; border-radius:0; border-bottom:2px solid transparent; padding:10px 12px 8px; color:var(--muted); font-weight:500; }
+  .tabs button { background:none; border:none; border-radius:0; border-bottom:2px solid transparent; padding:10px 12px 8px; color:var(--muted); font-weight:510; }
   .tabs button:hover { color:var(--fg-bright); background:none; }
   .tabs button.on { color:var(--cyan); border-bottom-color:var(--cyan); background:none; }
   .tabs .count { margin-left:6px; font-size:11.5px; padding:0 6px; border-radius:999px; background:var(--gold-wash); color:var(--gold); }
   .pane { flex:1; overflow:auto; padding:14px; min-height:0; }
-  aside h2 { font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:18px 0 8px; }
+  aside h2 { font-size:13px; font-weight:590; color:var(--subtle); margin:20px 0 8px; }
   aside h2:first-child { margin-top:0; }
   .row { display:flex; gap:8px; align-items:center; margin:8px 0; flex-wrap:wrap; }
-  .title { font-size:16px; font-weight:600; color:var(--fg-bright); }
+  .title { font-size:16px; font-weight:590; color:var(--fg-bright); }
   .hint { color:var(--muted); font-size:12.5px; }
   .blank { color:var(--muted); text-align:center; padding:34px 12px; }
   input[type=text] { width:100%; background:var(--base); color:var(--fg-bright); border:1px solid var(--border); border-radius:var(--radius); padding:7px 9px; font:inherit; }
@@ -133,7 +136,7 @@
   .combo { display:flex; gap:6px; align-items:flex-start; border:1px solid var(--border); border-radius:var(--radius); padding:9px 10px; margin:8px 0; background:var(--raised); }
   .combo .body { flex:1; min-width:0; }
   .combo.hot { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold) inset; }
-  .reward { color:var(--gold); font-weight:500; }
+  .reward { color:var(--gold); font-weight:510; }
   .combo .reward { display:flex; flex-wrap:wrap; gap:3px 8px; align-items:center; margin-bottom:3px; }
   .combo .reward .hint { margin-left:auto; }
   input.own { width:70px !important; padding:1px 6px !important; font-size:12px; }
@@ -141,7 +144,8 @@
   .chip.SS { background:var(--gold-wash); color:var(--gold); } .chip.S { background:var(--violet-wash); color:var(--violet); } .chip.A { background:var(--blue-wash); color:var(--blue); }
   .chip.fixed { border-color:var(--blue); }
   .chip.carry { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold); }
-  .tag { font-size:11px; font-weight:600; border-radius:5px; padding:1px 6px; background:rgba(102,229,202,.14); color:var(--teal); text-transform:uppercase; letter-spacing:.04em; }
+  .tag { font-size:11px; font-weight:590; border-radius:5px; padding:1px 6px; background:rgba(102,229,202,.14); color:var(--teal); text-transform:uppercase; letter-spacing:.03em; }
+  .guessed { color:var(--gold); font-weight:590; }
   .tag.reroll { background:rgba(255,107,138,.15); color:var(--red); } .tag.rerolled { background:var(--raised-high); color:var(--subtle); }
   .tag.hot { background:var(--gold); color:#221a00; }
   .pin.on { background:var(--gold-wash); border-color:var(--gold); color:var(--gold); }
@@ -149,12 +153,12 @@
   .total b { display:block; font-size:26px; font-weight:650; color:var(--fg-bright); line-height:1.2; }
   .step { display:flex; gap:11px; border:1px solid var(--border); border-radius:var(--radius); padding:9px 11px; margin:8px 0; cursor:pointer; background:var(--raised); }
   .step:hover { border-color:var(--muted); }
-  .step .num { flex:none; width:24px; height:24px; border-radius:50%; background:var(--gold); color:var(--base); font-weight:700; font-size:12.5px; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .step .num { flex:none; width:24px; height:24px; border-radius:50%; background:var(--gold); color:var(--base); font-weight:650; font-size:12.5px; display:flex; align-items:center; justify-content:center; margin-top:1px; }
   .step.reroll .num { background:var(--red); }
   .step.edited { border-color:var(--cyan); box-shadow:0 0 0 2px var(--cyan); }
   .step.dropped { border-color:var(--red); box-shadow:0 0 0 2px var(--red); background:rgba(255,107,138,.12); }
-  .step.dropped .num { background:var(--red); } .step .note { color:var(--cyan); font-size:13px; font-weight:600; margin-bottom:3px; }
-  .step.dropped .note { color:var(--red); font-size:18px; font-weight:700; }
+  .step.dropped .num { background:var(--red); } .step .note { color:var(--cyan); font-size:13px; font-weight:590; margin-bottom:3px; }
+  .step.dropped .note { color:var(--red); font-size:18px; font-weight:650; }
   .badge.dropped circle { fill:var(--red); }
   .phase { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--teal); margin-bottom:6px; } .phase span { flex:1; }
   .step .rr { margin-top:7px; cursor:default; } .step .rr input { width:100%; }
@@ -165,41 +169,39 @@
   .step .top { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .step .top .n { margin-left:auto; color:var(--muted); font-size:12px; }
   details.more { margin-top:16px; border-top:1px solid var(--border); padding-top:10px; }
   details.more summary { cursor:pointer; color:var(--muted); font-size:12.5px; }
+  :is(.card h2, .title, .total b, #phases b, #liveMsg b, #dropped b, #update b) { font-family:var(--display); letter-spacing:-.015em; }
+  :is(.count, .pill, .num, .total, .step .top .n, .hint) { font-variant-numeric:tabular-nums; }
   @media (max-width:900px) { aside { width:330px; } .brand span:last-child { display:none; } }
   /* --- "PoE trade site" theme (Settings > Theme): colours and shapes of pathofexile.com/trade2. The site's
-     own font and pictures are not ours to pass on: its font is used where it is installed. --- */
+     own font and pictures are not ours to pass on. --- */
   :root[data-theme=poe] {
     --base:#000; --surface:#0a0a0a; --raised:#1e2124; --raised-high:#2b3035; --border:#3d3d3d;
     --fg:#e2e2e2; --fg-bright:#fff8e1; --muted:#a38d6d; --subtle:#cdbfa3;
     --cyan:#e9cf9f; --blue:#8888ff; --violet:#ffff77; --gold:#e8a83a; --pink:#d9849f; --teal:#2fc0b8; --orange:#d9773a; --red:#f0503f;
     --cyan-wash:rgba(138,86,9,.22); --violet-wash:rgba(255,255,119,.10); --gold-wash:rgba(232,168,58,.14); --blue-wash:rgba(136,136,255,.16);
-    --radius:0px; --caps:"Fontin SmallCaps",FontinSmallCaps,"Alegreya Sans SC",Fontin,"Palatino Linotype",P052,Palatino,serif;
+    --radius:0px; --display:"Palatino Linotype",Palatino,P052,"Book Antiqua",Georgia,serif;
     color-scheme:dark;
   }
-  [data-theme=poe] body { font-family:Verdana,"DejaVu Sans",Arial,sans-serif; font-size:13px; }
-  [data-theme=poe] :is(button, select, .btn, .brand, .title, .card h2, .card li, aside h2, .field label, .legend label, .reward, .chip, .total b, .phase, #phases b, #phases .say, #liveMsg b, #liveMsg span, #dropped b, #dropped span, #update b) {
-    font-family:var(--caps); font-variant:small-caps lining-nums; }
-  [data-theme=poe] :is(.hint, .count, .legend .n, input) { font-family:Verdana,"DejaVu Sans",Arial,sans-serif; font-variant:normal; font-size:12px; }
-  [data-theme=poe] :is(button, select, .btn, .card li, .field label, .legend label, .reward) { font-size:15px; line-height:1.4; }
-  [data-theme=poe] :is(button.small, button.x) { font-size:13.5px; }
+  /* Like diablo4.blizzard.com: a serif for headings only, one plain sans (Inter) for all that is read or clicked. */
+  [data-theme=poe] :is(.brand, .card h2, aside h2, .title, .total b, #phases b, #liveMsg b, #dropped b, #update b) { font-family:var(--display); font-weight:400; letter-spacing:.005em; }
   [data-theme=poe] header { background:linear-gradient(#24170a, #0a0a0a 85%); border-bottom-color:#5a3806; }
-  [data-theme=poe] .brand { font-size:18px; font-weight:400; } [data-theme=poe] .brand .rune { color:#af6025; }
+  [data-theme=poe] .brand { font-size:19px; } [data-theme=poe] .brand .rune { color:#af6025; }
   [data-theme=poe] :is(button, select, .btn) { border-color:#000; }
   [data-theme=poe] :is(button, select, .btn):hover { border-color:#444; }
-  [data-theme=poe] :is(button.primary, .btn.primary) { background:#0f304d; border-color:#4c4c7d; color:#e2e2e2; font-weight:400; }
+  [data-theme=poe] :is(button.primary, .btn.primary) { background:#0f304d; border-color:#4c4c7d; color:#fff; font-weight:510; }
   [data-theme=poe] button.primary:hover { background:#17446b; border-color:#6a6aa8; }
   [data-theme=poe] button.on { background:#5a3806; border-color:#8a5609; color:#fff; }
   [data-theme=poe] :is(button.ghost, .btn.ghost, button.x, .menu .pop > *) { border-color:transparent; }
   [data-theme=poe] button.link { color:#1aa3ff; font-size:inherit; }
-  [data-theme=poe] .strip { background:#000; } [data-theme=poe] .pill { border-radius:0; font-size:13.5px; }
+  [data-theme=poe] .strip { background:#000; } [data-theme=poe] .pill { border-radius:0; }
   [data-theme=poe] .pill.full { background:#222; border-color:#444; color:#e9cf9f; }
   [data-theme=poe] .pill.sel { background:#5a3806; border-color:#8a5609; color:#fff; }
   [data-theme=poe] .tabs { gap:0; padding:0; border-bottom-color:#5a3806; background:#0a0a0a; }
-  [data-theme=poe] .tabs button { padding:8px 16px; color:#e2e2e2; border:0; font-weight:400; }
+  [data-theme=poe] .tabs button { padding:8px 16px; color:#e2e2e2; border:0; }
   [data-theme=poe] .tabs button:hover { background:#1e2124; }
   [data-theme=poe] .tabs button.on { background:#5a3806; color:#fff; }
   [data-theme=poe] aside { border-left-color:#5a3806; } [data-theme=poe] .pane { background:#000; }
-  [data-theme=poe] aside h2 { display:flex; align-items:center; gap:10px; font-size:15px; font-weight:400; text-transform:none; letter-spacing:0; color:#fff8e1; padding-bottom:5px; border-bottom:1px solid #4c4c4c; }
+  [data-theme=poe] aside h2 { display:flex; align-items:center; gap:10px; font-size:16.5px; color:#fff8e1; padding-bottom:5px; border-bottom:1px solid #4c4c4c; }
   [data-theme=poe] aside h2::before { content:""; flex:none; width:7px; height:7px; background:#fff; border:3px solid #000; outline:1px solid #a3703a; margin-left:1px; }
   [data-theme=poe] .field { margin:3px 0; padding-left:10px; background:#0f1112; border-left:1px solid #5a3806; } [data-theme=poe] .field label { color:#fff8e1; }
   [data-theme=poe] input[type=text] { background:#1e2124; border-color:#1e2124; color:#fff; }
@@ -210,9 +212,8 @@
   [data-theme=poe] .step.edited { border-color:var(--cyan); } [data-theme=poe] .step.dropped { border-color:var(--red); background:#2a0d0a; }
   [data-theme=poe] .step .num { border-radius:0; }
   [data-theme=poe] .total { text-align:center; background:#000; border:1px solid #af6025; box-shadow:inset 0 0 22px rgba(175,96,37,.35); }
-  [data-theme=poe] .total b { color:#e8a05c; font-weight:400; }
+  [data-theme=poe] .total b { color:#e8a05c; }
   [data-theme=poe] :is(#status, #phases) { background:rgba(10,10,10,.94); } [data-theme=poe] #phases { border-bottom-color:#8a5609; } [data-theme=poe] #phases .dots i { border-radius:0; }
-  [data-theme=poe] :is(#phases b, #liveMsg b, #dropped b, #update b) { font-weight:400; }
   [data-theme=poe] #liveMsg { background:#0f304d; border-color:#6a6aa8; }
   [data-theme=poe] :is(#liveMsg.ask, #update) { background:#3d2604; border-color:#c07a10; } [data-theme=poe] :is(#liveMsg.bad, #dropped) { background:#4a0d08; border-color:var(--red); }
   [data-theme=poe] .legend input { accent-color:#8a5609; } [data-theme=poe] ::-webkit-scrollbar-thumb { border-radius:0; background:#444; }
@@ -318,7 +319,7 @@ function withMyRecipes(list) {
 }
 const SETTINGS_KEY = "expedition-planner-settings-v1";
 // charges: how many explosives you have, 0 = no limit.
-let settings = Object.assign({ mapLootDiv: 4, charges: 0, style: "fubgun" }, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"));
+let settings = Object.assign({ mapLootDiv: 4.7, charges: 0, style: "fubgun" }, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"));
 // v6: the reach comes from the map itself. Measured upright (the map is drawn tilted, see routing.js) a
 // full placement line is 152 px long on every map, times the map's increased Explosive Placement Range;
 // 196 px was measured on a map with 29%. The blast circle is 40 px, times increased Explosive Radius;
@@ -335,13 +336,20 @@ const blastPx = () => {
 const reachKnown = () => !!state.mods;
 // waveSec / divPerHour: each rune of the reward picked at a remnant is one more wave of monsters.
 // A wave takes you waveSec seconds, and an hour of your time is worth divPerHour divines.
-if (settings.waveSec == null) { settings.waveSec = 20; settings.divPerHour = 3; }
+if (settings.waveSec == null) { settings.waveSec = 4; settings.divPerHour = 20; }
 // v5: monster loot of a whole map 2 -> 4 div. The 2 was a first guess; real juiced hauls were 2.3 and
 // 5-6 div, and at 2 the wave time cost outweighed the loot, so plans stopped after 2 remnants.
 // Only the untouched old default moves; a value someone typed stays.
 if ((settings.v || 0) < 5) {
   if (settings.mapLootDiv === 2) settings.mapLootDiv = 4;
   settings.v = 5; localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+}
+// v6: measured on five timed maps (2026-12-28, see README "Calibration"): a wave adds about 4 s, not 20, an hour
+// is worth about 20 div, not 3, and monsters drop 4.7 on this scale. Again only untouched defaults move.
+if (settings.v < 6) {
+  if (settings.mapLootDiv === 4) settings.mapLootDiv = 4.7;
+  if (settings.waveSec === 20 && settings.divPerHour === 3) { settings.waveSec = 4; settings.divPerHour = 20; }
+  settings.v = 6; localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 }
 
 // Price of one unit in divines: your own price if you set one, else poe.ninja's, else unknown (null).
@@ -765,6 +773,7 @@ function renderPlan() {
         <span class="n">${leg}</span></div>
         <div class="reward">${esc(s.reward)} <span class="hint">${s.priced ? fmtDiv(s.rewardDiv) + " div" : "no price"}</span></div>
         <div class="hint">${s.waves} waves · ${s.active} runes · loot ${s.lootDiv}${s.adds.length ? " · carries on " + esc(s.adds.join(", ")) : ""}</div>
+        ${isGuess(state.markers.find(m => m.id === s.id)) ? `<div class="guessed">A guess from the rune bar: open its book to see what it really offers.</div>` : ""}
         <div class="hint">${esc(a.why)}</div>${rerollBox(s, a)}</div></div>`;
     });
     // Dropped by the last change: its card stays where it was, and can still be edited there.
@@ -1362,6 +1371,34 @@ const otherMap = () => !!(here && here.inside && state.area && state.area.seed !
 const placed = () => (state.phase === "placing" || state.phase === "fight") && !otherMap();
 const keepState = () => localStorage.setItem(KEY, JSON.stringify(state));
 const unread = () => remnants().filter(m => !(m.items || []).length);
+// Rewards worked out from the rune bar alone are every one that could fit; the book has fewer.
+const isGuess = m => !!m && !!m.fromBar && m.chosen == null;
+const guesses = () => plan ? plan.steps.map(s => state.markers.find(m => m.id === s.id)).filter(isGuess) : [];
+// The route is locked, but a book has now shown that the reward planned at m is not offered. The way
+// stays exactly as it is; only what to pick at m is chosen again.
+function repick(m) {
+  const step = locked() && plan.steps.find(s => s.id === m.id);
+  if (!step || step.totem || (m.items || []).some(it => it.runes.join() === step.runes.join())) return false;
+  const list = plan.steps.map(s => {
+    const o = state.markers.find(x => x.id === s.id);
+    if (s.totem) return { id: s.id, name: s.name, x: s.x, y: s.y, items: [], totem: true, boost: o.bonus / 100 };
+    const at = s === step ? -1 : (o.items || []).findIndex(it => it.runes.join() === s.runes.join());
+    // A remnant changed since the lock keeps the reward it was planned with.
+    const items = s === step || at >= 0 ? o.items : [{ qty: +s.reward.split("x ")[0], item: s.reward.slice(s.reward.indexOf("x ") + 2), runes: s.runes }];
+    return { id: s.id, name: s.name, x: s.x, y: s.y, items: withValues(items), carrySlots: o.carrySlots ? carrySlots(o) : null,
+      pinned: s === step ? null : Math.max(at, 0), chosen: true, rerolled: (o.history || []).length > 0 };
+  });
+  const p = Planner.plan(list, null, { mapLootDiv: settings.mapLootDiv, waveCost: waveCost(), style: settings.style, rolls: withValues(rolls),
+    rerollCost: unitPrice("Liquid Verisium") ?? Planner.DEFAULTS.rerollCost, order: list.map(r => r.id), legCost: () => 1 }, []);
+  if (p.steps.length !== plan.steps.length || p.steps.some((s, i) => s.id !== plan.steps[i].id)) return false;
+  const was = step.reward;
+  plan = { ...plan, total: p.total, lootDiv: p.lootDiv, rewardDiv: p.rewardDiv, waves: p.waves, timeDiv: p.timeDiv, advice: p.advice,
+    steps: p.steps.map((s, i) => ({ ...s, leg: plan.steps[i].leg, x: plan.steps[i].x, y: plan.steps[i].y })) };
+  state.lockedPlan = plan; keepState(); render();
+  const now = plan.steps.find(s => s.id === m.id).reward;
+  liveMsg(`${remnantName(m)}: pick ${now}`, `Its book does not have ${was}. Your route stays the same.`, { kind: "ask", seconds: 15, key: "pick" });
+  return true;
+}
 // Remnants to reroll while standing next to them: the finished route would say the same.
 const rerollNow = m => !placed() && !otherMap() && !m.partial
   && Planner.surelyReroll({ items: withValues(m.items), carrySlots: m.carrySlots, pinned: m.pinned, rerolled: (m.history || []).length > 0 }, { style: settings.style });
@@ -1431,6 +1468,8 @@ function renderPhases() {
     title = "Reroll"; button = ["Lock the route", () => setPhase("placing")];
     say = "The route follows each reroll. It locks when you place the first charge.";
   }
+  if ((state.phase === "reroll" || state.phase === "placing") && !otherMap() && h.inside && guesses().length)
+    say = `Open the book of ${guesses().map(remnantName).join(", ")}: only the rune bar was read, so the pick is a guess. ` + say;
   box.className = !h.inside ? "away" : state.phase === "placing" && !otherMap() ? "locked" : "";
   box.innerHTML = `<div class="dots">${PHASES.map((_, i) => `<i class="${i <= at ? "on" : ""}"></i>`).join("")}</div><div class="txt"><b>${esc(title)}</b><span class="say">${esc(say)}</span></div>${button ? `<button>${button[0]}</button>` : ""}`;
   if (button) box.querySelector("button").onclick = button[1];
@@ -1537,7 +1576,7 @@ function liveBook(e, m) {
   livePlan(m, `${remnantName(m)}: read ${m.items.length} reward${m.items.length > 1 ? "s" : ""}.`
     + (blank.length ? ` Runes needed for: ${blank.map(it => it.item).join(", ")}.` : "")
     + (e.unread ? ` ${e.unread} row${e.unread > 1 ? "s" : ""} could not be read.` : ""), "book");
-  sayReroll(m);
+  if (!repick(m)) sayReroll(m);
 }
 function liveAsk(e) {
   const near = e.near.length ? remnants().filter(m => e.near.includes(m.id)) : remnants();

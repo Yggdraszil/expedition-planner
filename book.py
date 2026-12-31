@@ -255,6 +255,10 @@ def read(img, ocr=True):
                 if again[1] is not None and again[0]["runes"] >= row["runes"]:
                     out[i] = again
     rows = [row for row, _ in out]
+    # A yellow glyph spills a little gold too, but nothing near what a real frame shows.
+    most = max((d[0] for r in rows for d in r["debug"]), default=0)
+    for r in rows:
+        r["carry"] = [k for k in r["carry"] if r["debug"][k][0] >= 0.25 * most]
     # The frames sit on the same slots in every row, so let the rows vote: a frame that is cut off
     # or badly compressed in one row is still found, and a stray reading in one row is dropped.
     for key in ("carry", "shared"):
@@ -266,6 +270,30 @@ def read(img, ocr=True):
         for r in rows:
             r[key] = [k for k in sorted(slots) if k < r["runes"]]
     return {"rows": rows}
+
+
+def read_well(img, match):
+    """The rows of read(), for pictures of any height. match looks rows up in the recipe dictionary.
+
+    On a screen lower than 1440 px the borders of the rune boxes are about one pixel wide, and now and
+    then one gets lost. Then the enlarged picture is read too, and each row is taken from the reading
+    whose rune count the dictionary knows for that reward.
+    """
+    rows = read(img)["rows"]
+    if img.shape[0] >= 1440 or not rows:
+        return rows
+
+    def known(row):
+        return bool(row["runes"]) and match([row])["rows"][0]["source"] == "dictionary"
+
+    good = [known(r) for r in rows]
+    if all(good):
+        return rows
+    k = 1440 / img.shape[0]
+    other = read(cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_LANCZOS4))["rows"]
+    if len(other) != len(rows):
+        return max(rows, other, key=lambda rs: sum(known(r) for r in rs))
+    return [a if ok or not (known(b) or b["runes"] > a["runes"]) else b for a, b, ok in zip(rows, other, good)]
 
 
 if __name__ == "__main__":

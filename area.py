@@ -86,7 +86,7 @@ class Charges:
         """The charges left, once two pictures in a row show the same; None when there is no box."""
         x = img.shape[1] // 2 + 410
         g = cv2.cvtColor(img[1236:1266, x:x + 52], cv2.COLOR_BGR2GRAY)
-        if np.median(g) > 5 or g.max() < 100:      # black box; the 0 is grey instead of white
+        if np.median(g) > 24 or g.max() < 100:     # black box; the 0 is grey instead of white
             self.crop = self.value = None
             return None
         if self.crop is None or np.abs(g.astype(int) - self.crop).mean() > 2:

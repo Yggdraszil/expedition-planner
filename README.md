@@ -73,6 +73,7 @@ Frames it acted on or could not place are kept in `data/live/<start time>/` with
 
 `tools/build_windows.sh` packs the full local version, Live included, as `windows-dist/Expedition planner.zip`:
 unpack it and double-click `Start planner.bat`, nothing gets installed (it brings its own Python and tesseract).
+`tools/install.ps1` does that in one line of PowerShell (its first lines have the command) and adds a desktop shortcut.
 
 - `screen_win.py` replaces hyprctl and grim: it finds the game by its program name and copies that part of the
   screen. The game has to run in Windowed Fullscreen (or windowed), not covered by another window.
@@ -88,7 +89,12 @@ unpack it and double-click `Start planner.bat`, nothing gets installed (it bring
 - Live works at any Map Zoom, but needs the game's Map Transparency at 100%;
   `tools/map_settings.ps1` sets it (and Map Zoom 100%) while the game is closed.
 - When Live does not work there: `tools/diagnose.ps1` (its first lines have the command to paste) checks every step.
-- Tested under Wine only (saved frames give the same results as on Linux). Live expects 2560x1440.
+- Tested under Wine only (saved frames give the same results as on Linux).
+- Live works on 2560x1440 and 1920x1080 (other pictures are scaled to 1440 px tall). At 1080p the books are read from the
+  picture as it is and, where a row does not fit the dictionary, enlarged as well (`book.read_well`); some letters are not
+  scaled copies of the larger ones (`goal_place_1080.png`, the "GAME PAUSED" strip). Checked on 15 screenshots of a friend's
+  game (`samples/friend1080/`, not in git), all with the overlay map open. Not checked at 1080p: the corner minimap,
+  "Map Completed", the pause menu, the blast circle.
 
 ## Hosted copy
 
@@ -104,3 +110,21 @@ with `npx vercel deploy --prod`). It is the same code in "hosted" mode (`VERCEL`
 - Uploads over 4 MB (Vercel's limit is 4.5 MB) go in two steps: a lossy copy to `/api/locate`,
   which answers with a mask of the parts that matter, then the original with the rest painted
   black (`/api/detect?masked=1`). A lossy copy alone loses the detonator.
+
+## Calibration (2026-12-28, five timed maps)
+From the detonator to leaving with the loot, and the Divine Orbs picked up (layouts in `~/Documents/expedition-maps/`):
+
+| map | remnants | waves | time | Divine Orbs | of these planned as rewards |
+|---|---|---|---|---|---|
+| 1 | 9 | 43 | 4:44 | 4 | 0 |
+| 2 (route rebuilt) | 6 | 30 | 3:41 | 3 | 1 |
+| 3 | 8 | 38 | 4:28 | 4 | 0 |
+| 4 | 9 | 44 | 4:19 | 3 | 2 |
+| 5 | 7 | 34 | 3:37 | 1 | 0 |
+
+- `waveSec` 20 -> 4: time = 92 s + 4.2 s (+-1.6) per wave.
+- `divPerHour` 3 -> 20: 3 raw divines per map, about 9 minutes per map from the game's log. Entry costs and other loot are left out.
+- `mapLootDiv` 4 -> 4.7: monsters dropped 2.4 divines and about 0.9 div of other currency (inventory pictures of maps 2 to 5) per map,
+  where the plans at 4 said 2.8. With 12 orbs in all this is good to about +-30%.
+- Not changed: every map is taken to hold the same monster loot. A fixed value per loot unit fitted these five maps a little
+  better, but five maps cannot settle it.

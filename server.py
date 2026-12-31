@@ -32,6 +32,7 @@ FILES = {
     "/sample.png": (ROOT / "samples" / "map1.png", "image/png"),
     "/sample-book.png": (ROOT / "samples" / "book1.png", "image/png"),
     "/planner.js": (ROOT / "static" / "planner.js", "text/javascript; charset=utf-8"),
+    "/inter.woff2": (ROOT / "static" / "inter.woff2", "font/woff2"),
     "/routing.js": (ROOT / "static" / "routing.js", "text/javascript; charset=utf-8"),
 }
 MAX_UPLOAD = 40 * 1024 * 1024
@@ -86,7 +87,7 @@ def read_book(data):
     if not HOSTED:
         # Kept so a misread can be looked at afterwards; overwritten by the next read.
         (ROOT / "data" / "last_book.png").write_bytes(data)
-    found = book.read(img, ocr=not CLIENT_OCR)["rows"]
+    found = book.read(img, ocr=False)["rows"] if CLIENT_OCR else book.read_well(img, match_rows)
     if CLIENT_OCR:
         # The page reads each row's text line and sends the rows back to /api/book/finish.
         return {"pending": [{"image": base64.b64encode(r["ocrPng"]).decode() if r["ocrPng"] else None, "runes": r["runes"],

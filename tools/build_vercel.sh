@@ -15,7 +15,7 @@ cp server.py detect.py walls.py mods.py reach.py book.py glyphs.py prices.py scr
 cp -r templates "$out/lib/templates"
 cp data/recipes.json data/glyphs.json data/verisium_rolls.json "$out/lib/data/"
 for f in user_recipes.json prices_cache.json; do [ -f "data/$f" ] && cp "data/$f" "$out/lib/data/"; done
-cp static/index.html static/planner.js static/routing.js "$out/public/"
+cp static/index.html static/planner.js static/routing.js static/inter.woff2 static/inter-LICENSE.txt "$out/public/"
 cp samples/map1.png "$out/public/sample.png"
 
 cat > "$out/api/index.py" <<'PY'

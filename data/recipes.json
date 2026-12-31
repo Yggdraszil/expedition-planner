@@ -178,6 +178,7 @@
   {"qty": 3, "item": "Orb of Annulment", "runes": ["Cyclonic", "Arcane", "Vision", "Rebirth", "Cyclonic", "Lightning", "Prismatic", "Electrocuting", "Power"]},
   {"qty": 4, "item": "Arcanist's Etcher", "runes": ["Tidal", "Adaptive"]},
   {"qty": 4, "item": "Armourer's Scrap", "runes": ["Moon", "Adaptive"]},
+  {"qty": 2, "item": "Blacksmith's Whetstone", "runes": ["Fire", "Stone"]},
   {"qty": 4, "item": "Blacksmith's Whetstone", "runes": ["Rage", "Adaptive"]},
   {"qty": 6, "item": "Arcanist's Etcher", "runes": ["Tidal", "Adaptive", "Volcanic"]},
   {"qty": 6, "item": "Armourer's Scrap", "runes": ["Moon", "Adaptive", "Cold"]},
